@@ -53,6 +53,13 @@ python -m scripts.check_runtime --for editor
 
 先从 PyTorch 官方 CPU 源安装 PyTorch，再从 PyPI 安装仓库固定的依赖。同一环境不混装 `onnxruntime` 和 `onnxruntime-gpu`。[PyTorch CPU wheel](https://pytorch.org/get-started/previous-versions/)
 
+如果 CPU 源上的 PyTorch 依赖下载卡住，可以先把指定版本的 PyTorch wheel 单独下载到一个空目录，再用 PyPI 安装它的依赖。之后继续上面的 `requirements.txt` 和 `pip check` 步骤。
+
+```bash
+python -m pip download --no-deps torch==2.11.0+cpu --index-url https://download.pytorch.org/whl/cpu --dest torch-wheel
+python -m pip install --index-url https://pypi.org/simple torch-wheel/torch-2.11.0+cpu-*.whl
+```
+
 ### 补充导航规划器并自检
 
 只编辑和试解 IK 不需要下载导航权重。到站导航、物理采集和物理预览使用 NVIDIA 的 GEAR-SONIC 行走参考规划器。它不是执行动作的底层策略，需单独下载，也可用 `--planner` 指向已有文件。
@@ -77,7 +84,7 @@ python calibrate.py --workdir runs/project --skill grasp_bottle_right --lang zh
 
 打开 `http://127.0.0.1:10088`。用**工作区切换**选择七个技能之一，顶部 **Language / 语言** 可即时切换而不清除草稿。自定义名称不翻译。远端可以先用 `ssh -N -L 10088:127.0.0.1:10088 user@host` 转发端口。
 
-[![英文版 Viser 绑定界面中的三维场景和分段控件](media/viser-binding-en.webp)](media/viser-binding-en.webp)
+[![中文版 Viser 绑定界面中的三维场景和分段控件](media/viser-binding-zh.webp)](media/viser-binding-zh.webp)
 
 *左边是机器人与物体，右边是技能时间线。点击可放大。*
 
@@ -126,11 +133,13 @@ python collect.py --target "/path/to/exported_task.json" --output runs/custom
 | `task1` | 抓取并抬起瓶子 |
 | `task2` | 抓瓶并放入开口箱 |
 | `task3` | 踩踏板投放 |
-| `task4` | 操作床头柜门 |
+| `task4` | 上层抽屉的床头柜收纳 |
 | `task5` | 抽屉收纳 |
 | `task6` | 双物体搬运 |
 
-每次采集选新的输出目录。用 `--attempts N` 增加每个场景的尝试数，`--seed` 可覆盖示例种子。每次尝试写到 `OUTPUT/physics/<task>/attempt_*`，`actual_replay.npz` 存实际仿真状态，`rollout/` 存 50 Hz 控制序列。有回放不代表验收通过，成功样本以 `batch_attempt.json` 中的 `verified_success` 为准。
+每次采集选新的输出目录。用 `--attempts N` 增加每个场景的尝试数，`--seed` 可覆盖示例种子。要复现内置任务，使用随仓库提供的 `scene_room.xml`、`metadata.json` 和导出计划，以及 `tasks/index.json` 的种子。`calibration_snapshot` 和随机化规范中的历史路径只用于记录来源，不是运行依赖。
+
+每次尝试写到 `OUTPUT/physics/<task>/attempt_*`，`actual_replay.npz` 存实际仿真状态，`rollout/` 存 50 Hz 控制序列。有回放不代表验收通过，成功样本以 `batch_attempt.json` 中的 `verified_success` 为准。
 
 ### CUDA IK
 

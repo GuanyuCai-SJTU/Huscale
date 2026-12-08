@@ -59,4 +59,4 @@
 }
 ```
 
-[许可](LICENSE-CC-BY-NC-4.0.md)
+[HuScale 许可](LICENSE-CC-BY-NC-4.0.md) · [第三方声明](THIRD_PARTY_NOTICES.md)

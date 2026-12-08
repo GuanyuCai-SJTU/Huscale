@@ -59,4 +59,4 @@ The paper then uses the generated data to train **KeypointVLA**. The same six-ke
 }
 ```
 
-[License](LICENSE-CC-BY-NC-4.0.md)
+[HuScale license](LICENSE-CC-BY-NC-4.0.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)

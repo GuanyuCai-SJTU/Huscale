@@ -63,9 +63,10 @@ MUJOCO_EGL_DEVICE_ID=0 python -m scripts.render_g1_replay \
 | `HS_RENDER_BACKEND`，GLFW 找不到显示 | 只在具备有效显示和访问权限的桌面环境用 GLFW。无桌面请用 EGL 或软件渲染，手工填一个 `DISPLAY` 不会创建显示服务。 |
 | `HS_FFMPEG` | 安装 `imageio-ffmpeg`，确认其可执行文件能运行且带 `libx264`。取消错误的 `IMAGEIO_FFMPEG_EXE`，或指向可用系统版本。不导 MP4 时，纯物理和无损 RGB NPZ 不依赖 FFmpeg。 |
 | `HS_PORT`、`HS_OUTPUT` | 换 Viser 端口或新的可写输出位置。检查用户配额、挂载权限和剩余空间。采集不会覆盖已存在的目录。 |
-| `HS_INPUT`、`HS_REPLAY` | 保持 `actual_replay.npz` 和配套 `.mjb` 在一起，用采集时相同的 MuJoCo 版本。移动数据后修正 manifest 中的路径。若已有状态但没导出 MP4，可在 Viser 播放或单独重渲染。 |
+| 启动 Viser 时的 `HS_INPUT` | 核对技能 ID 和工作区目录中的场景、模板、绑定路径。用 `python calibrate.py --init-only` 列出内置技能 ID。修正本地工作区后即可重开。 |
+| 渲染时的 `HS_INPUT`、`HS_REPLAY` | 保持 `actual_replay.npz` 和配套 `.mjb` 在一起，用采集时相同的 MuJoCo 版本。移动数据后修正 manifest 中的路径。若已有状态但没导出 MP4，可在 Viser 播放或单独重渲染。 |
 | `HS_PREVIEW_RUN`、`HS_COLLECT_RUN` | 查 `physics_preview.log`、`batch_manifest.json` 及各尝试日志。若程序正常结束但抓取或接触验收不通过，应看物理执行，不要当作硬件故障。 |
-| `HS_COMPOSE` | 检查场景路径、对象名、已发布的绑定 ID 和技能前置条件。详见[自定义原子技能与任务组合](custom-skills.zh-CN.md)。 |
+| `HS_COMPOSE` | 检查场景路径、对象名、已发布的绑定 ID 和技能前置条件。详见[任务组合指南](task-composition.zh-CN.md)。 |
 
 预检只验证小尺寸渲染和一帧编码，不保证任意分辨率或并发数都能运行。高分辨率失败时，用单 worker 或更低分辨率复核，必要时把物理采集和渲染分开。参见 [MuJoCo 渲染文档](https://mujoco.readthedocs.io/en/latest/programming/rendering.html) 和 [NVIDIA 容器图形能力说明](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/docker-specialized.html#driver-capabilities)。
 

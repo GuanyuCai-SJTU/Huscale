@@ -53,6 +53,13 @@ python -m scripts.check_runtime --for editor
 
 Install PyTorch from the CPU wheel index before installing the rest of the pinned dependencies from PyPI. Do not mix `onnxruntime` and `onnxruntime-gpu` in the same environment. [PyTorch CPU wheels](https://pytorch.org/get-started/previous-versions/)
 
+If downloading PyTorch's dependencies from the CPU wheel index stalls, download just the pinned PyTorch wheel to an empty folder, then let PyPI supply its dependencies. Continue with `requirements.txt` and `pip check` as above.
+
+```bash
+python -m pip download --no-deps torch==2.11.0+cpu --index-url https://download.pytorch.org/whl/cpu --dest torch-wheel
+python -m pip install --index-url https://pypi.org/simple torch-wheel/torch-2.11.0+cpu-*.whl
+```
+
 ### Add the navigation planner and verify the runtime
 
 Download NVIDIA's [GEAR-SONIC kinematic planner](https://huggingface.co/nvidia/GEAR-SONIC/blob/7980b819ef25e35590be2e60b9354544399a072b/planner_sonic.onnx). It generates the walking reference. It is not the low-level controller that executes the rollout. The 774 MB planner is not stored in this repository. You can instead point `--planner` at an existing copy.
@@ -128,7 +135,7 @@ python collect.py --target "/path/to/exported_task.json" --output runs/custom
 | `task5` | Drawer Storage |
 | `task6` | Two-Object Transport |
 
-Choose a fresh `--output` for each run. Use `--attempts N` for multiple attempts per export. `--seed` overrides the bundled seeds for a new run. For different scene layouts, pass a calibrated task export with its MJCF, metadata, and assets using `--target`. The bundled JSON and MJCF files are input templates, not pre-recorded motion or simulated results.
+Choose a fresh `--output` for each run. Use `--attempts N` for multiple attempts per export. `--seed` overrides the bundled seeds for a new run. For different scene layouts, pass a calibrated task export with its MJCF, metadata, and assets using `--target`. The bundled JSON and MJCF files are input templates, not pre-recorded motion or simulated results. Historical paths in `calibration_snapshot` and the randomization specification provenance are lineage records. For reproduction use each task's shipped `scene_room.xml`, `metadata.json`, and exported plan with the seeds in `tasks/index.json`.
 
 Each attempt is under `OUTPUT/physics/<task>/attempt_*`. `actual_replay.npz` stores executed simulator states. The NPZ and JSON files in `rollout/` store the synchronized state and reference data at the 50 Hz control rate and include `image_ego_view` when RGB is enabled. `batch_attempt.json` records completion and physical acceptance. Use the `verified_success` attempts for a success-only collection. A saved replay alone does not establish task success.
 

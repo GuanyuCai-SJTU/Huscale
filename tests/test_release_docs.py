@@ -22,6 +22,8 @@ PAIRS = (
     ('docs/troubleshooting.md', 'docs/troubleshooting.zh-CN.md'),
 )
 DOCS = {ROOT / name: (ROOT / name).read_text(encoding='utf-8') for pair in PAIRS for name in pair}
+NOTICE = ROOT / 'THIRD_PARTY_NOTICES.md'
+DOCS[NOTICE] = NOTICE.read_text(encoding='utf-8')
 LINK = re.compile(r'\]\(([^\s)]+)(?:\s+"[^"]*")?\)|\b(?:href|src)="([^"]+)"')
 FENCES = re.compile(r'^\x60\x60\x60[^\n]*\n.*?^\x60\x60\x60[ \t]*$', re.M | re.S)
 BASH = re.compile(r'^\x60\x60\x60bash\s*\n(.*?)^\x60\x60\x60[ \t]*$', re.M | re.S)
@@ -124,6 +126,17 @@ class ReleaseDocumentationTests(unittest.TestCase):
             task = ROOT / 'tasks' / key
             for filename in ('generated_task.json', 'generated_task.backend_project.json', 'metadata.json'):
                 self.assertTrue((task / filename).is_file(), task / filename)
+            plan = json.loads((task / 'generated_task.json').read_text(encoding='utf-8'))
+            backend = json.loads((task / 'generated_task.backend_project.json').read_text(encoding='utf-8'))
+            context = plan['execution_context']
+            runtime_paths = [
+                plan['project_path'], context['scene_mjcf_path'], context['scene_metadata_path'],
+                context['auto_route_default_pose_path'],
+                backend['scene']['mjcf_path'], backend['scene']['metadata_path'],
+            ]
+            for spec in runtime_paths:
+                path = Path(spec.replace('@REPO@', str(ROOT)).replace('@TASK@', str(task)))
+                self.assertTrue((task / path).is_file(), (key, spec))
             for element in ET.parse(task / 'scene_room.xml').iter():
                 if asset := element.get('file'):
                     path = Path(asset.replace('@REPO@', str(ROOT)).replace('@TASK@', str(task)))

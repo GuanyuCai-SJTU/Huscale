@@ -17,6 +17,23 @@ from scripts import check_runtime as runtime
 from scripts.release_skill_workspace import DEFAULT_WORKDIR, scaffold_skills
 
 
+def validate_skill_catalog(path, selected):
+    from humanoidverse.task_generation.interaction_binding_workspaces import load_interaction_binding_workspaces
+
+    ids = [item.workspace_id for item in load_interaction_binding_workspaces(path, repo_root=ROOT)]
+    if selected and selected not in ids:
+        raise ValueError(f'Unknown skill {selected!r}. Available skill IDs: {", ".join(ids)}')
+    return ids
+
+
+def report_catalog_error(error):
+    return runtime.report_error(runtime.Issue(
+        'HS_INPUT', 'Cannot open the atomic-skill workspace.',
+        'Check the skill ID, catalog, templates, scene and binding paths. For the bundled skill IDs, run calibrate.py --init-only.',
+        str(error),
+    ))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--task', choices=TASKS, default='task2', help='Scene for the legacy task timeline')
@@ -49,6 +66,7 @@ def main():
         runtime.require_base('compile' if args.init_only else 'editor', output=args.workdir)
     except runtime.RuntimeCheckError as error:
         return runtime.report_error(error)
+    import yaml
     if (args.workspace_catalog or args.binding_library or args.init_only or args.new_grasp_id or args.skill) and args.mode == 'ik':
         parser.error('Skill options are not available in the legacy task timeline')
     if args.new_grasp_id and args.mode != 'binding':
@@ -92,27 +110,28 @@ def main():
         if not catalog.is_file() or not library.is_file():
             return runtime.report_error(runtime.Issue('HS_INPUT', 'Custom catalog or binding library does not exist.',
                                                        'Check the two paths, or start with --mode binding --init-only.'))
+        try:
+            validate_skill_catalog(catalog, args.skill)
+        except (OSError, ValueError, RuntimeError, yaml.YAMLError) as error:
+            return report_catalog_error(error)
         cmd = ['-m', 'scripts.serve_g1_interaction_binding_author',
                '--workspace-catalog', str(catalog), '--binding-library', str(library)]
     elif args.mode == 'skills':
-        paths = scaffold_skills(work)
-        if args.init_only:
-            from humanoidverse.task_generation.interaction_binding_workspaces import load_interaction_binding_workspaces
-            from humanoidverse.task_generation.interaction_registry import InteractionRegistry
-            try:
-                catalog = load_interaction_binding_workspaces(paths['workspace_catalog'], repo_root=ROOT)
+        try:
+            paths = scaffold_skills(work)
+            ids = validate_skill_catalog(paths['workspace_catalog'], args.skill)
+            if args.init_only:
+                from humanoidverse.task_generation.interaction_registry import InteractionRegistry
                 InteractionRegistry.from_paths(paths['interactions'], paths['bindings'])
-            except (ValueError, OSError, RuntimeError) as error:
-                return runtime.report_error(runtime.Issue('HS_INPUT', 'Cannot validate atomic skill workspace.',
-                                                           'Check the skill catalog, templates, scene and bindings.', str(error)))
-            print(json.dumps({**{k: str(v) for k, v in paths.items()},
-                              'skill_ids': [item.workspace_id for item in catalog]}, indent=2))
+        except (OSError, ValueError, RuntimeError, yaml.YAMLError) as error:
+            return report_catalog_error(error)
+        if args.init_only:
+            print(json.dumps({**{k: str(v) for k, v in paths.items()}, 'skill_ids': ids}, indent=2))
             return 0
         cmd = ['-m', 'scripts.serve_g1_interaction_binding_author',
                '--workspace-catalog', str(paths['workspace_catalog']),
                '--binding-library', str(paths['bindings'])]
     else:
-        import yaml
         data = ROOT / 'data/g1_task_generation'
         scene = inputs / 'binding_scene.yaml'
         library = inputs / 'global_object_keypoint_bindings_g1.json'
@@ -154,6 +173,10 @@ def main():
         catalog = inputs / 'binding_workspaces.json'
         catalog.write_text(json.dumps({'schema': 'g1_interaction_binding_workspace_catalog_v1',
                                        'workspaces': entries}, indent=2), encoding='utf8')
+        try:
+            validate_skill_catalog(catalog, args.skill)
+        except (OSError, ValueError, RuntimeError, yaml.YAMLError) as error:
+            return report_catalog_error(error)
         task_file = inputs / ('my_task.yaml' if args.new_grasp_id else 'example_task.yaml')
         if not task_file.exists():
             task_file.write_text(yaml.safe_dump({

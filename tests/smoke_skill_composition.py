@@ -1,6 +1,7 @@
 """Run after installing the release dependencies. No SONIC weights are needed."""
 import json
 from pathlib import Path
+import socket
 import subprocess
 import sys
 import tempfile
@@ -21,6 +22,18 @@ def run(*args):
 def main(work):
     paths = scaffold_preset(work, "task6")
     assert len(json.loads(paths["workspace_catalog"].read_text(encoding="utf-8"))["workspaces"]) == 7
+    for flags in (("--init-only",), ()):
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            port = sock.getsockname()[1]
+        invalid = subprocess.run(
+            [sys.executable, str(ROOT / "calibrate.py"), "--workdir", str(work),
+             "--port", str(port), "--skill", "misspelled", *flags],
+            cwd=ROOT, encoding="utf-8", capture_output=True,
+        )
+        assert invalid.returncode == 2
+        assert "[HS_INPUT]" in invalid.stderr and "grasp_bottle_right" in invalid.stderr
+        assert "Traceback" not in invalid.stderr
     reviews = [run("--preset", f"task{i}", "--workdir", work, "--check") for i in range(1, 7)]
     expected = [1, 2, 2, 2, 2, 4]
     for review, count in zip(reviews, expected, strict=True):
