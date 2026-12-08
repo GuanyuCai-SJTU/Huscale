@@ -1,0 +1,225 @@
+schema: g1_scene_instance_v1
+scene_instance_id: task1_vla_forward
+template_id: current_calibration_six_task_v1
+base_scene:
+  mjcf_path: "@TASK@/scene_room.xml"
+  metadata_path: "@TASK@/metadata.json"
+robot_spawn: &id001
+  xyz:
+  - -2.4717894496234036
+  - -0.04869579998640988
+  - 0.7915
+  quaternion_wxyz:
+  - 0.9959468422822122
+  - 0.0
+  - 0.0
+  - -0.08994380105427169
+objects:
+  pantene_bottle:
+    category: bottle
+    body_name: scene_pantene_bottle
+    pose_source: mjcf_body
+    pose:
+      xyz:
+      - -0.9613116465686726
+      - -0.30785282355753596
+      - 0.8765
+      quaternion_wxyz:
+      - 0.45726139692969026
+      - 0.0
+      - 0.0
+      - -0.8893323421971724
+    movable: true
+    graspable: true
+    support: scene_task2_table
+    randomization_level: A
+    interaction_modes:
+    - grasp
+    size_xyz_m:
+    - 0.07194017246365547
+    - 0.0922650508582592
+    - 0.24999448657035828
+    radius_m: 0.0461325254291296
+    height_m: 0.24999448657035828
+  scene_task2_table:
+    category: table
+    body_name: scene_task2_table
+    pose_source: mjcf_body
+    pose:
+      xyz:
+      - -0.9745680224331484
+      - -0.4963787498304096
+      - 0.375
+      quaternion_wxyz:
+      - 0.9521855644399533
+      - 0.0
+      - 0.0
+      - -0.30552029535231806
+    support_surface: true
+    randomization_level: C
+    interaction_modes:
+    - place_on
+    size_xyz_m:
+    - 0.6
+    - 0.95
+    - 0.75
+template_hash: 645bef94efbe8305fc6e419091f24431d1e16a641c31eeb9ca07bf89e5feb3e2
+asset_hashes:
+  scene_mjcf: f078df6e2e7f499ba6319614e01ea7cbba18a93c943baaa32bc2cc6bf7154c87
+  scene_metadata: 645bef94efbe8305fc6e419091f24431d1e16a641c31eeb9ca07bf89e5feb3e2
+  default_pose: ebb5b89a51e9f3f729dead779dbe4f2b681abd03624cec63b10107742582bc49
+  global_bindings: 36e9083c8a2e77bc12fec35cde4ddeed68446489a28bc8a9aaa0d5e5febd9758
+sampler_seed: 261022000
+provenance:
+  room_randomization: &id002
+    fixture_changes:
+      scene_task2_table:
+        delta_xy_m:
+        - -1.9635680224331484
+        - -0.3813787498304096
+        delta_yaw_deg: -35.57893770249231
+    shared_transform:
+      anchor_xy_m:
+      - 0.989
+      - -0.115
+      shared_xy_m:
+      - -2.0994043194251963
+      - -0.29829937616902624
+      shared_yaw_deg: -39.119201959986285
+    support:
+      pantene_bottle:
+        table: scene_task2_table
+        table_local_xy_m:
+        - -0.09890730880135144
+        - 0.16104378486541898
+        minimum_edge_margin_m: 0.15489269119864854
+    bottle_box_gap_m: {}
+    target_bearing_deg:
+      pantene_bottle: 0.5851375714214052
+    robot_spawn: *id001
+    schema: g1_room_randomization_20261009_v1
+    task_id: task1
+    seed: 261022000
+    attempt: 0
+    style: 0
+    visual:
+      seed: 261022000
+      task3_downward_pitch_deg: null
+      room_half_extent_m: 8.5
+      room_wall_height_m: 3.5
+      wall_tint:
+      - 0.9703110439391355
+      - 0.8690319908761495
+      - 0.9853938824006753
+      floor_tint:
+      - 0.8643669950361405
+      - 0.8414085932083577
+      - 0.7294733222333961
+      wall_texture: white_stucco
+      floor_texture: wood_floor
+      window_x_m: -0.048868482635213706
+      key_light_xy_m:
+      - -0.5398343600860993
+      - 1.1427597590193015
+      key_light_direction:
+      - 0.4645125729744265
+      - 0.13326046265875102
+      - -1.1943480358366987
+      key_light_diffuse:
+      - 1.434843264211365
+      - 1.0101296580048011
+      - 0.6887247668214552
+      fill_light_diffuse:
+      - 0.22
+      - 0.17
+      - 0.12
+      light_intensity_factor: 1.147874611369092
+    assets_root: "@REPO@/assets/input"
+  stag_randomization:
+    schema: g1_stag_collection_contract_v2
+    spec_schema: stag_randomization_v2_3x
+    policy_version: room_randomization_20261009_v1
+    spec_source_path: "@REPO@/assets/input/f5141728aaa977/room_stag_zero_spec.yaml"
+    spec_sha256: f5141728aaa977d788a29f2bf9aeae4975cb3da45817b6a15f04e143022d62d1
+    task_id: task1
+    sample_seed: 261022000
+    mixture_component: nominal
+    sampling_mode: legacy_component
+    parameter_activation: all
+    selected_parameter_group: null
+    recommended_rollouts_per_scene: 1
+    range_scale: 1.0
+    all_randomized_parameters:
+      robot_start:
+        delta_xy_m:
+        - 0.0
+        - 0.0
+        delta_yaw_deg: 0.0
+      bottle_pose:
+        delta_xy_m:
+        - 0.0
+        - 0.0
+        delta_yaw_deg: 0.0
+    core_radius_constraint: null
+    anchor_object_map:
+      bottle: pantene_bottle
+    anchor_visibility_proxy_map:
+      bottle: pantene_bottle
+    phases:
+    - name: approach_bottle
+      active_anchor: bottle
+      visibility:
+        min_visible_frame_ratio: 0.75
+    - name: pregrasp_and_grasp
+      active_anchor: bottle
+      visibility:
+        min_visible_frame_ratio: 0.9
+        max_consecutive_invisible_sec: 0.25
+    - name: lift
+      active_anchor: bottle
+      visibility:
+        min_visible_frame_ratio: 0.7
+    task_specific_precheck:
+    - bottle_must_remain_on_table
+    - bottle_must_be_reachable_after_approach
+    - final_approach_must_keep_bottle_inside_camera_fov
+    frozen_properties:
+    - robot_morphology
+    - camera_intrinsics
+    - camera_mount
+    - object_mass
+    - object_friction
+    - articulation_dynamics
+    - controller_gains
+    - task_semantics
+    task_specific_camera_override: null
+    frozen_task_properties: []
+    pre_rollout_max_anchor_bearing_deg: 35.0
+    visual_observability:
+      enabled: true
+      pre_rollout_geometry_check:
+        require_active_anchor_projectable: true
+        require_next_anchor_reacquirable: true
+        min_projected_bbox_area_fraction: 0.001
+        max_anchor_bearing_deg_from_camera_forward:
+          nominal: 35
+          diverse: 45
+          visual_boundary: 55
+      post_rollout_check:
+        default_min_visible_frame_ratio: 0.7
+        manipulation_min_visible_frame_ratio: 0.85
+        max_consecutive_active_anchor_invisible_sec:
+          nominal: 0.4
+          diverse: 0.6
+          visual_boundary: 0.8
+        min_next_anchor_visible_lead_time_sec: 0.5
+        min_active_anchor_bbox_area_fraction: 0.0008
+        allow_short_occlusion: true
+    production_acceptance:
+      require_physical_success: true
+      require_finite_rollout: true
+      require_visual_observability_per_episode: false
+      visual_range_calibrated_before_collection: true
+      visual_audit_probability: 0.03
+    room_randomization: *id002
+sampler_attempt: 1

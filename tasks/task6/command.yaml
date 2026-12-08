@@ -1,0 +1,23 @@
+schema: g1_semantic_task_v1
+id: task6_vla_forward
+description: 沿三张桌子的折线路线，右手把第一张桌子的瓶子放入第二张桌子的盒子，再用左手抓起第二张桌子的另一瓶并放入第三张桌子的盒子。
+scene_instance: "@TASK@/scene.yaml"
+steps:
+- op: grasp
+  object: pantene_bottle
+  hand: right
+  template: bottle_side_grasp_right
+- op: place_in
+  object: pantene_bottle
+  target: b_task2_open_box
+  hand: right
+  template: container_place_in_right
+- op: grasp
+  object: b_pantene_bottle
+  hand: left
+  template: cola_side_grasp_left_table_approach
+- op: place_in
+  object: b_pantene_bottle
+  target: c_task2_open_box
+  hand: left
+  template: container_place_in_left_candidate

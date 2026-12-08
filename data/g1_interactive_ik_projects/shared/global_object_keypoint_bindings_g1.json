@@ -1,0 +1,318 @@
+{
+  "schema": "g1_global_object_keypoint_bindings_v1",
+  "records": [
+    {
+      "binding_id": "binding_425628e8f5417ef2",
+      "display_name": "container_place_in_right / preplace / right_foot",
+      "object_category": "open_box",
+      "keypoint": "right_foot",
+      "relative_position": [
+        0.2627981087954562,
+        -0.10062152541164589,
+        0.0027930264190920706
+      ],
+      "relative_quaternion_wxyz": [
+        0.9997886929955863,
+        -0.00018986599148139273,
+        0.010887234867244314,
+        0.017435636668279263
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "task2_open_box.json",
+      "source_phase_label": "preplace",
+      "source_object_name": "task2_open_box",
+      "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_5f981d72900b76df",
+      "display_name": "bottle_side_grasp_right / pregrasp / pelvis",
+      "object_category": "bottle",
+      "keypoint": "pelvis",
+      "relative_position": [
+        -0.13468259596886656,
+        -0.46278037030751656,
+        -0.20442688173390622
+      ],
+      "relative_quaternion_wxyz": [
+        0.7039042293530705,
+        7.912697927073821e-35,
+        7.841505811896249e-35,
+        0.7102948936173342
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": false,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_7866e5dc6bb53a62",
+      "display_name": "container_place_in_right / new_phase / right_hand",
+      "object_category": "open_box",
+      "keypoint": "right_hand",
+      "relative_position": [
+        0.7615259818042599,
+        -0.11613943541881928,
+        1.0391643588209676
+      ],
+      "relative_quaternion_wxyz": [
+        0.6905438394693024,
+        0.15063643566617504,
+        0.678652340376549,
+        0.1997219840734046
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "task2_open_box.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "task2_open_box",
+      "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_7b13781446d1ef99",
+      "display_name": "container_place_in_right / preplace / left_foot",
+      "object_category": "open_box",
+      "keypoint": "left_foot",
+      "relative_position": [
+        0.25314637567164333,
+        0.1361988521204332,
+        0.0019529166034296893
+      ],
+      "relative_quaternion_wxyz": [
+        0.9980454299302994,
+        0.001046545643164002,
+        -0.06001068504958841,
+        0.01740523534284269
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "task2_open_box.json",
+      "source_phase_label": "preplace",
+      "source_object_name": "task2_open_box",
+      "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_98c257c5bfde163d",
+      "display_name": "bottle_side_grasp_right / pregrasp / right_hand",
+      "object_category": "bottle",
+      "keypoint": "right_hand",
+      "relative_position": [
+        0.09101500694940161,
+        -0.06852848222014805,
+        -0.05358391283362696
+      ],
+      "relative_quaternion_wxyz": [
+        0.061861003552546236,
+        0.051239773402899376,
+        0.6927743042827831,
+        0.7166669136960331
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_baa39b9ecef78213",
+      "display_name": "bottle_side_grasp_right / pregrasp / right_foot",
+      "object_category": "bottle",
+      "keypoint": "right_foot",
+      "relative_position": [
+        -0.0159311434336984,
+        -0.48935221991539385,
+        -0.8743526289284238
+      ],
+      "relative_quaternion_wxyz": [
+        0.7038624978815776,
+        -0.007734323183244945,
+        0.007664735941073302,
+        0.7102527832706867
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_bdc2055178fe4e0e",
+      "display_name": "bottle_side_grasp_right / pregrasp / left_foot",
+      "object_category": "bottle",
+      "keypoint": "left_foot",
+      "relative_position": [
+        -0.2527262992379223,
+        -0.5145163390244442,
+        -0.8737550007344738
+      ],
+      "relative_quaternion_wxyz": [
+        0.7365438209510521,
+        0.044651365866553425,
+        -0.04010776862598205,
+        0.6737216207313822
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_c0837fefa3693a3f",
+      "display_name": "container_place_in_right / preplace / head",
+      "object_category": "open_box",
+      "keypoint": "head",
+      "relative_position": [
+        0.31792581820958854,
+        0.019975126281080138,
+        1.1842415600756842
+      ],
+      "relative_quaternion_wxyz": [
+        0.9995434710688595,
+        -0.0011612104587973204,
+        0.021424686339016993,
+        -0.02127166775692643
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "task2_open_box.json",
+      "source_phase_label": "preplace",
+      "source_object_name": "task2_open_box",
+      "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_c7b7ef75d69f829a",
+      "display_name": "bottle_side_grasp_right / pregrasp / left_hand",
+      "object_category": "bottle",
+      "keypoint": "left_hand",
+      "relative_position": [
+        -0.4462260339802339,
+        -0.22576901685693282,
+        0.030683844284501105
+      ],
+      "relative_quaternion_wxyz": [
+        0.18091403612515095,
+        -0.06464208256677234,
+        -0.6847195085313598,
+        -0.7030296631941723
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_d91cd2d49c5e26ed",
+      "display_name": "container_place_in_right / new_phase / head",
+      "object_category": "open_box",
+      "keypoint": "head",
+      "relative_position": [
+        0.31792581820958854,
+        0.019975126281080138,
+        1.1842415600756842
+      ],
+      "relative_quaternion_wxyz": [
+        0.9997670482021578,
+        -0.0006548728558830342,
+        0.021446135689151758,
+        0.002341737536395053
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "task2_open_box.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "task2_open_box",
+      "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_ec1b57d698729528",
+      "display_name": "container_place_in_right / preplace / left_hand",
+      "object_category": "open_box",
+      "keypoint": "left_hand",
+      "relative_position": [
+        0.598126760890786,
+        0.27740005040054305,
+        0.966404525905059
+      ],
+      "relative_quaternion_wxyz": [
+        0.5094896139124566,
+        0.5024390821168824,
+        0.48448653589885,
+        0.5032376164493402
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "task2_open_box.json",
+      "source_phase_label": "preplace",
+      "source_object_name": "task2_open_box",
+      "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_f59fb92ec678b1bd",
+      "display_name": "bottle_side_grasp_right / pregrasp / head",
+      "object_category": "bottle",
+      "keypoint": "head",
+      "relative_position": [
+        -0.1347773887130877,
+        -0.4636869536357215,
+        0.2112458920680964
+      ],
+      "relative_quaternion_wxyz": [
+        0.7033517726066734,
+        -0.015201524180001492,
+        0.015141970052133644,
+        0.7105180633710839
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": false,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_task2_open_box_right_hand_preplace_v1",
+      "display_name": "open_box / right_hand / task2 preplace migration",
+      "object_category": "open_box",
+      "keypoint": "right_hand",
+      "relative_position": [
+        0.6086292686098425,
+        -0.30143139680726233,
+        1.1301373101479717
+      ],
+      "relative_quaternion_wxyz": [
+        0.6905438394693024,
+        0.15063643566617504,
+        0.678652340376549,
+        0.1997219840734046
+      ],
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "task2_open_box.json",
+      "source_phase_label": "preplace",
+      "migration": "world_absolute_to_task2_open_box_object_relative_v1",
+      "source_object_name": "task2_open_box",
+      "source_scene_instance_id": "task2_reference",
+      "binding_frame_kind": "interaction_object_rigid_frame_v1"
+    }
+  ]
+}

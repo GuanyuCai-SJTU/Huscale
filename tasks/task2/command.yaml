@@ -1,0 +1,14 @@
+schema: g1_semantic_task_v1
+id: task2_vla_forward
+description: 用右手拿起瓶子，走到前方另一张桌子，把瓶子放入桌上的盒子。
+scene_instance: "@TASK@/scene.yaml"
+steps:
+- op: grasp
+  object: pantene_bottle
+  hand: right
+  template: bottle_side_grasp_right
+- op: place_in
+  object: pantene_bottle
+  target: b_task2_open_box
+  hand: right
+  template: container_place_in_right

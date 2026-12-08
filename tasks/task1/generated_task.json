@@ -1,0 +1,947 @@
+{
+  "schema": "g1_interactive_task_segments_v1",
+  "artifact_role": "task_level_authoring_targets_only",
+  "project_schema": "g1_semantic_task_v1",
+  "project_path": "@TASK@/generated_task.backend_project.json",
+  "execution_context": {
+    "task_id": "task1_vla_forward",
+    "language_prompt": "走到瓶子前，用右手抓起并举起瓶子。",
+    "scene_mjcf_path": "@TASK@/scene_room.xml",
+    "scene_metadata_path": "@TASK@/metadata.json",
+    "navigation_default_full_dof_mujoco": [
+      0.0,
+      0.0,
+      0.0,
+      0.17489998042583466,
+      -0.2950117886066437,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.17489998042583466,
+      -0.15312176942825317,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5.647115904139355e-05,
+      1.1152912378311157,
+      0.0,
+      0.0,
+      -0.7653329372406006,
+      0.0,
+      0.0,
+      5.647115904139355e-05,
+      -1.1535866260528564,
+      0.0,
+      0.0,
+      0.7147141695022583,
+      0.0,
+      0.0
+    ],
+    "auto_route_default_pose_path": "@REPO@/data/g1_interactive_ik_projects/shared/manual_route_default_pose_g1.json",
+    "scene_object_pose_contract": {
+      "schema": "g1_scene_object_initial_poses_v1",
+      "initialization_only": true,
+      "runtime_state_override_allowed": false,
+      "object_frames": [
+        {
+          "name": "pantene_bottle",
+          "object_type": "bottle",
+          "position": [
+            -0.9613116465686726,
+            -0.30785282355753596,
+            0.8765
+          ],
+          "quaternion_wxyz": [
+            0.45726139692969026,
+            0.0,
+            0.0,
+            -0.8893323421971724
+          ],
+          "pose_source": "mjcf_body",
+          "mjcf_body_name": "scene_pantene_bottle",
+          "pose_editable": true,
+          "parent_object_name": null,
+          "binding_base_object_name": "pantene_bottle",
+          "binding_frame_kind": "asset_base_rigid_frame_v1"
+        },
+        {
+          "name": "scene_task2_table",
+          "object_type": "table",
+          "position": [
+            -0.9745680224331484,
+            -0.4963787498304096,
+            0.375
+          ],
+          "quaternion_wxyz": [
+            0.9521855644399533,
+            0.0,
+            0.0,
+            -0.30552029535231806
+          ],
+          "pose_source": "mjcf_body",
+          "mjcf_body_name": "scene_task2_table",
+          "pose_editable": false,
+          "parent_object_name": null,
+          "binding_base_object_name": "scene_task2_table",
+          "binding_frame_kind": "asset_base_rigid_frame_v1"
+        }
+      ]
+    },
+    "stag_randomization": {
+      "schema": "g1_stag_collection_contract_v2",
+      "spec_schema": "stag_randomization_v2_3x",
+      "policy_version": "room_randomization_20261009_v1",
+      "spec_source_path": "@REPO@/assets/input/f5141728aaa977/room_stag_zero_spec.yaml",
+      "spec_sha256": "f5141728aaa977d788a29f2bf9aeae4975cb3da45817b6a15f04e143022d62d1",
+      "task_id": "task1",
+      "sample_seed": 261022000,
+      "mixture_component": "nominal",
+      "sampling_mode": "legacy_component",
+      "parameter_activation": "all",
+      "selected_parameter_group": null,
+      "recommended_rollouts_per_scene": 1,
+      "range_scale": 1.0,
+      "all_randomized_parameters": {
+        "robot_start": {
+          "delta_xy_m": [
+            0.0,
+            0.0
+          ],
+          "delta_yaw_deg": 0.0
+        },
+        "bottle_pose": {
+          "delta_xy_m": [
+            0.0,
+            0.0
+          ],
+          "delta_yaw_deg": 0.0
+        }
+      },
+      "core_radius_constraint": null,
+      "anchor_object_map": {
+        "bottle": "pantene_bottle"
+      },
+      "anchor_visibility_proxy_map": {
+        "bottle": "pantene_bottle"
+      },
+      "phases": [
+        {
+          "name": "approach_bottle",
+          "active_anchor": "bottle",
+          "visibility": {
+            "min_visible_frame_ratio": 0.75
+          }
+        },
+        {
+          "name": "pregrasp_and_grasp",
+          "active_anchor": "bottle",
+          "visibility": {
+            "min_visible_frame_ratio": 0.9,
+            "max_consecutive_invisible_sec": 0.25
+          }
+        },
+        {
+          "name": "lift",
+          "active_anchor": "bottle",
+          "visibility": {
+            "min_visible_frame_ratio": 0.7
+          }
+        }
+      ],
+      "task_specific_precheck": [
+        "bottle_must_remain_on_table",
+        "bottle_must_be_reachable_after_approach",
+        "final_approach_must_keep_bottle_inside_camera_fov"
+      ],
+      "frozen_properties": [
+        "robot_morphology",
+        "camera_intrinsics",
+        "camera_mount",
+        "object_mass",
+        "object_friction",
+        "articulation_dynamics",
+        "controller_gains",
+        "task_semantics"
+      ],
+      "task_specific_camera_override": null,
+      "frozen_task_properties": [],
+      "pre_rollout_max_anchor_bearing_deg": 35.0,
+      "visual_observability": {
+        "enabled": true,
+        "pre_rollout_geometry_check": {
+          "require_active_anchor_projectable": true,
+          "require_next_anchor_reacquirable": true,
+          "min_projected_bbox_area_fraction": 0.001,
+          "max_anchor_bearing_deg_from_camera_forward": {
+            "nominal": 35,
+            "diverse": 45,
+            "visual_boundary": 55
+          }
+        },
+        "post_rollout_check": {
+          "default_min_visible_frame_ratio": 0.7,
+          "manipulation_min_visible_frame_ratio": 0.85,
+          "max_consecutive_active_anchor_invisible_sec": {
+            "nominal": 0.4,
+            "diverse": 0.6,
+            "visual_boundary": 0.8
+          },
+          "min_next_anchor_visible_lead_time_sec": 0.5,
+          "min_active_anchor_bbox_area_fraction": 0.0008,
+          "allow_short_occlusion": true
+        }
+      },
+      "production_acceptance": {
+        "require_physical_success": true,
+        "require_finite_rollout": true,
+        "require_visual_observability_per_episode": false,
+        "visual_range_calibrated_before_collection": true,
+        "visual_audit_probability": 0.03
+      },
+      "room_randomization": {
+        "fixture_changes": {
+          "scene_task2_table": {
+            "delta_xy_m": [
+              -1.9635680224331484,
+              -0.3813787498304096
+            ],
+            "delta_yaw_deg": -35.57893770249231
+          }
+        },
+        "shared_transform": {
+          "anchor_xy_m": [
+            0.989,
+            -0.115
+          ],
+          "shared_xy_m": [
+            -2.0994043194251963,
+            -0.29829937616902624
+          ],
+          "shared_yaw_deg": -39.119201959986285
+        },
+        "support": {
+          "pantene_bottle": {
+            "table": "scene_task2_table",
+            "table_local_xy_m": [
+              -0.09890730880135144,
+              0.16104378486541898
+            ],
+            "minimum_edge_margin_m": 0.15489269119864854
+          }
+        },
+        "bottle_box_gap_m": {},
+        "target_bearing_deg": {
+          "pantene_bottle": 0.5851375714214052
+        },
+        "robot_spawn": {
+          "xyz": [
+            -2.4717894496234036,
+            -0.04869579998640988,
+            0.7915
+          ],
+          "quaternion_wxyz": [
+            0.9959468422822122,
+            0.0,
+            0.0,
+            -0.08994380105427169
+          ]
+        },
+        "schema": "g1_room_randomization_20261009_v1",
+        "task_id": "task1",
+        "seed": 261022000,
+        "attempt": 0,
+        "style": 0,
+        "visual": {
+          "seed": 261022000,
+          "task3_downward_pitch_deg": null,
+          "room_half_extent_m": 8.5,
+          "room_wall_height_m": 3.5,
+          "wall_tint": [
+            0.9703110439391355,
+            0.8690319908761495,
+            0.9853938824006753
+          ],
+          "floor_tint": [
+            0.8643669950361405,
+            0.8414085932083577,
+            0.7294733222333961
+          ],
+          "wall_texture": "white_stucco",
+          "floor_texture": "wood_floor",
+          "window_x_m": -0.048868482635213706,
+          "key_light_xy_m": [
+            -0.5398343600860993,
+            1.1427597590193015
+          ],
+          "key_light_direction": [
+            0.4645125729744265,
+            0.13326046265875102,
+            -1.1943480358366987
+          ],
+          "key_light_diffuse": [
+            1.434843264211365,
+            1.0101296580048011,
+            0.6887247668214552
+          ],
+          "fill_light_diffuse": [
+            0.22,
+            0.17,
+            0.12
+          ],
+          "light_intensity_factor": 1.147874611369092
+        },
+        "assets_root": "@REPO@/assets/input"
+      }
+    }
+  },
+  "world_frame": "mujoco_scene_world_z_up",
+  "quaternion_convention": "wxyz",
+  "segments": [
+    {
+      "index": 0,
+      "segment_id": "sonic_001",
+      "segment_type": "sonic",
+      "name": "approach_navigation",
+      "reference_ownership": "sonic_navigation",
+      "handoff_duration_s": 1.0,
+      "navigation": {
+        "planner": "sonic_target_velocity_v2_offline",
+        "target_object_name": "pantene_bottle",
+        "goal_root_position": [
+          -1.2593361530793947,
+          0.07094325128738055,
+          0.7915
+        ],
+        "goal_facing_yaw_rad": -0.6119318124360923,
+        "required_via_points_xy_m": [],
+        "nominal_speed_m_s": 0.4,
+        "departure_retreat_m": 0.0,
+        "terminal_hold_s": 0.0,
+        "upper_body_reference_source": "shared_auto_route_default",
+        "allow_goal_inside_target_obstacle": true,
+        "planning_obstacle_exclusions": [],
+        "carry_reference": {
+          "enabled": false,
+          "held_objects": [],
+          "upper_body_source": "previous_reference_terminal",
+          "implementation": "offline_reference_generation"
+        },
+        "start_pose_source": "authored_task_initial_root_pose",
+        "global_route_source": "scene_collision_aware_route_planner",
+        "reference_ownership": "sonic_navigation",
+        "clear_ik_corrections_before_start": true,
+        "offline_planning_freezes_simulation_time": true,
+        "uses_sonic_online_controller": false,
+        "start_root_position": [
+          -2.4717894496234036,
+          -0.04869579998640988,
+          0.7915
+        ],
+        "start_facing_yaw_rad": -0.18013103442974057
+      }
+    },
+    {
+      "index": 1,
+      "segment_id": "ik_001",
+      "segment_type": "ik",
+      "name": "Programmatic IK segment 1",
+      "reference_ownership": "manipulation_ik",
+      "handoff_duration_s": 1.0,
+      "ik_plan": {
+        "schema": "g1_interactive_phase_keypoints_v2",
+        "artifact_role": "authoring_targets_only",
+        "contains_rollout_joint_reference": false,
+        "preview_solution_is_runtime_input": false,
+        "project_schema": "g1_semantic_task_v1",
+        "project_path": "@TASK@/generated_task.backend_project.json",
+        "world_frame": "mujoco_scene_world_z_up",
+        "quaternion_convention": "wxyz",
+        "keypoint_order": [
+          "pelvis",
+          "left_hand",
+          "right_hand",
+          "head",
+          "left_foot",
+          "right_foot"
+        ],
+        "robot": {
+          "interaction_start": {
+            "position": [
+              -1.2593361530793947,
+              0.07094325128738055,
+              0.7915
+            ],
+            "yaw_rad": -0.6119318124360923
+          },
+          "auto_route_default_pose_path": "@REPO@/data/g1_interactive_ik_projects/shared/manual_route_default_pose_g1.json",
+          "auto_route_default_full_dof": [
+            0.0,
+            0.0,
+            0.0,
+            0.17489998042583466,
+            -0.2950117886066437,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.17489998042583466,
+            -0.15312176942825317,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.647115904139355e-05,
+            1.1152912378311157,
+            0.0,
+            0.0,
+            -0.7653329372406006,
+            0.0,
+            0.0,
+            5.647115904139355e-05,
+            -1.1535866260528564,
+            0.0,
+            0.0,
+            0.7147141695022583,
+            0.0,
+            0.0
+          ],
+          "operation_initial_full_dof": [
+            0.0,
+            0.0,
+            0.0,
+            0.17489998042583466,
+            -0.2950117886066437,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.17489998042583466,
+            -0.15312176942825317,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.647115904139355e-05,
+            1.1152912378311157,
+            0.0,
+            0.0,
+            -0.7653329372406006,
+            0.0,
+            0.0,
+            5.647115904139355e-05,
+            -1.1535866260528564,
+            0.0,
+            0.0,
+            0.7147141695022583,
+            0.0,
+            0.0
+          ],
+          "operation_initial_pose_edited": false,
+          "handoff_duration_s": 0.0
+        },
+        "objects_at_authoring_time": [
+          {
+            "name": "pantene_bottle",
+            "object_type": "bottle",
+            "position": [
+              -0.9613116465686726,
+              -0.30785282355753596,
+              0.8765
+            ],
+            "quaternion_wxyz": [
+              0.45726139692969026,
+              0.0,
+              0.0,
+              -0.8893323421971724
+            ],
+            "pose_source": "mjcf_body",
+            "mjcf_body_name": "scene_pantene_bottle",
+            "pose_editable": true,
+            "parent_object_name": null,
+            "binding_base_object_name": "pantene_bottle",
+            "binding_frame_kind": "asset_base_rigid_frame_v1"
+          },
+          {
+            "name": "scene_task2_table",
+            "object_type": "table",
+            "position": [
+              -0.9745680224331484,
+              -0.4963787498304096,
+              0.375
+            ],
+            "quaternion_wxyz": [
+              0.9521855644399533,
+              0.0,
+              0.0,
+              -0.30552029535231806
+            ],
+            "pose_source": "mjcf_body",
+            "mjcf_body_name": "scene_task2_table",
+            "pose_editable": false,
+            "parent_object_name": null,
+            "binding_base_object_name": "scene_task2_table",
+            "binding_frame_kind": "asset_base_rigid_frame_v1"
+          }
+        ],
+        "phases": [
+          {
+            "index": 0,
+            "name": "pregrasp",
+            "phase_type": "spatial_motion",
+            "duration_s": 2.0,
+            "hands": {
+              "left": "open",
+              "right": "open"
+            },
+            "keypoints": {
+              "pelvis": {
+                "active": true,
+                "orientation_enabled": false,
+                "representation": "object_relative",
+                "object_name": "pantene_bottle",
+                "interaction_object_name": "pantene_bottle",
+                "binding_frame_kind": "asset_base_rigid_frame_v1",
+                "object_category": "bottle",
+                "global_binding_id": "binding_5f981d72900b76df",
+                "relative_position": [
+                  -0.1346825959688667,
+                  -0.46278037030751684,
+                  -0.20442688173390627
+                ],
+                "relative_quaternion_wxyz": [
+                  0.7039042293530705,
+                  7.912697927073821e-35,
+                  7.841505811896248e-35,
+                  0.7102948936173341
+                ]
+              },
+              "left_hand": {
+                "active": true,
+                "orientation_enabled": true,
+                "representation": "object_relative",
+                "object_name": "pantene_bottle",
+                "interaction_object_name": "pantene_bottle",
+                "binding_frame_kind": "asset_base_rigid_frame_v1",
+                "object_category": "bottle",
+                "global_binding_id": "binding_c7b7ef75d69f829a",
+                "relative_position": [
+                  -0.4462260339802342,
+                  -0.22576901685693287,
+                  0.030683844284501112
+                ],
+                "relative_quaternion_wxyz": [
+                  0.18091403612515103,
+                  -0.06464208256677233,
+                  -0.6847195085313599,
+                  -0.7030296631941723
+                ]
+              },
+              "right_hand": {
+                "active": true,
+                "orientation_enabled": true,
+                "representation": "object_relative",
+                "object_name": "pantene_bottle",
+                "interaction_object_name": "pantene_bottle",
+                "binding_frame_kind": "asset_base_rigid_frame_v1",
+                "object_category": "bottle",
+                "global_binding_id": "binding_98c257c5bfde163d",
+                "relative_position": [
+                  0.09101500694940165,
+                  -0.0685284822201481,
+                  -0.05358391283362697
+                ],
+                "relative_quaternion_wxyz": [
+                  0.0618610035525463,
+                  0.05123977340289938,
+                  0.6927743042827831,
+                  0.7166669136960332
+                ]
+              },
+              "head": {
+                "active": true,
+                "orientation_enabled": false,
+                "representation": "object_relative",
+                "object_name": "pantene_bottle",
+                "interaction_object_name": "pantene_bottle",
+                "binding_frame_kind": "asset_base_rigid_frame_v1",
+                "object_category": "bottle",
+                "global_binding_id": "binding_f59fb92ec678b1bd",
+                "relative_position": [
+                  -0.13477738871308775,
+                  -0.4636869536357219,
+                  0.21124589206809663
+                ],
+                "relative_quaternion_wxyz": [
+                  0.7033517726066734,
+                  -0.015201524180001494,
+                  0.015141970052133646,
+                  0.710518063371084
+                ]
+              },
+              "left_foot": {
+                "active": true,
+                "orientation_enabled": true,
+                "representation": "object_relative",
+                "object_name": "pantene_bottle",
+                "interaction_object_name": "pantene_bottle",
+                "binding_frame_kind": "asset_base_rigid_frame_v1",
+                "object_category": "bottle",
+                "global_binding_id": "binding_bdc2055178fe4e0e",
+                "relative_position": [
+                  -0.25272629923792245,
+                  -0.5145163390244445,
+                  -0.8737550007344741
+                ],
+                "relative_quaternion_wxyz": [
+                  0.7365438209510522,
+                  0.04465136586655343,
+                  -0.04010776862598205,
+                  0.6737216207313822
+                ]
+              },
+              "right_foot": {
+                "active": true,
+                "orientation_enabled": true,
+                "representation": "object_relative",
+                "object_name": "pantene_bottle",
+                "interaction_object_name": "pantene_bottle",
+                "binding_frame_kind": "asset_base_rigid_frame_v1",
+                "object_category": "bottle",
+                "global_binding_id": "binding_baa39b9ecef78213",
+                "relative_position": [
+                  -0.01593114343369842,
+                  -0.4893522199153942,
+                  -0.8743526289284244
+                ],
+                "relative_quaternion_wxyz": [
+                  0.7038624978815776,
+                  -0.007734323183244943,
+                  0.0076647359410733015,
+                  0.7102527832706866
+                ]
+              }
+            },
+            "runtime_compensation": {
+              "enabled": true,
+              "keypoints": [
+                "right_hand"
+              ],
+              "gain": 1.0,
+              "replan_attempts": 1,
+              "stop_rule": "bounded_replan_on_physical_phase_failure",
+              "freeze_simulation_time": true,
+              "seed_source": "current_phase_reference",
+              "algorithm": "humanoidverse.deploy_gripper.phase_keypoint_runtime.live_bound_base_single_sample_compensation",
+              "direct_joint_offset_used": false
+            },
+            "phase_start_posture_holds": []
+          },
+          {
+            "index": 1,
+            "name": "grasp",
+            "phase_type": "close_hand",
+            "duration_s": 1.0,
+            "hands": {
+              "left": "open",
+              "right": "closed"
+            },
+            "keypoints": {
+              "pelvis": {
+                "active": false,
+                "orientation_enabled": false,
+                "representation": "unconstrained"
+              },
+              "left_hand": {
+                "active": false,
+                "orientation_enabled": false,
+                "representation": "unconstrained"
+              },
+              "right_hand": {
+                "active": false,
+                "orientation_enabled": false,
+                "representation": "unconstrained"
+              },
+              "head": {
+                "active": false,
+                "orientation_enabled": false,
+                "representation": "unconstrained"
+              },
+              "left_foot": {
+                "active": false,
+                "orientation_enabled": false,
+                "representation": "unconstrained"
+              },
+              "right_foot": {
+                "active": false,
+                "orientation_enabled": false,
+                "representation": "unconstrained"
+              }
+            },
+            "runtime_compensation": {
+              "enabled": false,
+              "keypoints": [],
+              "gain": 1.0,
+              "replan_attempts": 1,
+              "stop_rule": "bounded_replan_on_physical_phase_failure",
+              "freeze_simulation_time": true,
+              "seed_source": "current_phase_reference",
+              "algorithm": "humanoidverse.deploy_gripper.phase_keypoint_runtime.live_bound_base_single_sample_compensation",
+              "direct_joint_offset_used": false
+            },
+            "phase_start_posture_holds": []
+          },
+          {
+            "index": 2,
+            "name": "lift",
+            "phase_type": "spatial_motion",
+            "duration_s": 2.0,
+            "hands": {
+              "left": "open",
+              "right": "closed"
+            },
+            "keypoints": {
+              "pelvis": {
+                "active": false,
+                "orientation_enabled": false,
+                "representation": "unconstrained"
+              },
+              "left_hand": {
+                "active": false,
+                "orientation_enabled": false,
+                "representation": "unconstrained"
+              },
+              "right_hand": {
+                "active": false,
+                "orientation_enabled": false,
+                "representation": "unconstrained"
+              },
+              "head": {
+                "active": false,
+                "orientation_enabled": false,
+                "representation": "unconstrained"
+              },
+              "left_foot": {
+                "active": false,
+                "orientation_enabled": false,
+                "representation": "unconstrained"
+              },
+              "right_foot": {
+                "active": false,
+                "orientation_enabled": false,
+                "representation": "unconstrained"
+              }
+            },
+            "runtime_compensation": {
+              "enabled": false,
+              "keypoints": [],
+              "gain": 1.0,
+              "replan_attempts": 1,
+              "stop_rule": "bounded_replan_on_physical_phase_failure",
+              "freeze_simulation_time": true,
+              "seed_source": "current_phase_reference",
+              "algorithm": "humanoidverse.deploy_gripper.phase_keypoint_runtime.live_bound_base_single_sample_compensation",
+              "direct_joint_offset_used": false
+            },
+            "phase_start_posture_holds": [],
+            "default_pose_recovery_mode": "phase_start_xy_yaw_grounded_shared_dof_v1",
+            "joint_posture_prior": {
+              "representation": "phase_start_relative_full_dof_delta",
+              "joint_names": [
+                "left_hip_pitch_joint",
+                "left_hip_roll_joint",
+                "left_hip_yaw_joint",
+                "left_knee_joint",
+                "left_ankle_pitch_joint",
+                "left_ankle_roll_joint",
+                "right_hip_pitch_joint",
+                "right_hip_roll_joint",
+                "right_hip_yaw_joint",
+                "right_knee_joint",
+                "right_ankle_pitch_joint",
+                "right_ankle_roll_joint",
+                "waist_yaw_joint",
+                "waist_roll_joint",
+                "waist_pitch_joint",
+                "left_shoulder_pitch_joint",
+                "left_shoulder_roll_joint",
+                "left_shoulder_yaw_joint",
+                "left_elbow_joint",
+                "left_wrist_roll_joint",
+                "left_wrist_pitch_joint",
+                "left_wrist_yaw_joint",
+                "right_shoulder_pitch_joint",
+                "right_shoulder_roll_joint",
+                "right_shoulder_yaw_joint",
+                "right_elbow_joint",
+                "right_wrist_roll_joint",
+                "right_wrist_pitch_joint",
+                "right_wrist_yaw_joint"
+              ],
+              "delta_rad": [
+                0.14817585854832532,
+                -0.015217213868893522,
+                0.00021082922642633157,
+                -0.9619342562561417,
+                0.571519117106142,
+                0.003296339472344782,
+                0.19143036639021233,
+                -0.008060211819967935,
+                0.007789499284420316,
+                -0.949656307410851,
+                0.5228522815938214,
+                0.00131328958923722,
+                -0.19748742513619097,
+                -0.06322566619572051,
+                -0.24905050372435045,
+                0.10072530394609608,
+                0.04595723335118307,
+                0.1264286677001475,
+                0.219386242968866,
+                -0.034642723844070855,
+                -0.09113009247202436,
+                -0.12623741721476003,
+                0.32561919048990456,
+                -0.5260342477545122,
+                -0.098140877505542,
+                -0.4548616380391948,
+                0.0947684823911158,
+                0.15679951019117988,
+                0.19443369849685602
+              ],
+              "soft_constraint_only": true,
+              "regularization_source": "shared_whole_body_ik_joint_regularization"
+            }
+          }
+        ],
+        "runtime_execution_contract": {
+          "planning_freezes_simulation_time": true,
+          "planning_mode": "just_in_time_one_phase_at_a_time",
+          "preview_joint_results_must_be_ignored": true,
+          "project_solution_cache_must_be_ignored": true,
+          "execution_order": "navigation_terminal_to_operation_default_then_phase_by_phase",
+          "phase_target_semantics": "phase_end_cartesian_pose",
+          "phase_seed_source": "previous_phase_current_reference_endpoint",
+          "reference_switch_start": "current_tracked_reference_endpoint",
+          "position_and_joint_interpolation": "quintic_smootherstep_c2",
+          "quaternion_interpolation": "slerp_with_quintic_time_parameter",
+          "hand_reference_interpolation": "quintic_smootherstep_c2",
+          "reference_seam_failure_policy": "reject_active_motion_switch",
+          "plan_next_phase_only_after_previous_phase_execution": true,
+          "bound_target_resolution": "live_asset_base_pose_times_immutable_base_relative_pose",
+          "binding_frame_kind": "asset_base_rigid_frame_v1",
+          "compensation_error": "immutable_preset_target_minus_actual_same_name_keypoint",
+          "compensated_target_role": "temporary_next_ik_target_only",
+          "correction_scope": "same_keypoint_current_and_all_remaining_phases_only",
+          "correction_measurement": "single_sample_at_phase_terminal",
+          "correction_update_rule": "current_cumulative_offset_plus_gain_times_immutable_preset_error",
+          "correction_accumulation": true,
+          "correction_error_accumulation": false,
+          "correction_target_offset_accumulation": true,
+          "compensation_stop_rule": "bounded_replan_on_physical_phase_failure",
+          "compensation_trigger": "independent_physical_phase_failure_only",
+          "compensation_error_role": "next_ik_target_and_diagnostic_only",
+          "compensation_has_position_or_rotation_gate": false,
+          "correction_storage": "current_cumulative_offset_per_keypoint",
+          "clear_corrections_before_sonic_reference": true,
+          "downstream_replan": "invalidate_corrected_phase_and_all_remaining_references_then_replan_in_order_from_updated_previous_reference_endpoint",
+          "correction_domain": "cartesian_keypoint_target",
+          "direct_joint_offset_used": false,
+          "joint_posture_prior_semantics": "phase_entry_relative_soft_ik_nominal_only",
+          "joint_posture_prior_uses_shared_regularization": true,
+          "joint_posture_prior_is_rollout_reference": false,
+          "physical_state_write_used": false
+        }
+      },
+      "interaction_object_names": [
+        "pantene_bottle"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "transition_index": 0,
+      "from_segment_id": "sonic_001",
+      "from_segment_type": "sonic",
+      "to_segment_id": "ik_001",
+      "to_segment_type": "ik",
+      "reference_owner_change": "sonic_navigation_to_manipulation_ik",
+      "source_endpoint": "current_tracked_reference_endpoint_after_source_settle",
+      "target_start": "destination_segment_reference_start",
+      "duration_s": 1.0,
+      "fps": 50,
+      "frame_count": 50,
+      "interpolation": {
+        "root_position": "quintic_smootherstep",
+        "root_quaternion_wxyz": "shortest_path_slerp",
+        "joint_q_29dof": "quintic_smootherstep",
+        "gripper_target": "preserve_source_then_follow_destination_event_schedule",
+        "shared_time_parameter": true,
+        "zero_endpoint_velocity": true,
+        "zero_endpoint_acceleration": true
+      },
+      "seam_validation": {
+        "new_motion_frame0_equals_active_reference_last_frame": true,
+        "source_endpoint_kept_once": true,
+        "destination_endpoint_kept_once": true,
+        "strictly_continuous_timestamps": true,
+        "quaternions_normalized_after_slerp": true,
+        "fail_closed_before_reference_activation": true
+      },
+      "planning_freezes_simulation_time": true,
+      "clear_ik_corrections_before_target": false
+    }
+  ],
+  "runtime_execution_contract": {
+    "execute_segments_in_order": true,
+    "planning_freezes_simulation_time": true,
+    "ik_segment_execution": "just_in_time_phase_by_phase",
+    "sonic_segment_execution": "offline_sonic_motion_generation_then_trained_lowlevel_tracking",
+    "sonic_is_global_route_planner": false,
+    "uses_sonic_online_controller": false,
+    "reference_handoff": "quintic_smootherstep_positions_and_joints_plus_slerp_quaternion",
+    "reference_handoff_default_duration_s": 1.0,
+    "reference_handoff_records": "top_level_transitions",
+    "all_segment_boundaries_require_handoff": true,
+    "handoff_validation_failure_action": "refuse_reference_activation",
+    "clear_ik_corrections_on_ik_to_sonic": true,
+    "next_ik_seed": "previous_segment_current_tracked_reference_endpoint",
+    "direct_joint_offset_used": false,
+    "physical_state_write_used": false
+  },
+  "physical_success_contract": {
+    "schema": "g1_physical_success_contract_v1",
+    "evaluation": "post_rollout_replay_state",
+    "terminal_check": {
+      "type": "stable_grasp",
+      "object": "pantene_bottle",
+      "hand": "right"
+    }
+  },
+  "generator_provenance": {
+    "generator_schema": "g1_task_compiler_v1",
+    "scene_template": "current_calibration_six_task_v1",
+    "scene_template_hash": "645bef94efbe8305fc6e419091f24431d1e16a641c31eeb9ca07bf89e5feb3e2",
+    "scene_instance": "task1_vla_forward",
+    "scene_instance_source": "@TASK@/scene.yaml",
+    "semantic_task": "@TASK@/command.yaml",
+    "backend_project_snapshot": "@TASK@/generated_task.backend_project.json",
+    "interaction_templates": [
+      {
+        "id": "bottle_side_grasp_right",
+        "hash": "3db214b7b69c771745491adcac4c46c078ba77691a781363eebb2f455f5ef2bd"
+      }
+    ],
+    "compiler_version": "g1_task_compiler_v1",
+    "seed": 261022000,
+    "source_asset_hashes": {
+      "scene_mjcf": "f078df6e2e7f499ba6319614e01ea7cbba18a93c943baaa32bc2cc6bf7154c87",
+      "scene_metadata": "645bef94efbe8305fc6e419091f24431d1e16a641c31eeb9ca07bf89e5feb3e2",
+      "default_pose": "ebb5b89a51e9f3f729dead779dbe4f2b681abd03624cec63b10107742582bc49",
+      "global_bindings": "36e9083c8a2e77bc12fec35cde4ddeed68446489a28bc8a9aaa0d5e5febd9758"
+    },
+    "generation_success": true,
+    "physical_task_success": null
+  }
+}

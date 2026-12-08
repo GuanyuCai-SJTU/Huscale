@@ -1,0 +1,9 @@
+schema: g1_semantic_task_v1
+id: task1_vla_forward
+description: 走到瓶子前，用右手抓起并举起瓶子。
+scene_instance: "@TASK@/scene.yaml"
+steps:
+- op: grasp
+  object: pantene_bottle
+  hand: right
+  template: bottle_side_grasp_right

@@ -1,0 +1,195 @@
+schema: g1_interaction_template_v1
+id: container_place_in_right
+object_category: bottle
+semantic: place_in
+status: ready
+profile_id: g1_bottle_compliant_v2
+parameters:
+  hand: right
+argument_categories:
+  object:
+  - bottle
+  target:
+  - open_box
+preconditions:
+- predicate: holding
+  hand: right
+  object: $object
+effects:
+- predicate: inside
+  object: $object
+  container: $target
+- predicate: hand_free
+  hand: right
+navigation:
+  required: true
+  object_argument: target
+  root_object_relative:
+    xyz:
+    - 0.3146942205645555
+    - 0.019767650881073073
+    - 0.0
+    yaw_mode: object_yaw
+    yaw_offset_deg: 1.9981965101149433
+  terminal_xy_tolerance_m: 0.05
+  terminal_yaw_tolerance_deg: 10.0
+  planning_obstacle_exclusions: []
+manipulation:
+  phases:
+  - type: spatial
+    name: preplace
+    duration_s: 1.0
+    hands:
+      left: hold
+      right: hold
+    targets:
+      left_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_ec1b57d698729528
+          category: open_box
+          keypoint: left_hand
+      right_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_task2_open_box_right_hand_preplace_v1
+          category: open_box
+          keypoint: right_hand
+      head:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_c0837fefa3693a3f
+          category: open_box
+          keypoint: head
+      left_foot:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_7b13781446d1ef99
+          category: open_box
+          keypoint: left_foot
+      right_foot:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_425628e8f5417ef2
+          category: open_box
+          keypoint: right_foot
+  - type: spatial
+    name: new_phase
+    duration_s: 1.0
+    hands:
+      left: hold
+      right: hold
+    targets:
+      right_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_7866e5dc6bb53a62
+          category: open_box
+          keypoint: right_hand
+      head:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_d91cd2d49c5e26ed
+          category: open_box
+          keypoint: head
+    runtime_compensation: true
+    runtime_compensation_keypoints:
+    - right_hand
+    replan_attempts: 1
+  - type: open_hand
+    name: place
+    duration_s: 1.0
+    hands:
+      left: hold
+      right: open
+  - type: spatial
+    name: release
+    duration_s: 2.0
+    hands:
+      left: hold
+      right: hold
+    targets: {}
+    default_pose_recovery_mode: phase_start_xy_yaw_grounded_shared_dof_v1
+    joint_posture_prior:
+      representation: phase_start_relative_full_dof_delta
+      joint_names:
+      - left_hip_pitch_joint
+      - left_hip_roll_joint
+      - left_hip_yaw_joint
+      - left_knee_joint
+      - left_ankle_pitch_joint
+      - left_ankle_roll_joint
+      - right_hip_pitch_joint
+      - right_hip_roll_joint
+      - right_hip_yaw_joint
+      - right_knee_joint
+      - right_ankle_pitch_joint
+      - right_ankle_roll_joint
+      - waist_yaw_joint
+      - waist_roll_joint
+      - waist_pitch_joint
+      - left_shoulder_pitch_joint
+      - left_shoulder_roll_joint
+      - left_shoulder_yaw_joint
+      - left_elbow_joint
+      - left_wrist_roll_joint
+      - left_wrist_pitch_joint
+      - left_wrist_yaw_joint
+      - right_shoulder_pitch_joint
+      - right_shoulder_roll_joint
+      - right_shoulder_yaw_joint
+      - right_elbow_joint
+      - right_wrist_roll_joint
+      - right_wrist_pitch_joint
+      - right_wrist_yaw_joint
+      delta_rad:
+      - -0.001753383234434567
+      - -0.0020808194515560593
+      - -0.00212755774201828
+      - -0.3425976175309302
+      - 0.23668634155356189
+      - 0.0024618201879009227
+      - -0.003695472258263697
+      - -0.0003282917557055173
+      - 0.0013549579400409292
+      - -0.33824238135272355
+      - 0.23483794731512103
+      - 0.0017406531076671686
+      - 0.018009185227574588
+      - 0.0064771996708585695
+      - -0.06806819073287758
+      - -0.20398451454971273
+      - 0.15201398657850618
+      - 0.005157328212533897
+      - 0.2720733809053686
+      - 0.15535102187937966
+      - 0.03126618184970247
+      - -0.1038628816583834
+      - 1.0405597908820285
+      - -0.553957061188945
+      - -0.6871722844909612
+      - -0.436152838973852
+      - 0.7683572785846459
+      - -0.4935622961566821
+      - -0.02392737414658577
+      soft_constraint_only: true
+      regularization_source: shared_whole_body_ik_joint_regularization
+success:
+  type: full_object_containment
+  object_argument: object
+  container_argument: target
+valid_object_geometry:
+  radius_m:
+    min: 0.025
+    max: 0.055
+  height_m:
+    min: 0.1
+    max: 0.35
+required_authoring: []

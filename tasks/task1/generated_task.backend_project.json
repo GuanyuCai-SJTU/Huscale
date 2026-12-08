@@ -1,0 +1,1744 @@
+{
+  "schema": "g1_interactive_ik_project_v1",
+  "project_path": "@TASK@/generated_task.backend_project.json",
+  "scene": {
+    "mjcf_path": "@TASK@/scene_room.xml",
+    "metadata_path": "@TASK@/metadata.json",
+    "object_rigid_frame_version": "mjcf_body_world_pose_v2"
+  },
+  "robot": {
+    "initial_root_position": [
+      -2.4717894496234036,
+      -0.04869579998640988,
+      0.7915
+    ],
+    "initial_root_quaternion_wxyz": [
+      0.9959468422822122,
+      0.0,
+      0.0,
+      -0.08994380105427169
+    ],
+    "initial_root_ground_lift_m": 0.039935301109688764,
+    "interaction_start": {
+      "position": [
+        -2.4717894496234036,
+        -0.04869579998640988,
+        0.7915
+      ],
+      "yaw_rad": -0.18013103442974057
+    },
+    "default_full_dof": [
+      0.0,
+      0.0,
+      0.0,
+      0.17489998042583466,
+      -0.2950117886066437,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.17489998042583466,
+      -0.15312176942825317,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5.647115904139355e-05,
+      1.1152912378311157,
+      0.0,
+      0.0,
+      -0.7653329372406006,
+      0.0,
+      0.0,
+      5.647115904139355e-05,
+      -1.1535866260528564,
+      0.0,
+      0.0,
+      0.7147141695022583,
+      0.0,
+      0.0
+    ],
+    "default_pose_source": "auto_route_default_pose",
+    "auto_route_default_pose_path": "@REPO@/data/g1_interactive_ik_projects/shared/manual_route_default_pose_g1.json",
+    "auto_route_default_full_dof": [
+      0.0,
+      0.0,
+      0.0,
+      0.17489998042583466,
+      -0.2950117886066437,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.17489998042583466,
+      -0.15312176942825317,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5.647115904139355e-05,
+      1.1152912378311157,
+      0.0,
+      0.0,
+      -0.7653329372406006,
+      0.0,
+      0.0,
+      5.647115904139355e-05,
+      -1.1535866260528564,
+      0.0,
+      0.0,
+      0.7147141695022583,
+      0.0,
+      0.0
+    ],
+    "auto_route_default_pose_metadata": {
+      "type": "auto_route_default_pose_json",
+      "path": "@REPO@/data/g1_interactive_ik_projects/shared/manual_route_default_pose_g1.json",
+      "saved_unix_time": 1788259717.6361759,
+      "model_name": "kimodo-g1-rp",
+      "conversion": "verified_explicit_mujoco_29dof_cache_v1",
+      "cache_hit": true,
+      "source_sha256": "a1e87b56c34163e9eb023e065ff329997dce457ff50bc470b585350523e80e9c",
+      "mapped_skeleton_names": [
+        "left_hip_pitch_skel",
+        "left_hip_roll_skel",
+        "left_hip_yaw_skel",
+        "left_knee_skel",
+        "left_ankle_pitch_skel",
+        "left_ankle_roll_skel",
+        "right_hip_pitch_skel",
+        "right_hip_roll_skel",
+        "right_hip_yaw_skel",
+        "right_knee_skel",
+        "right_ankle_pitch_skel",
+        "right_ankle_roll_skel",
+        "waist_yaw_skel",
+        "waist_roll_skel",
+        "waist_pitch_skel",
+        "left_shoulder_pitch_skel",
+        "left_shoulder_roll_skel",
+        "left_shoulder_yaw_skel",
+        "left_elbow_skel",
+        "left_wrist_roll_skel",
+        "left_wrist_pitch_skel",
+        "left_wrist_yaw_skel",
+        "right_shoulder_pitch_skel",
+        "right_shoulder_roll_skel",
+        "right_shoulder_yaw_skel",
+        "right_elbow_skel",
+        "right_wrist_roll_skel",
+        "right_wrist_pitch_skel",
+        "right_wrist_yaw_skel"
+      ]
+    },
+    "operation_initial_pose_edited": false,
+    "operation_initial_handoff_duration_s": 1.0,
+    "keypoint_bindings": {
+      "pelvis": {
+        "kind": "body",
+        "name": "pelvis",
+        "editable": true
+      },
+      "left_hand": {
+        "kind": "mesh_geom",
+        "name": "left_hand_palm_link",
+        "editable": true,
+        "side": "left",
+        "palm_normal_local": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "right_hand": {
+        "kind": "mesh_geom",
+        "name": "right_hand_palm_link",
+        "editable": true,
+        "side": "right",
+        "palm_normal_local": [
+          0.0,
+          -1.0,
+          0.0
+        ]
+      },
+      "head": {
+        "kind": "mesh_geom",
+        "name": "head_link",
+        "editable": true
+      },
+      "left_foot": {
+        "kind": "body",
+        "name": "left_ankle_roll_link",
+        "editable": true
+      },
+      "right_foot": {
+        "kind": "body",
+        "name": "right_ankle_roll_link",
+        "editable": true
+      }
+    },
+    "hand_keypoint_frame": "physical_palm_mesh_symmetric_v1",
+    "legacy_target_to_hand_keypoint_quaternion_wxyz_by_hand": {
+      "left": [
+        0.7067208988301318,
+        0.02335434235541825,
+        0.023351728714530475,
+        -0.7067211915712728
+      ],
+      "right": [
+        0.7067211915712726,
+        -0.02335172871453236,
+        -0.023354342355418018,
+        -0.706720898830132
+      ]
+    },
+    "grasp_profile_source": "legacy_gripper_sites_converted_to_physical_palm"
+  },
+  "interaction_frames": [
+    {
+      "name": "object:pantene_bottle:grasp",
+      "source": "scene_metadata",
+      "object_name": "pantene_bottle",
+      "semantic": "grasp",
+      "position": [
+        -0.9811387999463151,
+        -0.29656995414436865,
+        0.7756114930725329
+      ],
+      "quaternion_wxyz": [
+        0.8194760718378166,
+        0.23114677653289084,
+        0.13979589174139487,
+        0.5054574601644969
+      ]
+    },
+    {
+      "name": "site:task2_box_target_site",
+      "source": "mjcf_site",
+      "site_name": "task2_box_target_site",
+      "object_name": "world",
+      "position": [
+        0.84,
+        0.05,
+        1.06
+      ],
+      "quaternion_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "site:scene_pantene_bottle_grasp_site",
+      "source": "mjcf_site",
+      "site_name": "scene_pantene_bottle_grasp_site",
+      "object_name": "scene_pantene_bottle",
+      "position": [
+        0.779927969,
+        -0.329240931,
+        0.775637658
+      ],
+      "quaternion_wxyz": [
+        0.7071067811865477,
+        -0.0,
+        -0.0,
+        -0.7071067811865475
+      ]
+    }
+  ],
+  "object_frames": [
+    {
+      "name": "pantene_bottle",
+      "object_type": "bottle",
+      "position": [
+        -0.9613116465686726,
+        -0.30785282355753596,
+        0.8765
+      ],
+      "quaternion_wxyz": [
+        0.45726139692969026,
+        0.0,
+        0.0,
+        -0.8893323421971724
+      ],
+      "pose_source": "mjcf_body",
+      "mjcf_body_name": "scene_pantene_bottle",
+      "pose_editable": true,
+      "parent_object_name": null,
+      "binding_base_object_name": "pantene_bottle",
+      "binding_frame_kind": "asset_base_rigid_frame_v1"
+    },
+    {
+      "name": "scene_task2_table",
+      "object_type": "table",
+      "position": [
+        -0.9745680224331484,
+        -0.4963787498304096,
+        0.375
+      ],
+      "quaternion_wxyz": [
+        0.9521855644399533,
+        0.0,
+        0.0,
+        -0.30552029535231806
+      ],
+      "pose_source": "mjcf_body",
+      "mjcf_body_name": "scene_task2_table",
+      "pose_editable": false,
+      "parent_object_name": null,
+      "binding_base_object_name": "scene_task2_table",
+      "binding_frame_kind": "asset_base_rigid_frame_v1"
+    }
+  ],
+  "selected_interaction_frame": "object:pantene_bottle:grasp",
+  "grasp_match": {
+    "hand": "right",
+    "palm_point_local_m": [
+      0.21073897844730166,
+      6.954750044222803e-07,
+      -0.0009457164324381576
+    ],
+    "palm_point_local_m_by_hand": {
+      "right": [
+        0.21073897844730166,
+        6.954750044222803e-07,
+        -0.0009457164324381576
+      ],
+      "left": [
+        -0.21073897844730152,
+        -7.544180148767569e-07,
+        -0.0009457164324376931
+      ]
+    },
+    "point_frame": "physical_palm_mesh_symmetric_v1",
+    "object_radius_m": 0.035,
+    "task_offset_world_m": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "timeline": {
+    "fps": 50,
+    "default_phase_duration_s": 3.0,
+    "duration_defaults_version": "phase_default_3s_v1",
+    "keyframes": [
+      {
+        "label": "ready",
+        "time_s": 3.0,
+        "duration_s": 3.0,
+        "phase_type": "spatial_motion",
+        "poses": {
+          "pelvis": {
+            "position": [
+              -0.1638821754455565,
+              -0.4258423018914607,
+              0.7949353011096888
+            ],
+            "quaternion_wxyz": [
+              0.9878927049035366,
+              0.0,
+              0.0,
+              0.15513865926445924
+            ],
+            "orientation_enabled": false,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "left_hand": {
+            "position": [
+              0.019885997327503624,
+              -0.02885748259441183,
+              1.007229678244812
+            ],
+            "quaternion_wxyz": [
+              0.29088956314656594,
+              0.48404658070047324,
+              0.5021814031655422,
+              0.6549015254824708
+            ],
+            "orientation_enabled": true,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "right_hand": {
+            "position": [
+              0.21784128904485814,
+              -0.6435802497449944,
+              1.0143880864713892
+            ],
+            "quaternion_wxyz": [
+              0.5560053090977055,
+              0.3002017216746961,
+              0.6269924911968813,
+              0.4556505662691995
+            ],
+            "orientation_enabled": true,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "head": {
+            "position": [
+              -0.16083013668291254,
+              -0.42476002245789923,
+              1.224176861185373
+            ],
+            "quaternion_wxyz": [
+              0.9875798853593785,
+              -0.0032744818571582676,
+              0.021204795755253653,
+              0.15564576588877127
+            ],
+            "orientation_enabled": false,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "left_foot": {
+            "position": [
+              -0.2478982018389882,
+              -0.3283979143273433,
+              0.04277501787872024
+            ],
+            "quaternion_wxyz": [
+              0.9861117182450625,
+              0.009311392833926518,
+              -0.059293132329102174,
+              0.15485897313964817
+            ],
+            "orientation_enabled": true,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "right_foot": {
+            "position": [
+              -0.17761537031376776,
+              -0.5547640432587182,
+              0.042652680419199916
+            ],
+            "quaternion_wxyz": [
+              0.9878341369698126,
+              -0.001689287843329307,
+              0.010757055300203738,
+              0.15512946175680606
+            ],
+            "orientation_enabled": true,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hands": {
+          "left": "open",
+          "right": "open"
+        },
+        "linked_interaction_frame": "object:pantene_bottle:grasp",
+        "linked_object_name": "pantene_bottle",
+        "runtime_compensation": {
+          "enabled": false,
+          "keypoints": [],
+          "gain": 1.0,
+          "replan_attempts": 1,
+          "stop_rule": "bounded_replan_on_physical_phase_failure",
+          "freeze_simulation_time": true,
+          "seed_source": "current_phase_reference",
+          "algorithm": "humanoidverse.deploy_gripper.phase_keypoint_runtime.live_bound_base_single_sample_compensation",
+          "direct_joint_offset_used": false
+        },
+        "phase_start_posture_holds": []
+      },
+      {
+        "label": "interact",
+        "time_s": 6.0,
+        "duration_s": 3.0,
+        "phase_type": "spatial_motion",
+        "poses": {
+          "pelvis": {
+            "position": [
+              -0.1638821754455565,
+              -0.4258423018914607,
+              0.7949353011096888
+            ],
+            "quaternion_wxyz": [
+              0.9878927049035366,
+              0.0,
+              0.0,
+              0.15513865926445924
+            ],
+            "orientation_enabled": false,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "left_hand": {
+            "position": [
+              0.019885997327503624,
+              -0.02885748259441183,
+              1.007229678244812
+            ],
+            "quaternion_wxyz": [
+              0.29088956314656594,
+              0.48404658070047324,
+              0.5021814031655422,
+              0.6549015254824708
+            ],
+            "orientation_enabled": true,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "right_hand": {
+            "position": [
+              0.21784128904485814,
+              -0.6435802497449944,
+              1.0143880864713892
+            ],
+            "quaternion_wxyz": [
+              0.5560053090977055,
+              0.3002017216746961,
+              0.6269924911968813,
+              0.4556505662691995
+            ],
+            "orientation_enabled": true,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "head": {
+            "position": [
+              -0.16083013668291254,
+              -0.42476002245789923,
+              1.224176861185373
+            ],
+            "quaternion_wxyz": [
+              0.9875798853593785,
+              -0.0032744818571582676,
+              0.021204795755253653,
+              0.15564576588877127
+            ],
+            "orientation_enabled": false,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "left_foot": {
+            "position": [
+              -0.2478982018389882,
+              -0.3283979143273433,
+              0.04277501787872024
+            ],
+            "quaternion_wxyz": [
+              0.9861117182450625,
+              0.009311392833926518,
+              -0.059293132329102174,
+              0.15485897313964817
+            ],
+            "orientation_enabled": true,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "right_foot": {
+            "position": [
+              -0.17761537031376776,
+              -0.5547640432587182,
+              0.042652680419199916
+            ],
+            "quaternion_wxyz": [
+              0.9878341369698126,
+              -0.001689287843329307,
+              0.010757055300203738,
+              0.15512946175680606
+            ],
+            "orientation_enabled": true,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hands": {
+          "left": "open",
+          "right": "open"
+        },
+        "linked_interaction_frame": "object:pantene_bottle:grasp",
+        "linked_object_name": "pantene_bottle",
+        "runtime_compensation": {
+          "enabled": false,
+          "keypoints": [],
+          "gain": 1.0,
+          "replan_attempts": 1,
+          "stop_rule": "bounded_replan_on_physical_phase_failure",
+          "freeze_simulation_time": true,
+          "seed_source": "current_phase_reference",
+          "algorithm": "humanoidverse.deploy_gripper.phase_keypoint_runtime.live_bound_base_single_sample_compensation",
+          "direct_joint_offset_used": false
+        },
+        "phase_start_posture_holds": []
+      },
+      {
+        "label": "hold",
+        "time_s": 9.0,
+        "duration_s": 3.0,
+        "phase_type": "hold",
+        "poses": {
+          "pelvis": {
+            "position": [
+              -0.1638821754455565,
+              -0.4258423018914607,
+              0.7949353011096888
+            ],
+            "quaternion_wxyz": [
+              0.9878927049035366,
+              0.0,
+              0.0,
+              0.15513865926445924
+            ],
+            "orientation_enabled": false,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "left_hand": {
+            "position": [
+              0.019885997327503624,
+              -0.02885748259441183,
+              1.007229678244812
+            ],
+            "quaternion_wxyz": [
+              0.29088956314656594,
+              0.48404658070047324,
+              0.5021814031655422,
+              0.6549015254824708
+            ],
+            "orientation_enabled": true,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "right_hand": {
+            "position": [
+              0.21784128904485814,
+              -0.6435802497449944,
+              1.0143880864713892
+            ],
+            "quaternion_wxyz": [
+              0.5560053090977055,
+              0.3002017216746961,
+              0.6269924911968813,
+              0.4556505662691995
+            ],
+            "orientation_enabled": true,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "head": {
+            "position": [
+              -0.16083013668291254,
+              -0.42476002245789923,
+              1.224176861185373
+            ],
+            "quaternion_wxyz": [
+              0.9875798853593785,
+              -0.0032744818571582676,
+              0.021204795755253653,
+              0.15564576588877127
+            ],
+            "orientation_enabled": false,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "left_foot": {
+            "position": [
+              -0.2478982018389882,
+              -0.3283979143273433,
+              0.04277501787872024
+            ],
+            "quaternion_wxyz": [
+              0.9861117182450625,
+              0.009311392833926518,
+              -0.059293132329102174,
+              0.15485897313964817
+            ],
+            "orientation_enabled": true,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "right_foot": {
+            "position": [
+              -0.17761537031376776,
+              -0.5547640432587182,
+              0.042652680419199916
+            ],
+            "quaternion_wxyz": [
+              0.9878341369698126,
+              -0.001689287843329307,
+              0.010757055300203738,
+              0.15512946175680606
+            ],
+            "orientation_enabled": true,
+            "constrained": false,
+            "link_enabled": false,
+            "linked_object_name": "pantene_bottle",
+            "link_relative_position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "link_relative_quaternion_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "hands": {
+          "left": "open",
+          "right": "open"
+        },
+        "linked_interaction_frame": "object:pantene_bottle:grasp",
+        "linked_object_name": "pantene_bottle",
+        "runtime_compensation": {
+          "enabled": false,
+          "keypoints": [],
+          "gain": 1.0,
+          "replan_attempts": 1,
+          "stop_rule": "bounded_replan_on_physical_phase_failure",
+          "freeze_simulation_time": true,
+          "seed_source": "current_phase_reference",
+          "algorithm": "humanoidverse.deploy_gripper.phase_keypoint_runtime.live_bound_base_single_sample_compensation",
+          "direct_joint_offset_used": false
+        },
+        "phase_start_posture_holds": []
+      }
+    ]
+  },
+  "task_timeline": {
+    "schema": "g1_interactive_task_timeline_v2",
+    "active_segment_id": "sonic_001",
+    "segments": [
+      {
+        "segment_id": "sonic_001",
+        "segment_type": "sonic",
+        "name": "approach_navigation",
+        "navigation": {
+          "planner": "sonic_target_velocity_v2_offline",
+          "goal_root_position": [
+            -1.2593361530793947,
+            0.07094325128738055,
+            0.7915
+          ],
+          "goal_facing_yaw_rad": -0.6119318124360923,
+          "required_via_points_xy_m": [],
+          "nominal_speed_m_s": 0.4,
+          "departure_retreat_m": 0.0,
+          "terminal_hold_s": 0.0,
+          "upper_body_reference_source": "shared_auto_route_default",
+          "allow_goal_inside_target_obstacle": true,
+          "planning_obstacle_exclusions": [],
+          "carry_reference": {
+            "enabled": false,
+            "held_objects": [],
+            "upper_body_source": "previous_reference_terminal",
+            "implementation": "offline_reference_generation"
+          },
+          "start_pose_source": "authored_task_initial_root_pose",
+          "global_route_source": "scene_collision_aware_route_planner",
+          "reference_ownership": "sonic_navigation",
+          "clear_ik_corrections_before_start": true,
+          "offline_planning_freezes_simulation_time": true,
+          "uses_sonic_online_controller": false,
+          "start_root_position": [
+            -2.4717894496234036,
+            -0.04869579998640988,
+            0.7915
+          ],
+          "start_facing_yaw_rad": -0.18013103442974057
+        },
+        "handoff_duration_s": 1.0,
+        "reference_ownership": "sonic_navigation"
+      },
+      {
+        "segment_id": "ik_001",
+        "segment_type": "ik",
+        "name": "Programmatic IK segment 1",
+        "timeline": {
+          "fps": 50,
+          "default_phase_duration_s": 3.0,
+          "duration_defaults_version": "phase_default_3s_v1",
+          "keyframes": [
+            {
+              "label": "pregrasp",
+              "time_s": 2.0,
+              "duration_s": 2.0,
+              "phase_type": "spatial_motion",
+              "poses": {
+                "pelvis": {
+                  "position": [
+                    -1.2593361530793947,
+                    0.07094325128738083,
+                    0.6720731182660937
+                  ],
+                  "quaternion_wxyz": [
+                    0.9535564526100971,
+                    1.059187603766287e-34,
+                    -3.4514002790033084e-35,
+                    -0.30121436168557375
+                  ],
+                  "orientation_enabled": false,
+                  "constrained": true,
+                  "link_enabled": true,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.1346825959688667,
+                    -0.46278037030751684,
+                    -0.20442688173390627
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.7039042293530705,
+                    7.912697927073821e-35,
+                    7.841505811896248e-35,
+                    0.7102948936173341
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1",
+                  "global_binding_id": "binding_5f981d72900b76df",
+                  "object_category": "bottle"
+                },
+                "left_hand": {
+                  "position": [
+                    -0.8853078771168112,
+                    0.1864272078046295,
+                    0.907183844284501
+                  ],
+                  "quaternion_wxyz": [
+                    -0.5425020121197874,
+                    -0.6385015332452176,
+                    -0.2556075042824499,
+                    -0.48236102935870123
+                  ],
+                  "orientation_enabled": true,
+                  "constrained": true,
+                  "link_enabled": true,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.4462260339802342,
+                    -0.22576901685693287,
+                    0.030683844284501112
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.18091403612515103,
+                    -0.06464208256677233,
+                    -0.6847195085313599,
+                    -0.7030296631941723
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1",
+                  "global_binding_id": "binding_c7b7ef75d69f829a",
+                  "object_category": "bottle"
+                },
+                "right_hand": {
+                  "position": [
+                    -1.0700015865190255,
+                    -0.34200514879294935,
+                    0.822916087166373
+                  ],
+                  "quaternion_wxyz": [
+                    0.6656417138324218,
+                    0.6395365650063946,
+                    0.2712097584392868,
+                    0.2726891229098843
+                  ],
+                  "orientation_enabled": true,
+                  "constrained": true,
+                  "link_enabled": true,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    0.09101500694940165,
+                    -0.0685284822201481,
+                    -0.05358391283362697
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.0618610035525463,
+                    0.05123977340289938,
+                    0.6927743042827831,
+                    0.7166669136960332
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1",
+                  "global_binding_id": "binding_98c257c5bfde163d",
+                  "object_category": "bottle"
+                },
+                "head": {
+                  "position": [
+                    -1.260018337928983,
+                    0.07154781958486944,
+                    1.0877458920680965
+                  ],
+                  "quaternion_wxyz": [
+                    0.9535023075463062,
+                    0.006515173509935507,
+                    0.02044304548227384,
+                    -0.30062099711998574
+                  ],
+                  "orientation_enabled": false,
+                  "constrained": true,
+                  "link_enabled": true,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.13477738871308775,
+                    -0.4636869536357219,
+                    0.21124589206809663
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.7033517726066734,
+                    -0.015201524180001494,
+                    0.015141970052133646,
+                    0.710518063371084
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1",
+                  "global_binding_id": "binding_f59fb92ec678b1bd",
+                  "object_category": "bottle"
+                },
+                "left_foot": {
+                  "position": [
+                    -1.2327331137420654,
+                    0.1970511599948378,
+                    0.0027449992655260713
+                  ],
+                  "quaternion_wxyz": [
+                    0.9359554834219249,
+                    -0.015251789881487978,
+                    -0.05804963809805419,
+                    -0.34696535197988715
+                  ],
+                  "orientation_enabled": true,
+                  "constrained": true,
+                  "link_enabled": true,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.25272629923792245,
+                    -0.5145163390244445,
+                    -0.8737550007344741
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.7365438209510522,
+                    0.04465136586655343,
+                    -0.04010776862598205,
+                    0.6737216207313822
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1",
+                  "global_binding_id": "binding_bdc2055178fe4e0e",
+                  "object_category": "bottle"
+                },
+                "right_foot": {
+                  "position": [
+                    -1.3500398775786886,
+                    -0.010178909881760678,
+                    0.00214737107157581
+                  ],
+                  "quaternion_wxyz": [
+                    0.9534999203259316,
+                    0.0032798901437212954,
+                    0.010383171615377497,
+                    -0.30119650397422093
+                  ],
+                  "orientation_enabled": true,
+                  "constrained": true,
+                  "link_enabled": true,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.01593114343369842,
+                    -0.4893522199153942,
+                    -0.8743526289284244
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.7038624978815776,
+                    -0.007734323183244943,
+                    0.0076647359410733015,
+                    0.7102527832706866
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1",
+                  "global_binding_id": "binding_baa39b9ecef78213",
+                  "object_category": "bottle"
+                }
+              },
+              "hands": {
+                "left": "open",
+                "right": "open"
+              },
+              "linked_interaction_frame": "object:pantene_bottle:grasp",
+              "linked_object_name": "pantene_bottle",
+              "runtime_compensation": {
+                "enabled": true,
+                "keypoints": [
+                  "right_hand"
+                ],
+                "gain": 1.0,
+                "replan_attempts": 1,
+                "stop_rule": "bounded_replan_on_physical_phase_failure",
+                "freeze_simulation_time": true,
+                "seed_source": "current_phase_reference",
+                "algorithm": "humanoidverse.deploy_gripper.phase_keypoint_runtime.live_bound_base_single_sample_compensation",
+                "direct_joint_offset_used": false
+              },
+              "phase_start_posture_holds": []
+            },
+            {
+              "label": "grasp",
+              "time_s": 3.0,
+              "duration_s": 1.0,
+              "phase_type": "close_hand",
+              "poses": {
+                "pelvis": {
+                  "position": [
+                    -1.2593361530793947,
+                    0.07094325128738083,
+                    0.6720731182660937
+                  ],
+                  "quaternion_wxyz": [
+                    0.9535564526100971,
+                    1.059187603766287e-34,
+                    -3.4514002790033084e-35,
+                    -0.30121436168557375
+                  ],
+                  "orientation_enabled": false,
+                  "constrained": false,
+                  "link_enabled": false,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.1346825959688667,
+                    -0.46278037030751684,
+                    -0.20442688173390627
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.7039042293530705,
+                    7.912697927073821e-35,
+                    7.841505811896248e-35,
+                    0.7102948936173341
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1"
+                },
+                "left_hand": {
+                  "position": [
+                    -0.8853078771168112,
+                    0.1864272078046295,
+                    0.907183844284501
+                  ],
+                  "quaternion_wxyz": [
+                    -0.5425020121197874,
+                    -0.6385015332452176,
+                    -0.2556075042824499,
+                    -0.48236102935870123
+                  ],
+                  "orientation_enabled": true,
+                  "constrained": false,
+                  "link_enabled": false,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.4462260339802342,
+                    -0.22576901685693287,
+                    0.030683844284501112
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.18091403612515103,
+                    -0.06464208256677233,
+                    -0.6847195085313599,
+                    -0.7030296631941723
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1"
+                },
+                "right_hand": {
+                  "position": [
+                    -1.0700015865190255,
+                    -0.34200514879294935,
+                    0.822916087166373
+                  ],
+                  "quaternion_wxyz": [
+                    0.6656417138324218,
+                    0.6395365650063946,
+                    0.2712097584392868,
+                    0.2726891229098843
+                  ],
+                  "orientation_enabled": true,
+                  "constrained": false,
+                  "link_enabled": false,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    0.09101500694940165,
+                    -0.0685284822201481,
+                    -0.05358391283362697
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.0618610035525463,
+                    0.05123977340289938,
+                    0.6927743042827831,
+                    0.7166669136960332
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1"
+                },
+                "head": {
+                  "position": [
+                    -1.260018337928983,
+                    0.07154781958486944,
+                    1.0877458920680965
+                  ],
+                  "quaternion_wxyz": [
+                    0.9535023075463062,
+                    0.006515173509935507,
+                    0.02044304548227384,
+                    -0.30062099711998574
+                  ],
+                  "orientation_enabled": false,
+                  "constrained": false,
+                  "link_enabled": false,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.13477738871308775,
+                    -0.4636869536357219,
+                    0.21124589206809663
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.7033517726066734,
+                    -0.015201524180001494,
+                    0.015141970052133646,
+                    0.710518063371084
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1"
+                },
+                "left_foot": {
+                  "position": [
+                    -1.2327331137420654,
+                    0.1970511599948378,
+                    0.0027449992655260713
+                  ],
+                  "quaternion_wxyz": [
+                    0.9359554834219249,
+                    -0.015251789881487978,
+                    -0.05804963809805419,
+                    -0.34696535197988715
+                  ],
+                  "orientation_enabled": true,
+                  "constrained": false,
+                  "link_enabled": false,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.25272629923792245,
+                    -0.5145163390244445,
+                    -0.8737550007344741
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.7365438209510522,
+                    0.04465136586655343,
+                    -0.04010776862598205,
+                    0.6737216207313822
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1"
+                },
+                "right_foot": {
+                  "position": [
+                    -1.3500398775786886,
+                    -0.010178909881760678,
+                    0.00214737107157581
+                  ],
+                  "quaternion_wxyz": [
+                    0.9534999203259316,
+                    0.0032798901437212954,
+                    0.010383171615377497,
+                    -0.30119650397422093
+                  ],
+                  "orientation_enabled": true,
+                  "constrained": false,
+                  "link_enabled": false,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.01593114343369842,
+                    -0.4893522199153942,
+                    -0.8743526289284244
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.7038624978815776,
+                    -0.007734323183244943,
+                    0.0076647359410733015,
+                    0.7102527832706866
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1"
+                }
+              },
+              "hands": {
+                "left": "open",
+                "right": "closed"
+              },
+              "linked_interaction_frame": "object:pantene_bottle:grasp",
+              "linked_object_name": "pantene_bottle",
+              "runtime_compensation": {
+                "enabled": false,
+                "keypoints": [],
+                "gain": 1.0,
+                "replan_attempts": 1,
+                "stop_rule": "bounded_replan_on_physical_phase_failure",
+                "freeze_simulation_time": true,
+                "seed_source": "current_phase_reference",
+                "algorithm": "humanoidverse.deploy_gripper.phase_keypoint_runtime.live_bound_base_single_sample_compensation",
+                "direct_joint_offset_used": false
+              },
+              "phase_start_posture_holds": []
+            },
+            {
+              "label": "lift",
+              "time_s": 5.0,
+              "duration_s": 2.0,
+              "phase_type": "spatial_motion",
+              "poses": {
+                "pelvis": {
+                  "position": [
+                    -1.2593361530793947,
+                    0.07094325128738083,
+                    0.6720731182660937
+                  ],
+                  "quaternion_wxyz": [
+                    0.9535564526100971,
+                    1.059187603766287e-34,
+                    -3.4514002790033084e-35,
+                    -0.30121436168557375
+                  ],
+                  "orientation_enabled": false,
+                  "constrained": false,
+                  "link_enabled": false,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.1346825959688667,
+                    -0.46278037030751684,
+                    -0.20442688173390627
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.7039042293530705,
+                    7.912697927073821e-35,
+                    7.841505811896248e-35,
+                    0.7102948936173341
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1"
+                },
+                "left_hand": {
+                  "position": [
+                    -0.8853078771168112,
+                    0.1864272078046295,
+                    0.907183844284501
+                  ],
+                  "quaternion_wxyz": [
+                    -0.5425020121197874,
+                    -0.6385015332452176,
+                    -0.2556075042824499,
+                    -0.48236102935870123
+                  ],
+                  "orientation_enabled": true,
+                  "constrained": false,
+                  "link_enabled": false,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.4462260339802342,
+                    -0.22576901685693287,
+                    0.030683844284501112
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.18091403612515103,
+                    -0.06464208256677233,
+                    -0.6847195085313599,
+                    -0.7030296631941723
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1"
+                },
+                "right_hand": {
+                  "position": [
+                    -1.0700015865190255,
+                    -0.34200514879294935,
+                    0.822916087166373
+                  ],
+                  "quaternion_wxyz": [
+                    0.6656417138324218,
+                    0.6395365650063946,
+                    0.2712097584392868,
+                    0.2726891229098843
+                  ],
+                  "orientation_enabled": true,
+                  "constrained": false,
+                  "link_enabled": false,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    0.09101500694940165,
+                    -0.0685284822201481,
+                    -0.05358391283362697
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.0618610035525463,
+                    0.05123977340289938,
+                    0.6927743042827831,
+                    0.7166669136960332
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1"
+                },
+                "head": {
+                  "position": [
+                    -1.260018337928983,
+                    0.07154781958486944,
+                    1.0877458920680965
+                  ],
+                  "quaternion_wxyz": [
+                    0.9535023075463062,
+                    0.006515173509935507,
+                    0.02044304548227384,
+                    -0.30062099711998574
+                  ],
+                  "orientation_enabled": false,
+                  "constrained": false,
+                  "link_enabled": false,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.13477738871308775,
+                    -0.4636869536357219,
+                    0.21124589206809663
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.7033517726066734,
+                    -0.015201524180001494,
+                    0.015141970052133646,
+                    0.710518063371084
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1"
+                },
+                "left_foot": {
+                  "position": [
+                    -1.2327331137420654,
+                    0.1970511599948378,
+                    0.0027449992655260713
+                  ],
+                  "quaternion_wxyz": [
+                    0.9359554834219249,
+                    -0.015251789881487978,
+                    -0.05804963809805419,
+                    -0.34696535197988715
+                  ],
+                  "orientation_enabled": true,
+                  "constrained": false,
+                  "link_enabled": false,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.25272629923792245,
+                    -0.5145163390244445,
+                    -0.8737550007344741
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.7365438209510522,
+                    0.04465136586655343,
+                    -0.04010776862598205,
+                    0.6737216207313822
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1"
+                },
+                "right_foot": {
+                  "position": [
+                    -1.3500398775786886,
+                    -0.010178909881760678,
+                    0.00214737107157581
+                  ],
+                  "quaternion_wxyz": [
+                    0.9534999203259316,
+                    0.0032798901437212954,
+                    0.010383171615377497,
+                    -0.30119650397422093
+                  ],
+                  "orientation_enabled": true,
+                  "constrained": false,
+                  "link_enabled": false,
+                  "linked_object_name": "pantene_bottle",
+                  "link_relative_position": [
+                    -0.01593114343369842,
+                    -0.4893522199153942,
+                    -0.8743526289284244
+                  ],
+                  "link_relative_quaternion_wxyz": [
+                    0.7038624978815776,
+                    -0.007734323183244943,
+                    0.0076647359410733015,
+                    0.7102527832706866
+                  ],
+                  "interaction_object_name": "pantene_bottle",
+                  "link_frame_kind": "asset_base_rigid_frame_v1"
+                }
+              },
+              "hands": {
+                "left": "open",
+                "right": "closed"
+              },
+              "linked_interaction_frame": "object:pantene_bottle:grasp",
+              "linked_object_name": "pantene_bottle",
+              "runtime_compensation": {
+                "enabled": false,
+                "keypoints": [],
+                "gain": 1.0,
+                "replan_attempts": 1,
+                "stop_rule": "bounded_replan_on_physical_phase_failure",
+                "freeze_simulation_time": true,
+                "seed_source": "current_phase_reference",
+                "algorithm": "humanoidverse.deploy_gripper.phase_keypoint_runtime.live_bound_base_single_sample_compensation",
+                "direct_joint_offset_used": false
+              },
+              "phase_start_posture_holds": [],
+              "default_pose_recovery_mode": "phase_start_xy_yaw_grounded_shared_dof_v1",
+              "joint_posture_prior": {
+                "representation": "phase_start_relative_full_dof_delta",
+                "joint_names": [
+                  "left_hip_pitch_joint",
+                  "left_hip_roll_joint",
+                  "left_hip_yaw_joint",
+                  "left_knee_joint",
+                  "left_ankle_pitch_joint",
+                  "left_ankle_roll_joint",
+                  "right_hip_pitch_joint",
+                  "right_hip_roll_joint",
+                  "right_hip_yaw_joint",
+                  "right_knee_joint",
+                  "right_ankle_pitch_joint",
+                  "right_ankle_roll_joint",
+                  "waist_yaw_joint",
+                  "waist_roll_joint",
+                  "waist_pitch_joint",
+                  "left_shoulder_pitch_joint",
+                  "left_shoulder_roll_joint",
+                  "left_shoulder_yaw_joint",
+                  "left_elbow_joint",
+                  "left_wrist_roll_joint",
+                  "left_wrist_pitch_joint",
+                  "left_wrist_yaw_joint",
+                  "right_shoulder_pitch_joint",
+                  "right_shoulder_roll_joint",
+                  "right_shoulder_yaw_joint",
+                  "right_elbow_joint",
+                  "right_wrist_roll_joint",
+                  "right_wrist_pitch_joint",
+                  "right_wrist_yaw_joint"
+                ],
+                "delta_rad": [
+                  0.14817585854832532,
+                  -0.015217213868893522,
+                  0.00021082922642633157,
+                  -0.9619342562561417,
+                  0.571519117106142,
+                  0.003296339472344782,
+                  0.19143036639021233,
+                  -0.008060211819967935,
+                  0.007789499284420316,
+                  -0.949656307410851,
+                  0.5228522815938214,
+                  0.00131328958923722,
+                  -0.19748742513619097,
+                  -0.06322566619572051,
+                  -0.24905050372435045,
+                  0.10072530394609608,
+                  0.04595723335118307,
+                  0.1264286677001475,
+                  0.219386242968866,
+                  -0.034642723844070855,
+                  -0.09113009247202436,
+                  -0.12623741721476003,
+                  0.32561919048990456,
+                  -0.5260342477545122,
+                  -0.098140877505542,
+                  -0.4548616380391948,
+                  0.0947684823911158,
+                  0.15679951019117988,
+                  0.19443369849685602
+                ],
+                "soft_constraint_only": true,
+                "regularization_source": "shared_whole_body_ik_joint_regularization"
+              }
+            }
+          ]
+        },
+        "interaction_start": {
+          "position": [
+            -1.2593361530793947,
+            0.07094325128738055,
+            0.7915
+          ],
+          "yaw_rad": -0.6119318124360923
+        },
+        "selected_interaction_frame": "object:pantene_bottle:grasp",
+        "grasp_match": {
+          "hand": "right",
+          "palm_point_local_m": [
+            0.21073897844730166,
+            6.954750044222803e-07,
+            -0.0009457164324381576
+          ],
+          "palm_point_local_m_by_hand": {
+            "right": [
+              0.21073897844730166,
+              6.954750044222803e-07,
+              -0.0009457164324381576
+            ],
+            "left": [
+              -0.21073897844730152,
+              -7.544180148767569e-07,
+              -0.0009457164324376931
+            ]
+          },
+          "point_frame": "physical_palm_mesh_symmetric_v1",
+          "object_radius_m": 0.035,
+          "task_offset_world_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "handoff_duration_s": 1.0,
+        "reference_ownership": "manipulation_ik"
+      }
+    ]
+  },
+  "solver": {
+    "mode": "full_body_sparse_keypoints",
+    "position_weight": 12.0,
+    "rotation_weight": 1.6,
+    "joint_regularization": 0.1,
+    "lower_body_regularization": 0.65,
+    "root_position_regularization": 2.5,
+    "root_rotation_regularization": 1.2,
+    "max_waist_yaw_rad": 0.35,
+    "max_waist_roll_rad": 0.08,
+    "max_waist_pitch_rad": 0.25,
+    "max_nfev": 320,
+    "position_gate_m": 0.025,
+    "rotation_gate_deg": 12.0,
+    "foot_ground_clearance_m": 0.002,
+    "foot_ground_penetration_tolerance_m": 0.0005,
+    "foot_ground_residual_weight": 120.0,
+    "foot_position_weight": 40.0,
+    "foot_tilt_weight": 8.0,
+    "foot_yaw_limit_deg": 15.0,
+    "foot_yaw_limit_weight": 8.0
+  },
+  "outputs": {
+    "directory": "@TASK@/outputs"
+  },
+  "task_profile": {
+    "profile_id": "task1_vla_forward",
+    "source": "g1_task_compiler_v1"
+  },
+  "generator_provenance": {
+    "generator_schema": "g1_task_compiler_backend_project_v1",
+    "semantic_task": "@TASK@/command.yaml",
+    "scene_instance": "task1_vla_forward",
+    "contains_baked_motion": false,
+    "physical_state_write_used": false
+  }
+}

@@ -1,0 +1,466 @@
+schema: g1_scene_instance_v1
+scene_instance_id: task6_vla_forward
+template_id: current_calibration_six_task_v1
+base_scene:
+  mjcf_path: "@TASK@/scene_room.xml"
+  metadata_path: "@TASK@/metadata.json"
+robot_spawn: &id001
+  xyz:
+  - -1.097999332671315
+  - 1.2424302218478263
+  - 0.7915
+  quaternion_wxyz:
+  - -0.9882080904388688
+  - 0.0
+  - 0.0
+  - 0.15311685077470916
+objects:
+  pantene_bottle:
+    category: bottle
+    body_name: scene_pantene_bottle
+    pose_source: mjcf_body
+    pose:
+      xyz:
+      - 0.31765185734629997
+      - 1.392320503493798
+      - 0.8765
+      quaternion_wxyz:
+      - 0.6219425156586996
+      - 0.0
+      - 0.0
+      - -0.7830629011874641
+    movable: true
+    graspable: true
+    support: scene_task2_table
+    randomization_level: A
+    interaction_modes:
+    - grasp
+    size_xyz_m:
+    - 0.07194017246365547
+    - 0.0922650508582592
+    - 0.24999448657035828
+    radius_m: 0.0461325254291296
+    height_m: 0.24999448657035828
+  scene_task2_table:
+    category: table
+    body_name: scene_task2_table
+    pose_source: mjcf_body
+    pose:
+      xyz:
+      - 0.52093518121203
+      - 1.5102093358878133
+      - 0.375
+      quaternion_wxyz:
+      - 0.9934888578557544
+      - 0.0
+      - 0.0
+      - -0.1139293171947801
+    support_surface: true
+    randomization_level: C
+    interaction_modes:
+    - place_on
+    size_xyz_m:
+    - 0.6
+    - 0.95
+    - 0.75
+  b_pantene_bottle:
+    category: bottle
+    body_name: b_scene_pantene_bottle
+    pose_source: mjcf_body
+    pose:
+      xyz:
+      - 1.3387537120442174
+      - -0.4546808701534243
+      - 0.8765
+      quaternion_wxyz:
+      - 0.6120694307647763
+      - 0.0
+      - 0.0
+      - -0.7908040287727945
+    movable: true
+    graspable: true
+    support: b_scene_task2_table
+    randomization_level: A
+    interaction_modes:
+    - grasp
+    size_xyz_m:
+    - 0.05294954179059789
+    - 0.05209688108023682
+    - 0.2
+    radius_m: 0.026474770895298944
+    height_m: 0.2
+  b_task2_open_box:
+    category: open_box
+    body_name: b_task2_open_box
+    pose_source: mjcf_body
+    pose:
+      xyz:
+      - 0.7176698541007119
+      - 0.193820440565028
+      - 0.0
+      quaternion_wxyz:
+      - 0.991981336385648
+      - 0.0
+      - 0.0
+      - -0.12638444628412135
+    movable: true
+    container: true
+    randomization_level: B
+    interaction_modes:
+    - place_in
+    size_xyz_m:
+    - 0.42
+    - 0.57
+    - 0.115
+  b_task2_box_drop_target:
+    category: open_box
+    pose_source: scene_metadata
+    parent: b_task2_open_box
+    pose:
+      xyz:
+      - 0.86
+      - 0.05
+      - 1.06
+      quaternion_wxyz:
+      - 0.7071067811865476
+      - 0.0
+      - 0.0
+      - -0.7071067811865475
+    interaction_modes:
+    - place_in
+  b_scene_task2_table:
+    category: table
+    body_name: b_scene_task2_table
+    pose_source: mjcf_body
+    pose:
+      xyz:
+      - 1.5738375900888022
+      - -0.12110934292379855
+      - 0.375
+      quaternion_wxyz:
+      - 0.991981336385648
+      - 0.0
+      - 0.0
+      - -0.12638444628412135
+    support_surface: true
+    randomization_level: C
+    interaction_modes:
+    - place_on
+    size_xyz_m:
+    - 0.6
+    - 0.95
+    - 0.75
+  c_task2_open_box:
+    category: open_box
+    body_name: c_task2_open_box
+    pose_source: mjcf_body
+    pose:
+      xyz:
+      - 2.384561026259302
+      - -1.5622551478753526
+      - 0.0
+      quaternion_wxyz:
+      - 0.9939881735742344
+      - 0.0
+      - 0.0
+      - -0.10948749149815107
+    movable: true
+    container: true
+    randomization_level: B
+    interaction_modes:
+    - place_in
+    size_xyz_m:
+    - 0.42
+    - 0.57
+    - 0.115
+  c_task2_box_drop_target:
+    category: open_box
+    pose_source: scene_metadata
+    parent: c_task2_open_box
+    pose:
+      xyz:
+      - 0.86
+      - 0.05
+      - 1.06
+      quaternion_wxyz:
+      - 0.7071067811865476
+      - 0.0
+      - 0.0
+      - -0.7071067811865475
+    interaction_modes:
+    - place_in
+  c_scene_task2_table:
+    category: table
+    body_name: c_scene_task2_table
+    pose_source: mjcf_body
+    pose:
+      xyz:
+      - 3.261340927058696
+      - -1.7751356579983935
+      - 0.375
+      quaternion_wxyz:
+      - 0.9939881735742344
+      - 0.0
+      - 0.0
+      - -0.10948749149815107
+    support_surface: true
+    randomization_level: C
+    interaction_modes:
+    - place_on
+    size_xyz_m:
+    - 0.6
+    - 0.95
+    - 0.75
+template_hash: 645bef94efbe8305fc6e419091f24431d1e16a641c31eeb9ca07bf89e5feb3e2
+asset_hashes:
+  scene_mjcf: f078df6e2e7f499ba6319614e01ea7cbba18a93c943baaa32bc2cc6bf7154c87
+  scene_metadata: 645bef94efbe8305fc6e419091f24431d1e16a641c31eeb9ca07bf89e5feb3e2
+  default_pose: ebb5b89a51e9f3f729dead779dbe4f2b681abd03624cec63b10107742582bc49
+  global_bindings: 36e9083c8a2e77bc12fec35cde4ddeed68446489a28bc8a9aaa0d5e5febd9758
+sampler_seed: 428000002
+provenance:
+  room_randomization: &id002
+    fixture_changes:
+      scene_task2_table:
+        delta_xy_m:
+        - -0.51806481878797
+        - 1.6252093358878132
+        delta_yaw_deg: -13.083747134075551
+      b_scene_task2_table:
+        delta_xy_m:
+        - -0.7651624099111978
+        - 1.1938906570762013
+        delta_yaw_deg: -14.521425667781898
+      c_scene_task2_table:
+        delta_xy_m:
+        - -1.0776590729413034
+        - 0.7398643420016067
+        delta_yaw_deg: -12.571545105063702
+    shared_transform:
+      anchor_xy_m:
+      - 1.039
+      - -0.115
+      shared_xy_m:
+      - -0.5961213740032576
+      - 1.5755069575513354
+      shared_yaw_deg: -13.123399131407986
+    support:
+      pantene_bottle:
+        front_third_center: true
+        placement_rule: front_third
+        front_third_local_x_max_m: -0.09999999999999999
+        table: scene_task2_table
+        table_local_xy_m:
+        - -0.1713190476438109
+        - -0.16084672977571277
+        minimum_edge_margin_m: 0.0824809523561891
+      b_pantene_bottle:
+        front_third_center: true
+        placement_rule: front_third
+        front_third_local_x_max_m: -0.09999999999999999
+        table: b_scene_task2_table
+        table_local_xy_m:
+        - -0.14393347535328943
+        - -0.38186063972018663
+        minimum_edge_margin_m: 0.046939360279813346
+      b_task2_open_box:
+        front_third_center: false
+        placement_rule: front_fully_supported_2cm_band
+        front_third_local_x_max_m: -0.09999999999999999
+        table: b_scene_task2_table
+        table_local_xy_m:
+        - -0.06778268438080733
+        - 0.14019178795027293
+        minimum_edge_margin_m: 0.022217315619192685
+      c_task2_open_box:
+        front_third_center: false
+        placement_rule: front_fully_supported_2cm_band
+        front_third_local_x_max_m: -0.09999999999999999
+        table: c_scene_task2_table
+        table_local_xy_m:
+        - -0.062094345501934156
+        - 0.06693805920045866
+        minimum_edge_margin_m: 0.02790565449806584
+    bottle_box_gap_m:
+      pantene_bottle:b_task2_open_box: 1.4577848282926429
+      pantene_bottle:c_task2_open_box: 3.856648841314951
+      b_pantene_bottle:b_task2_open_box: 0.1908524276704596
+      b_pantene_bottle:c_task2_open_box: 1.9153461948787827
+    target_bearing_deg:
+      pantene_bottle: 23.659196361771958
+      b_task2_open_box: 7.011988814138878
+      b_pantene_bottle: 17.240635385971736
+      c_task2_open_box: 16.651984727333343
+    robot_spawn: *id001
+    schema: g1_room_randomization_20261009_v1
+    task_id: task6
+    seed: 428000002
+    attempt: 23
+    style: 1
+    visual:
+      seed: 428023209
+      task3_downward_pitch_deg: null
+      room_half_extent_m: 8.5
+      room_wall_height_m: 3.5
+      wall_tint:
+      - 0.93222485280306
+      - 0.9690166687135755
+      - 0.9309226575429318
+      floor_tint:
+      - 0.7317164582236021
+      - 0.9038397263811575
+      - 0.7555623200936181
+      wall_texture: beige_wall_001
+      floor_texture: laminate_floor_02
+      window_x_m: -0.7997976211511129
+      key_light_xy_m:
+      - 1.4518012428843936
+      - -1.1790397375951265
+      key_light_direction:
+      - -0.47135217198864915
+      - 0.1534864297073757
+      - -1.134498517269282
+      key_light_diffuse:
+      - 0.5135881868241162
+      - 0.7003475274874311
+      - 1.0085004395819008
+      fill_light_diffuse:
+      - 0.12
+      - 0.16
+      - 0.24
+      light_intensity_factor: 0.9337967033165748
+    assets_root: "@REPO@/assets/input"
+  stag_randomization:
+    schema: g1_stag_collection_contract_v2
+    spec_schema: stag_randomization_v2_3x
+    policy_version: room_randomization_20261009_v1
+    spec_source_path: "@REPO@/assets/input/f5141728aaa977/room_stag_zero_spec.yaml"
+    spec_sha256: f5141728aaa977d788a29f2bf9aeae4975cb3da45817b6a15f04e143022d62d1
+    task_id: task6
+    sample_seed: 428000002
+    mixture_component: nominal
+    sampling_mode: legacy_component
+    parameter_activation: all
+    selected_parameter_group: null
+    recommended_rollouts_per_scene: 1
+    range_scale: 1.0
+    all_randomized_parameters:
+      robot_start:
+        delta_xy_m:
+        - 0.0
+        - 0.0
+        delta_yaw_deg: 0.0
+      table_b_pose:
+        delta_xy_m:
+        - 0.0
+        - 0.0
+        delta_yaw_deg: 0.0
+      table_c_pose:
+        delta_xy_m:
+        - 0.0
+        - 0.0
+        delta_yaw_deg: 0.0
+      bottle_a_pose:
+        delta_xy_m:
+        - 0.0
+        - 0.0
+      box_b_pose:
+        delta_xy_m:
+        - 0.0
+        - 0.0
+      bottle_b_pose:
+        delta_xy_m:
+        - 0.0
+        - 0.0
+      box_c_pose:
+        delta_xy_m:
+        - 0.0
+        - 0.0
+    core_radius_constraint: null
+    anchor_object_map:
+      bottle_a: pantene_bottle
+      box_b: b_task2_box_drop_target
+      bottle_b: b_pantene_bottle
+      box_c: c_task2_box_drop_target
+    anchor_visibility_proxy_map:
+      bottle_a: pantene_bottle
+      box_b: b_task2_open_box
+      bottle_b: b_pantene_bottle
+      box_c: c_task2_open_box
+    phases:
+    - name: grasp_bottle_a
+      active_anchor: bottle_a
+      visibility:
+        min_visible_frame_ratio: 0.9
+    - name: navigate_to_box_b
+      active_anchor: box_b
+      visibility:
+        min_visible_frame_ratio: 0.6
+        next_anchor_visible_lead_time_sec: 0.8
+    - name: place_bottle_a
+      active_anchor: box_b
+      visibility:
+        min_visible_frame_ratio: 0.9
+    - name: reacquire_bottle_b
+      active_anchor: bottle_b
+      visibility:
+        min_visible_frame_ratio: 0.8
+    - name: grasp_bottle_b
+      active_anchor: bottle_b
+      visibility:
+        min_visible_frame_ratio: 0.9
+    - name: navigate_to_box_c
+      active_anchor: box_c
+      visibility:
+        min_visible_frame_ratio: 0.6
+        next_anchor_visible_lead_time_sec: 0.8
+    - name: place_bottle_b
+      active_anchor: box_c
+      visibility:
+        min_visible_frame_ratio: 0.9
+    task_specific_precheck:
+    - table_layout_must_form_forward_reacquirable_polyline
+    - next_interaction_target_must_enter_fov_before_each_phase_transition
+    - do_not_place_table_c_behind_robot_after_second_grasp
+    - both_boxes_must_be_visible_during_final_approach
+    - navigation_segments_must_remain_collision_free
+    frozen_properties:
+    - robot_morphology
+    - camera_intrinsics
+    - camera_mount
+    - object_mass
+    - object_friction
+    - articulation_dynamics
+    - controller_gains
+    - task_semantics
+    task_specific_camera_override: null
+    frozen_task_properties: []
+    pre_rollout_max_anchor_bearing_deg: 35.0
+    visual_observability:
+      enabled: true
+      pre_rollout_geometry_check:
+        require_active_anchor_projectable: true
+        require_next_anchor_reacquirable: true
+        min_projected_bbox_area_fraction: 0.001
+        max_anchor_bearing_deg_from_camera_forward:
+          nominal: 35
+          diverse: 45
+          visual_boundary: 55
+      post_rollout_check:
+        default_min_visible_frame_ratio: 0.7
+        manipulation_min_visible_frame_ratio: 0.85
+        max_consecutive_active_anchor_invisible_sec:
+          nominal: 0.4
+          diverse: 0.6
+          visual_boundary: 0.8
+        min_next_anchor_visible_lead_time_sec: 0.5
+        min_active_anchor_bbox_area_fraction: 0.0008
+        allow_short_occlusion: true
+    production_acceptance:
+      require_physical_success: true
+      require_finite_rollout: true
+      require_visual_observability_per_episode: false
+      visual_range_calibrated_before_collection: true
+      visual_audit_probability: 0.03
+    room_randomization: *id002
+sampler_attempt: 24

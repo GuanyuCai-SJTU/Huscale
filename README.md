@@ -1,0 +1,127 @@
+# HuScale · Calibration and Simulation Data Collection
+
+[简体中文](README.zh-CN.md)
+
+Use the Viser calibration interface to edit six-keypoint manipulation references, collect physical rollouts in MuJoCo, and render or export them locally. The only bundled weight is the verified, inference-only **14490 low-level tracker**. This release does not contain tracker training code, any upper-level VLA model or training code, real-robot deployment instructions, or a pre-collected dataset.
+
+## Setup
+
+The full pipeline is tested on Linux x86-64 with Python 3.11 and Bash. Navigation, IK and tracker inference run on the CPU. Video and RGB need a working MuJoCo OpenGL backend. The browser can run on a different machine. On Windows, use WSL2 or a Linux host for the full pipeline.
+
+```bash
+git clone https://github.com/GuanyuCai-SJTU/Huscale.git
+cd Huscale
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python calibrate.py --doctor
+```
+
+Download NVIDIA's [GEAR-SONIC kinematic planner](https://huggingface.co/nvidia/GEAR-SONIC/blob/7980b819ef25e35590be2e60b9354544399a072b/planner_sonic.onnx). It generates the walking reference. It is not the low-level controller that executes the rollout. The 774 MB planner is not stored in this repository. You can instead point `--planner` at an existing copy.
+
+```bash
+mkdir -p models/sonic
+curl --fail --location \
+  https://huggingface.co/nvidia/GEAR-SONIC/resolve/7980b819ef25e35590be2e60b9354544399a072b/planner_sonic.onnx \
+  --output models/sonic/planner_sonic.onnx
+echo '39b553e197f62f077975ba38512bc04781a3fc37c2af7c6756e04629f760edea  models/sonic/planner_sonic.onnx' | sha256sum -c -
+python collect.py --check-tracker
+```
+
+## Calibrate in Viser
+
+```bash
+# Edit the bundled Task 2 whole-body IK project in English.
+python calibrate.py --task task2 --lang en
+
+# Or open the object-relative binding editor, with Task 2 grasp and placement examples.
+python calibrate.py --mode binding --task task2 --port 10089 --lang en
+```
+
+Open `http://127.0.0.1:10088` or `http://127.0.0.1:10089`, respectively. Use **Language / 语言** at the top to switch without reloading or clearing the draft. Project, object and phase names you enter are not translated. For a remote Linux host, use `ssh -L 10088:127.0.0.1:10088 user@host` and open the local address. Each editor works on a copy under `runs/calibration`. Use `--workdir runs/my_calibration` to keep another set of drafts.
+
+**Example A — edit a complete Task 2 rollout**
+
+1. In **Current task segment**, choose the first SONIC navigation segment. Drag the root gizmo to set destination XY and heading.
+2. Switch to the grasp IK segment and pick its pregrasp phase. Drag **Right hand** in the scene, then click **Solve and preview current phase IK**. The body pose of a hand-only open/close phase inherits the preceding pose.
+3. Click **Preview all phases** to inspect the reference. Click **Save task and export for physical rollout** to save the editable project and get the JSON path to pass to `collect.py --target`.
+
+Use **Edit shared Auto Route / IK default pose (29 joints)** on the first SONIC segment to adjust the default standing posture. **Save shared Auto Route / IK default pose** saves the named MuJoCo joint values for this work directory. No legacy motion converter is needed.
+
+**Example B — edit an object-relative bottle grasp**
+
+1. Open **Bottle grasp** in the binding editor. Choose a spatial phase and drag a keypoint. Its pose is saved relative to the bottle. To adjust closure timing, use a separate **Close hand** phase.
+2. Click **Preview current phase**, then **Save binding draft**. Use **Publish binding / interaction** only when you want to write the edited geometry and phase definition to the local template.
+3. Click **Run physics preview** and use the replay slider to inspect contacts. You can switch to **Box placement** in the same editor. This isolated preview is not a full-task success test. Use Example A and `collect.py` for full-task acceptance.
+
+### If startup or preview fails
+
+| What you see | What to do |
+| --- | --- |
+| The port is busy | Keep the existing editor, or choose another port with `--port 10090`. |
+| A package import fails | Run `python calibrate.py --doctor` in the same Python environment. The shipped Viser UI was tested on 1.0.30 and 1.1.1. |
+| The SONIC planner is missing | Open and edit drafts normally. Install the planner or pass `--planner /path/to/planner_sonic.onnx` before collecting or running physics preview. |
+| EGL is unavailable | Use `--preview-gl osmesa` with libOSMesa installed, or `--preview-gl glfw` with a desktop display. The browser viewer and IK do not depend on offscreen rendering. If video export fails after a replay was recorded, use **Load latest replay**. |
+| An IK solve or physical preview runs too long | The child process times out without closing the editor. The defaults are 120 s for IK and 300 s for physics, adjustable with `--ik-timeout` and `--preview-timeout`. Check the error shown in the panel and the logs under `runs/calibration/previews`. |
+
+On Linux, `python tests/smoke_viser.py` checks both panels, language switching, draft save and reload, missing-planner recovery and isolated IK. The test does not need the SONIC download.
+
+## Collect episodes
+
+```bash
+# One new physical rollout per task, with the bundled layout/seed pairs.
+python collect.py --task all --workers 2 --require-all --output runs/smoke
+
+# One pedal-disposal rollout with synchronized 320×320 head-camera RGB.
+python collect.py --task task3 --ego-rgb --require-all --output runs/task3-rgb
+
+# Run a different calibrated layout from a HuScale task export.
+python collect.py --target /path/to/generated_task.json --output runs/custom
+```
+
+| Argument | Task |
+| --- | --- |
+| `task1` | Pick-and-Lift |
+| `task2` | Pick-and-Place |
+| `task3` | Pedal Disposal |
+| `task4` | Bedside Cabinet |
+| `task5` | Drawer Storage |
+| `task6` | Two-Object Transport |
+
+Choose a fresh `--output` for each run. Use `--attempts N` for multiple attempts per export. `--seed` overrides the bundled seeds for a new run. For different scene layouts, pass a calibrated task export with its MJCF, metadata, and assets using `--target`. The bundled JSON and MJCF files are input templates, not pre-recorded motion or simulated results.
+
+Each attempt is under `OUTPUT/physics/<task>/attempt_*`. `actual_replay.npz` stores executed simulator states. The NPZ and JSON files in `rollout/` store the synchronized state and reference data at the 50 Hz control rate and include `image_ego_view` when RGB is enabled. `batch_attempt.json` records completion and physical acceptance. Use the `verified_success` attempts for a success-only collection. A saved replay alone does not establish task success.
+
+## Render and export in local MuJoCo
+
+Keep the `.mjb` model and `.npz` capture together in the attempt directory. Render an MP4 without rerunning the policy or changing the trajectory.
+
+```bash
+MUJOCO_GL=egl python -m scripts.render_g1_replay \
+  path/to/attempt/actual_replay.npz --output runs/replay.mp4 --width 1280 --height 720
+
+# Add synchronized 320×320 camera RGB to the rollout NPZ files from a batch.
+MUJOCO_GL=egl python -m scripts.augment_g1_rollout_ego_rgb_from_replay \
+  --manifest runs/smoke/physics/batch_manifest.json --width 320 --height 320
+```
+
+Offline RGB export updates each selected rollout NPZ and its metadata in place. Keep a copy if you need the original files. The starting point is a trajectory with a valid replay and recorded rollout data. No Isaac Sim or upper-level policy is needed.
+
+## Tracker and compensation
+
+`models/tracker/model_14490.onnx` is the low-level policy. Keep the adjacent runtime configuration and ABI manifest together with it. `--check-tracker` checks the model digest, input and output shapes, and controller timing.
+
+SHA-256 `fb210583679bf024a89e9085b2c4274af3c75fc2ffc27fab6ea71766c3f81e3d`.
+
+| ONNX input | Float32 shape |
+| --- | --- |
+| `actor_obs_current` | `[1, 1, 99]` |
+| `actor_obs_past` | `[1, 10, 75]` |
+| `actor_obs_future` | `[1, 10, 60]` |
+
+The model returns a `[1, 23]` action. For direct ONNX Runtime inference, pass these three already assembled arrays to `session.run(None, inputs)`. The arrays are not raw joint positions. The shipped `motion_tracking.py` and `observations.py` build them from live state and the six-keypoint reference. The future window includes the current reference at 0 ms and the following nine steps through 180 ms.
+
+The collector generates navigation with SONIC and solves object-relative full-body IK for manipulation. The original phase runtime measures the live error for explicitly authorized bound keypoints, accumulates the correction on the IK target, and replans while simulation time is frozen. It keeps the reference seam continuous and clears the offset when a new SONIC segment starts. This does not move the object or write a correction into the simulator joint state. Runtime records named `*_compensation_*.json` identify the replans for each attempt.
+
+The bundled assets retain their upstream notices. The external GEAR-SONIC planner is distributed under NVIDIA's model license.

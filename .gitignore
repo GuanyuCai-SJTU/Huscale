@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.pytest_cache/
+models/sonic/
+runs/
+logs/
+logs_eval/
+outputs/
+MUJOCO_LOG.TXT
+*.mp4
+*.npz
+*.mjb
+*.pkl
+*.pt
+*.pth
+*.ckpt
+
+# Do not commit model artifacts, datasets, or calibration runs.
+*.onnx
+!models/tracker/model_14490.onnx
+*.safetensors
+*.bin

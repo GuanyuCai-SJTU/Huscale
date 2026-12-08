@@ -1,0 +1,103 @@
+schema: g1_scene_instance_v1
+scene_instance_id: task2_reference
+template_id: task2_existing_manual_scene
+base_scene:
+  mjcf_path: '@TASK@/scene_room.xml'
+  metadata_path: '@TASK@/metadata.json'
+robot_spawn:
+  xyz:
+  - -0.1638821754455565
+  - -0.4258423018914607
+  - 0.755
+  yaw_rad: 0.3115356208511578
+objects:
+  pantene_bottle:
+    category: bottle
+    body_name: scene_pantene_bottle
+    pose_source: mjcf_body
+    pose:
+      xyz:
+      - 0.813458274917332
+      - -0.4782909423416588
+      - 0.876526658
+      quaternion_wxyz:
+      - 0.7071067811865475
+      - 0.0
+      - 0.0
+      - -0.7071067811865477
+    movable: true
+    graspable: true
+    support: scene_task2_table
+    randomization_level: A
+    interaction_modes:
+    - grasp
+    size_xyz_m:
+    - 0.07194017246365547
+    - 0.0922650508582592
+    - 0.24999448657035828
+    radius_m: 0.0461325254291296
+    height_m: 0.24999448657035828
+  task2_open_box:
+    category: open_box
+    body_name: b_task2_open_box
+    pose_source: mjcf_body
+    pose:
+      xyz:
+      - 0.0
+      - 0.0
+      - 0.0
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    movable: true
+    container: true
+    randomization_level: B
+    interaction_modes:
+    - place_in
+    size_xyz_m:
+    - 0.42
+    - 0.57
+    - 0.115
+  task2_box_drop_target:
+    category: open_box
+    pose_source: scene_metadata
+    parent: task2_open_box
+    pose:
+      xyz:
+      - 0.86
+      - 0.05
+      - 1.06
+      quaternion_wxyz:
+      - 0.7071067811865476
+      - 0.0
+      - 0.0
+      - -0.7071067811865475
+    interaction_modes:
+    - place_in
+  scene_task2_table:
+    category: table
+    body_name: scene_task2_table
+    pose_source: mjcf_body
+    pose:
+      xyz:
+      - 0.989
+      - -0.115
+      - 0.375
+      quaternion_wxyz:
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+    support_surface: true
+    randomization_level: C
+    interaction_modes:
+    - place_on
+    size_xyz_m:
+    - 0.6
+    - 0.95
+    - 0.75
+template_hash: 645bef94efbe8305fc6e419091f24431d1e16a641c31eeb9ca07bf89e5feb3e2
+asset_hashes: {}
+sampler_seed: 0

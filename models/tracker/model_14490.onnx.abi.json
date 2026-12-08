@@ -1,0 +1,77 @@
+{
+  "contract": {
+    "current_observation_row_dim": 99,
+    "forbidden_actor_observations": [
+      "control_counter",
+      "reasoning_time",
+      "ref_motion_phase"
+    ],
+    "future_reference_row_dim": 60,
+    "history_observation_row_dim": 75,
+    "lowlevel_policy_abi": "g1_spatial_receding_horizon_v2",
+    "max_full_window_query_age_steps": 50,
+    "max_query_to_activation_latency_s": 0.62,
+    "max_query_to_activation_latency_steps": 31,
+    "motion_advance_semantics": "observation_future_only_v1",
+    "motion_time_advance_required": true,
+    "nominal_inference_latency_s": 0.4,
+    "nominal_inference_latency_steps": 20,
+    "onnx_inputs": {
+      "actor_obs_current": [
+        1,
+        1,
+        99
+      ],
+      "actor_obs_future": [
+        1,
+        10,
+        60
+      ],
+      "actor_obs_past": [
+        1,
+        10,
+        75
+      ]
+    },
+    "reference_dt_s": 0.02,
+    "tracker_first_reference_offset_steps": 0,
+    "tracker_reference_offsets_s": [
+      0.0,
+      0.02,
+      0.04,
+      0.06,
+      0.08,
+      0.1,
+      0.12,
+      0.14,
+      0.16,
+      0.18
+    ],
+    "tracker_span_s": 0.18,
+    "tracker_window_horizon": 10,
+    "tracker_window_includes_current": true,
+    "vla_prediction_horizon": 60,
+    "vla_query_interval_steps": 20,
+    "vla_query_rate_hz": 2.5,
+    "vla_span_s": 1.18
+  },
+  "onnx_file": "model_14490.onnx",
+  "onnx_sha256": "fb210583679bf024a89e9085b2c4274af3c75fc2ffc27fab6ea71766c3f81e3d",
+  "validated_onnx_inputs": {
+    "actor_obs_current": [
+      1,
+      1,
+      99
+    ],
+    "actor_obs_future": [
+      1,
+      10,
+      60
+    ],
+    "actor_obs_past": [
+      1,
+      10,
+      75
+    ]
+  }
+}

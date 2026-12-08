@@ -1,0 +1,14 @@
+schema: g1_semantic_task_v1
+id: task4_vla_forward
+description: 用右手拿起瓶子，打开床头柜上层抽屉，把瓶子放入抽屉并关上抽屉。
+scene_instance: "@TASK@/scene.yaml"
+steps:
+- op: grasp
+  object: pantene_bottle
+  hand: right
+  template: bottle_side_grasp_right
+- op: place_in
+  object: pantene_bottle
+  target: real_deploy_drawer_upper_drawer
+  hand: right
+  template: real_deploy_drawer_upper_place_close_right

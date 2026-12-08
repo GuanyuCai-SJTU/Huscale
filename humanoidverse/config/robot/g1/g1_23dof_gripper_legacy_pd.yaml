@@ -1,0 +1,50 @@
+# @package _global_
+
+# Gripper runtime variant of g1_23dof_lock_wrist_legacy_pd. The policy remains
+# 23-DoF and wrist/finger extra control is inherited unchanged.
+defaults:
+  - /robot/g1/g1_23dof_gripper
+
+robot:
+  extra_control:
+    stiffness:
+      wrist_roll: 85.0
+      wrist_pitch: 85.0
+      wrist_yaw: 85.0
+      hand: 8.0
+    damping:
+      wrist_roll: 1.8
+      wrist_pitch: 1.8
+      wrist_yaw: 1.8
+      hand: 0.2
+  control:
+    stiffness:
+      hip_yaw: 120.0
+      hip_roll: 200.0
+      hip_pitch: 150.0
+      knee: 200.0
+      ankle_pitch: 50.0
+      ankle_roll: 20.0
+      waist_yaw: 150.0
+      waist_roll: 120.0
+      waist_pitch: 120.0
+      shoulder_pitch: 30.0
+      shoulder_roll: 30.0
+      shoulder_yaw: 30.0
+      elbow: 30.0
+      wrist: 10.0
+    damping:
+      hip_yaw: 4.0
+      hip_roll: 4.0
+      hip_pitch: 4.0
+      knee: 4.0
+      ankle_pitch: 1.5
+      ankle_roll: 0.35
+      waist_yaw: 2.0
+      waist_roll: 2.0
+      waist_pitch: 2.0
+      shoulder_pitch: 1.0
+      shoulder_roll: 1.0
+      shoulder_yaw: 1.0
+      elbow: 1.0
+      wrist: 0.2

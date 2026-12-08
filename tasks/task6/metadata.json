@@ -1,0 +1,835 @@
+{
+  "schema": "g1_task2_bottle_open_box_v1",
+  "task_id": 2,
+  "scene_name": "g1_task2_bottle_open_box",
+  "description": "Pick a bottle and physically place the complete object inside an open box on the same table.",
+  "scene_xml": "@REPO@/scene/scene/task2/g1/scene_43dof.xml",
+  "robot_state": {
+    "root": {
+      "position": [
+        -0.1638821754455565,
+        -0.4258423018914607,
+        0.755
+      ],
+      "quaternion": [
+        0.9878926873,
+        0.0,
+        0.0,
+        0.1551386565
+      ]
+    }
+  },
+  "tables": [
+    {
+      "name": "task2_table",
+      "position": [
+        0.52093518121203,
+        1.5102093358878133,
+        0.375
+      ],
+      "size": [
+        0.6,
+        0.95,
+        0.75
+      ],
+      "planning_padding_xy": [
+        0.0,
+        0.0
+      ],
+      "spawn_physics": false,
+      "visual_supports": false
+    },
+    {
+      "name": "b_task2_table",
+      "position": [
+        1.5738375900888022,
+        -0.12110934292379855,
+        0.375
+      ],
+      "size": [
+        0.6,
+        0.95,
+        0.75
+      ],
+      "planning_padding_xy": [
+        0.0,
+        0.0
+      ],
+      "spawn_physics": false,
+      "visual_supports": false
+    },
+    {
+      "name": "c_task2_table",
+      "position": [
+        3.261340927058696,
+        -1.7751356579983935,
+        0.375
+      ],
+      "size": [
+        0.6,
+        0.95,
+        0.75
+      ],
+      "planning_padding_xy": [
+        0.0,
+        0.0
+      ],
+      "spawn_physics": false,
+      "visual_supports": false
+    }
+  ],
+  "scene_graph": {
+    "objects": [
+      {
+        "name": "pantene_bottle",
+        "type": "bottle",
+        "mass": 0.35,
+        "pose": {
+          "position": [
+            0.31765185734629997,
+            1.392320503493798,
+            0.8765
+          ],
+          "quaternion": [
+            0.6219425156586996,
+            0.0,
+            0.0,
+            -0.7830629011874641
+          ],
+          "yaw_rad": -1.7991507927828874
+        },
+        "size": [
+          0.07194017246365547,
+          0.0922650508582592,
+          0.24999448657035828
+        ],
+        "asset": {
+          "mesh": "data/scene_manitwin_pantene/assets/pantene_000.obj",
+          "source_glb": "data/scene_manitwin_pantene/assets/pantene_000.glb",
+          "annotation": "data/scene_manitwin_pantene/assets/manipulation_annotations.json"
+        },
+        "local_bounds": {
+          "min": [
+            -0.03597964718937874,
+            -0.0462532602250576,
+            -0.1250266581773758
+          ],
+          "max": [
+            0.03596052527427673,
+            0.0460117906332016,
+            0.12496782839298248
+          ],
+          "center": [
+            -9.560957551002502e-06,
+            -0.0001207347959280014,
+            -2.9414892196655273e-05
+          ],
+          "bottom_center": [
+            -9.560957551002502e-06,
+            -0.0001207347959280014,
+            -0.1250266581773758
+          ]
+        },
+        "grasp_pose": {
+          "frame": "object",
+          "grasp_position": [
+            0.0023593907445384026,
+            -0.02269035981578376,
+            -0.10088850692746704
+          ],
+          "pregrasp_position": [
+            -0.019430694542470546,
+            -0.16098422151320269,
+            -0.10088850692746698
+          ],
+          "position": [
+            0.0023593907445384026,
+            -0.02269035981578376,
+            -0.10088850692746704
+          ],
+          "approach_position": [
+            -0.019430694542470546,
+            -0.16098422151320269,
+            -0.10088850692746698
+          ],
+          "quaternion": [
+            0.0748048935701106,
+            0.01863050989869243,
+            -0.2694895689080241,
+            -0.9599127586654147
+          ],
+          "source_grasp_id": "grasp_581",
+          "source_grasp_type": "parallel_jaw",
+          "source_confidence": 0.9,
+          "source_group": "grasp",
+          "source_selector": "id_1",
+          "source_ranking_index": 2,
+          "selection_score": 8.983769886410435,
+          "selection_diagnostics": {
+            "score": 8.736077578718128,
+            "height_above_table_m": 0.02563815124990887,
+            "vertical_score": 0.8540565527013642,
+            "horizontal_approach_score": 0.4798397423356333,
+            "object_alignment_score": 0.9985730348470753,
+            "robot_alignment_score": 0.9513164231497627,
+            "clearance_score": 0.0,
+            "grasp_world_position": [
+              1.1574303749801442,
+              -0.18236895170208942,
+              1.0256381512499089
+            ],
+            "finger_vertical_axis_world": [
+              0.5145856444238524,
+              0.07608560534523387,
+              0.8540565527013642
+            ],
+            "approach_axis_world": [
+              0.8435592002954636,
+              0.13357088733484468,
+              -0.5201602576643667
+            ]
+          }
+        },
+        "manitwin": {
+          "dataset": "ManiTwin-100K",
+          "category": "pantene",
+          "instance": "000",
+          "glb_url": "https://huggingface.co/datasets/ManiTwin/ManiTwin-100K/resolve/main/ManiTwin-100K/pantene/000/base_rescaled.glb",
+          "annotation_url": "https://huggingface.co/datasets/ManiTwin/ManiTwin-100K/resolve/main/ManiTwin-100K/pantene/000/manipulation_annotations.json",
+          "selected_grasp_id": "grasp_581",
+          "selected_grasp_group": "grasp"
+        }
+      },
+      {
+        "name": "b_pantene_bottle",
+        "type": "bottle",
+        "mass": 0.35,
+        "pose": {
+          "position": [
+            1.3387537120442174,
+            -0.4546808701534243,
+            0.8765
+          ],
+          "quaternion": [
+            0.6120694307647763,
+            0.0,
+            0.0,
+            -0.7908040287727945
+          ],
+          "yaw_rad": -1.8242430167813068
+        },
+        "size": [
+          0.05294954179059789,
+          0.05209688108023682,
+          0.2
+        ],
+        "asset": {
+          "mesh": "data/scene_manitwin_pantene/assets/pantene_000.obj",
+          "source_glb": "data/scene_manitwin_pantene/assets/pantene_000.glb",
+          "annotation": "data/scene_manitwin_pantene/assets/manipulation_annotations.json"
+        },
+        "local_bounds": {
+          "min": [
+            -0.026474770895298944,
+            -0.02604844054011841,
+            -0.1250266582
+          ],
+          "max": [
+            0.026474770895298944,
+            0.02604844054011841,
+            0.07497334180000001
+          ],
+          "center": [
+            0.0,
+            0.0,
+            -0.025026658199999996
+          ]
+        },
+        "grasp_pose": {
+          "frame": "object",
+          "grasp_position": [
+            0.0023593907445384026,
+            -0.02269035981578376,
+            -0.10088850692746704
+          ],
+          "pregrasp_position": [
+            -0.019430694542470546,
+            -0.16098422151320269,
+            -0.10088850692746698
+          ],
+          "position": [
+            0.0023593907445384026,
+            -0.02269035981578376,
+            -0.10088850692746704
+          ],
+          "approach_position": [
+            -0.019430694542470546,
+            -0.16098422151320269,
+            -0.10088850692746698
+          ],
+          "quaternion": [
+            0.0748048935701106,
+            0.01863050989869243,
+            -0.2694895689080241,
+            -0.9599127586654147
+          ],
+          "source_grasp_id": "grasp_581",
+          "source_grasp_type": "parallel_jaw",
+          "source_confidence": 0.9,
+          "source_group": "grasp",
+          "source_selector": "id_1",
+          "source_ranking_index": 2,
+          "selection_score": 8.983769886410435,
+          "selection_diagnostics": {
+            "score": 8.736077578718128,
+            "height_above_table_m": 0.02563815124990887,
+            "vertical_score": 0.8540565527013642,
+            "horizontal_approach_score": 0.4798397423356333,
+            "object_alignment_score": 0.9985730348470753,
+            "robot_alignment_score": 0.9513164231497627,
+            "clearance_score": 0.0,
+            "grasp_world_position": [
+              1.1574303749801442,
+              -0.18236895170208942,
+              1.0256381512499089
+            ],
+            "finger_vertical_axis_world": [
+              0.5145856444238524,
+              0.07608560534523387,
+              0.8540565527013642
+            ],
+            "approach_axis_world": [
+              0.8435592002954636,
+              0.13357088733484468,
+              -0.5201602576643667
+            ]
+          }
+        },
+        "manitwin": {
+          "dataset": "ManiTwin-100K",
+          "category": "pantene",
+          "instance": "000",
+          "glb_url": "https://huggingface.co/datasets/ManiTwin/ManiTwin-100K/resolve/main/ManiTwin-100K/pantene/000/base_rescaled.glb",
+          "annotation_url": "https://huggingface.co/datasets/ManiTwin/ManiTwin-100K/resolve/main/ManiTwin-100K/pantene/000/manipulation_annotations.json",
+          "selected_grasp_id": "grasp_581",
+          "selected_grasp_group": "grasp"
+        },
+        "asset_variant": {
+          "name": "small_cola_bottle",
+          "display_name": "小可乐瓶",
+          "source_mesh": "@REPO@/scene/scene/task12/g1/assets/task_assets/converted/obj_001_bottle/8e13a37c387158c8/base13.obj",
+          "height_m": 0.2,
+          "size_xyz_m": [
+            0.05294954179059789,
+            0.05209688108023682,
+            0.2
+          ],
+          "mass_kg": 0.35,
+          "binding_frame_preserved": true,
+          "legacy_semantic_id": "pantene_bottle"
+        },
+        "display_name": "小可乐瓶"
+      },
+      {
+        "name": "b_task2_box_drop_target",
+        "type": "placement_target",
+        "pose": {
+          "position": [
+            1.5627333466814646,
+            0.02658499723072716,
+            1.06
+          ],
+          "quaternion": [
+            0.6120694307647763,
+            0.0,
+            0.0,
+            -0.7908040287727945
+          ]
+        },
+        "size": [
+          0.07194017246365547,
+          0.0922650508582592,
+          0.24999448657035828
+        ],
+        "local_bounds": {
+          "min": [
+            -0.03597964718937874,
+            -0.0462532602250576,
+            -0.1250266581773758
+          ],
+          "max": [
+            0.03596052527427673,
+            0.0460117906332016,
+            0.12496782839298248
+          ],
+          "center": [
+            -9.560957551002502e-06,
+            -0.0001207347959280014,
+            -2.9414892196655273e-05
+          ],
+          "bottom_center": [
+            -9.560957551002502e-06,
+            -0.0001207347959280014,
+            -0.1250266581773758
+          ]
+        },
+        "placement": {
+          "table_name": "task2_table",
+          "container_geometry": {
+            "center_xy": [
+              0.84,
+              0.05
+            ],
+            "inner_size": [
+              0.39,
+              0.54,
+              0.1
+            ],
+            "inner_bottom_z": 0.762,
+            "bottom_contact_tolerance_m": 0.001,
+            "rim_z": 0.862,
+            "wall_thickness": 0.015,
+            "terminal_gripper_center_clearance_above_rim_m": 0.19800000000000006,
+            "approach_gripper_center_clearance_above_rim_m": 0.3,
+            "recommended_waypoint_lift_m": 0.10199999999999987,
+            "recommended_waypoint_backoff_m": 0.23,
+            "reference_tracking_bias_xy_m": [
+              0.02,
+              0.0
+            ],
+            "drop_center_clearance_m": 0.01,
+            "contact_friction": [
+              0.9,
+              0.02,
+              0.001
+            ]
+          }
+        },
+        "grasp_pose": {
+          "frame": "object",
+          "grasp_position": [
+            0.0023593907445384026,
+            -0.02269035981578376,
+            -0.10088850692746704
+          ],
+          "pregrasp_position": [
+            -0.019430694542470546,
+            -0.16098422151320269,
+            -0.10088850692746698
+          ],
+          "position": [
+            0.0023593907445384026,
+            -0.02269035981578376,
+            -0.10088850692746704
+          ],
+          "approach_position": [
+            -0.019430694542470546,
+            -0.16098422151320269,
+            -0.10088850692746698
+          ],
+          "quaternion": [
+            0.0,
+            0.9612616959383189,
+            0.27563735581699916,
+            0.0
+          ],
+          "source_grasp_id": "grasp_581",
+          "source_grasp_type": "parallel_jaw",
+          "source_confidence": 0.9,
+          "source_group": "grasp",
+          "source_selector": "id_1",
+          "source_ranking_index": 2,
+          "selection_score": 8.983769886410435,
+          "selection_diagnostics": {
+            "score": 8.736077578718128,
+            "height_above_table_m": 0.02563815124990887,
+            "vertical_score": 0.8540565527013642,
+            "horizontal_approach_score": 0.4798397423356333,
+            "object_alignment_score": 0.9985730348470753,
+            "robot_alignment_score": 0.9513164231497627,
+            "clearance_score": 0.0,
+            "grasp_world_position": [
+              1.1574303749801442,
+              -0.18236895170208942,
+              1.0256381512499089
+            ],
+            "finger_vertical_axis_world": [
+              0.5145856444238524,
+              0.07608560534523387,
+              0.8540565527013642
+            ],
+            "approach_axis_world": [
+              0.8435592002954636,
+              0.13357088733484468,
+              -0.5201602576643667
+            ]
+          }
+        },
+        "containment": {
+          "min": [
+            1.1900960080482945,
+            -0.25359521929599155,
+            0.761
+          ],
+          "max": [
+            1.7030377388806557,
+            0.36694329948062165,
+            0.862
+          ],
+          "require_full_object_bounds": true,
+          "open_top": true,
+          "rim_z": 0.862,
+          "boundary_margin_m": [
+            0.003,
+            0.003,
+            0.0
+          ],
+          "frame": "world"
+        }
+      },
+      {
+        "name": "c_task2_box_drop_target",
+        "type": "placement_target",
+        "pose": {
+          "position": [
+            3.23482543486301,
+            -1.7006402462847796,
+            1.06
+          ],
+          "quaternion": [
+            0.6254364302601252,
+            0.0,
+            0.0,
+            -0.7802751256470192
+          ]
+        },
+        "size": [
+          0.07194017246365547,
+          0.0922650508582592,
+          0.24999448657035828
+        ],
+        "local_bounds": {
+          "min": [
+            -0.03597964718937874,
+            -0.0462532602250576,
+            -0.1250266581773758
+          ],
+          "max": [
+            0.03596052527427673,
+            0.0460117906332016,
+            0.12496782839298248
+          ],
+          "center": [
+            -9.560957551002502e-06,
+            -0.0001207347959280014,
+            -2.9414892196655273e-05
+          ],
+          "bottom_center": [
+            -9.560957551002502e-06,
+            -0.0001207347959280014,
+            -0.1250266581773758
+          ]
+        },
+        "placement": {
+          "table_name": "task2_table",
+          "container_geometry": {
+            "center_xy": [
+              0.84,
+              0.05
+            ],
+            "inner_size": [
+              0.39,
+              0.54,
+              0.1
+            ],
+            "inner_bottom_z": 0.762,
+            "bottom_contact_tolerance_m": 0.001,
+            "rim_z": 0.862,
+            "wall_thickness": 0.015,
+            "terminal_gripper_center_clearance_above_rim_m": 0.19800000000000006,
+            "approach_gripper_center_clearance_above_rim_m": 0.3,
+            "recommended_waypoint_lift_m": 0.10199999999999987,
+            "recommended_waypoint_backoff_m": 0.23,
+            "reference_tracking_bias_xy_m": [
+              0.02,
+              0.0
+            ],
+            "drop_center_clearance_m": 0.01,
+            "contact_friction": [
+              0.9,
+              0.02,
+              0.001
+            ]
+          }
+        },
+        "grasp_pose": {
+          "frame": "object",
+          "grasp_position": [
+            0.0023593907445384026,
+            -0.02269035981578376,
+            -0.10088850692746704
+          ],
+          "pregrasp_position": [
+            -0.019430694542470546,
+            -0.16098422151320269,
+            -0.10088850692746698
+          ],
+          "position": [
+            0.0023593907445384026,
+            -0.02269035981578376,
+            -0.10088850692746704
+          ],
+          "approach_position": [
+            -0.019430694542470546,
+            -0.16098422151320269,
+            -0.10088850692746698
+          ],
+          "quaternion": [
+            0.0,
+            0.9612616959383189,
+            0.27563735581699916,
+            0.0
+          ],
+          "source_grasp_id": "grasp_581",
+          "source_grasp_type": "parallel_jaw",
+          "source_confidence": 0.9,
+          "source_group": "grasp",
+          "source_selector": "id_1",
+          "source_ranking_index": 2,
+          "selection_score": 8.983769886410435,
+          "selection_diagnostics": {
+            "score": 8.736077578718128,
+            "height_above_table_m": 0.02563815124990887,
+            "vertical_score": 0.8540565527013642,
+            "horizontal_approach_score": 0.4798397423356333,
+            "object_alignment_score": 0.9985730348470753,
+            "robot_alignment_score": 0.9513164231497627,
+            "clearance_score": 0.0,
+            "grasp_world_position": [
+              1.1574303749801442,
+              -0.18236895170208942,
+              1.0256381512499089
+            ],
+            "finger_vertical_axis_world": [
+              0.5145856444238524,
+              0.07608560534523387,
+              0.8540565527013642
+            ],
+            "approach_axis_world": [
+              0.8435592002954636,
+              0.13357088733484468,
+              -0.5201602576643667
+            ]
+          }
+        },
+        "containment": {
+          "min": [
+            2.8686097599437064,
+            -1.9804913812112392,
+            0.761
+          ],
+          "max": [
+            3.366795114963701,
+            -1.3685510609406537,
+            0.862
+          ],
+          "require_full_object_bounds": true,
+          "open_top": true,
+          "rim_z": 0.862,
+          "boundary_margin_m": [
+            0.003,
+            0.003,
+            0.0
+          ],
+          "frame": "world"
+        }
+      },
+      {
+        "name": "b_task2_open_box",
+        "body_name": "b_task2_open_box",
+        "pose": {
+          "xyz": [
+            0.7176698541007119,
+            0.193820440565028,
+            0.0
+          ],
+          "quaternion_wxyz": [
+            0.991981336385648,
+            0.0,
+            0.0,
+            -0.12638444628412135
+          ]
+        },
+        "containment": {
+          "min": [
+            0.645,
+            -0.22000000000000003,
+            0.761
+          ],
+          "max": [
+            1.035,
+            0.32,
+            0.862
+          ],
+          "require_full_object_bounds": true,
+          "open_top": true,
+          "rim_z": 0.862,
+          "boundary_margin_m": [
+            0.003,
+            0.003,
+            0.0
+          ],
+          "frame": "object"
+        },
+        "local_bounds": {
+          "min": [
+            0.6300000000000001,
+            -0.2350000000000001,
+            0.75
+          ],
+          "max": [
+            1.05,
+            0.33499999999999996,
+            0.8620000000000001
+          ]
+        },
+        "local_bounds_source": "actual_mujoco_collision_geoms"
+      },
+      {
+        "name": "c_task2_open_box",
+        "body_name": "c_task2_open_box",
+        "pose": {
+          "xyz": [
+            2.384561026259302,
+            -1.5622551478753526,
+            0.0
+          ],
+          "quaternion_wxyz": [
+            0.9939881735742344,
+            0.0,
+            0.0,
+            -0.10948749149815107
+          ]
+        },
+        "containment": {
+          "min": [
+            0.645,
+            -0.22000000000000003,
+            0.761
+          ],
+          "max": [
+            1.035,
+            0.32,
+            0.862
+          ],
+          "require_full_object_bounds": true,
+          "open_top": true,
+          "rim_z": 0.862,
+          "boundary_margin_m": [
+            0.003,
+            0.003,
+            0.0
+          ],
+          "frame": "object"
+        },
+        "local_bounds": {
+          "min": [
+            0.6299999999999994,
+            -0.23499999999999988,
+            0.75
+          ],
+          "max": [
+            1.0500000000000003,
+            0.3350000000000002,
+            0.8620000000000001
+          ]
+        },
+        "local_bounds_source": "actual_mujoco_collision_geoms"
+      }
+    ]
+  },
+  "targets": {
+    "transport_object": "pantene_bottle",
+    "source_table": "task2_table",
+    "destination_table": "task2_table",
+    "placement_target": "task2_box_drop_target"
+  },
+  "success": {
+    "verification_mode": "containment",
+    "object_body_name": "scene_pantene_bottle",
+    "containment_target": "task2_box_drop_target",
+    "require_full_object_bounds": true
+  },
+  "invariants": {
+    "pure_physics": true,
+    "motion_tracking_only": true,
+    "box_joint_count": 0,
+    "box_actuator_count": 0,
+    "bottle_actuator_count": 0,
+    "virtual_grasp": false,
+    "object_state_writes": false,
+    "right_hand_contact_geometry": {
+      "schema": "g1_fitted_link_axis_contacts_v1",
+      "mode": "fitted_link_axis",
+      "primitive_type": "box",
+      "joint_bounded": false,
+      "sides": [
+        "right"
+      ],
+      "digits": [
+        "thumb",
+        "index",
+        "middle"
+      ],
+      "fitted_geom_names": [
+        "g1_right_thumb_pad_0",
+        "g1_right_thumb_pad_1",
+        "g1_right_thumb_pad_2",
+        "g1_right_index_pad_0",
+        "g1_right_index_pad_1",
+        "g1_right_middle_pad_0",
+        "g1_right_middle_pad_1"
+      ],
+      "disabled_native_body_names": [
+        "right_hand_thumb_0_link",
+        "right_hand_thumb_1_link",
+        "right_hand_thumb_2_link",
+        "right_hand_index_0_link",
+        "right_hand_index_1_link",
+        "right_hand_middle_0_link",
+        "right_hand_middle_1_link"
+      ],
+      "runtime_compensation": false
+    },
+    "right_palm_contact_geometry": {
+      "schema": "g1_fitted_palm_contact_v1",
+      "side": "right",
+      "wrist_body_name": "right_wrist_yaw_link",
+      "disabled_native_geom_name": "g1_right_palm_native_collision",
+      "fitted_geom_name": "g1_right_palm_pad",
+      "runtime_compensation": false
+    },
+    "left_native_hand_physical_geom_count": 7,
+    "shared_bottle_profile": true,
+    "authored_place_reference_offset_m": [
+      0.02,
+      0.0,
+      0.19800000000000006
+    ],
+    "placement_orientation_mode": "palm_down_fingers_toward_box",
+    "release_finger_forward_world": [
+      0.8480480961564258,
+      0.5299192642332051,
+      1.1102230246251565e-16
+    ],
+    "release_physical_palm_normal_world": [
+      5.551115123125783e-17,
+      -0.0,
+      -1.0
+    ],
+    "release_clearance_above_rim_m": 0.19800000000000006,
+    "approach_clearance_above_rim_m": 0.3,
+    "place_waypoint_geometry_derived": true,
+    "runtime_place_compensation": false
+  }
+}

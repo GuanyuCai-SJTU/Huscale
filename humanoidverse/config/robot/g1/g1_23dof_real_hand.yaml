@@ -1,0 +1,66 @@
+# @package _global_
+
+defaults:
+  # Match the full policy-body PD profile used by the G1 model_77000 runs.
+  # This also restores the physical wrist gains used by the corresponding
+  # real-hand rollout profile. Finger PD is not compiled in this training asset.
+  - /robot/g1/g1_23dof_gripper_legacy_pd
+
+robot:
+  motion:
+    # The legacy teleop_vr_3point name now tracks six bodies. Keep this
+    # reward selection separate from motion.key_points (the Spatial ABI).
+    motion_tracking_link:
+      - left_hand_link
+      - right_hand_link
+      - left_elbow_link
+      - right_elbow_link
+      - head_link
+      - pelvis
+
+  # Match real ACT: ankle pitch +/-40 Nm and ankle roll +/-35 Nm on both legs.
+  # MJLab also copies these values into the physical actuator force ranges.
+  dof_effort_limit_list: [88.0, 139.0, 88.0, 139.0, 40.0, 35.0,
+                          88.0, 139.0, 88.0, 139.0, 40.0, 35.0,
+                          88.0, 50.0, 50.0,
+                          25.0, 25.0, 25.0, 25.0,
+                          25.0, 25.0, 25.0, 25.0]
+
+  # The policy remains 23DoF. MJLab retains six actuated wrist DoFs plus the
+  # fixed physical hand bodies, masses, and collision geometry.
+  asset:
+    robot_type: g1_23dof_real_hand
+    # Training only needs the fingers' mass/inertia. Fix all 14 fingers at q=0
+    # and omit their joints, actuators, visual geoms, and collision geoms.
+    fixed_finger_joints: True
+
+  extra_control:
+    # Keep the inherited 20-DoF rollout interface intact, but MJLab only
+    # compiles and controls the six wrist joints for this training asset.
+    actuated_dof_names:
+      - left_wrist_roll_joint
+      - left_wrist_pitch_joint
+      - left_wrist_yaw_joint
+      - right_wrist_roll_joint
+      - right_wrist_pitch_joint
+      - right_wrist_yaw_joint
+
+  control:
+    # Keep the model_77000 profile everywhere else, but strengthen only the
+    # shoulder axes.  Kd scales with sqrt(Kp) to preserve the damping ratio
+    # relative to the model_77000 shoulder baseline of Kp=30, Kd=1.
+    stiffness:
+      shoulder_pitch: 50.0
+      shoulder_roll: 50.0
+      shoulder_yaw: 50.0
+    damping:
+      shoulder_pitch: 1.290994448736
+      shoulder_roll: 1.290994448736
+      shoulder_yaw: 1.290994448736
+
+# Finger collision geoms are omitted in this mass-only training asset, so use
+# the established 4096-environment contact capacity from the lock-wrist model.
+simulator:
+  config:
+    sim:
+      nconmax: 35

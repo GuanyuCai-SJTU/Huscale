@@ -1,0 +1,14 @@
+schema: g1_semantic_task_v1
+id: task5_vla_forward
+description: 左手拿起小可乐瓶，走到抽屉前，右手打开抽屉，把可乐瓶放进去并关上抽屉。
+scene_instance: "@TASK@/scene.yaml"
+steps:
+- op: grasp
+  object: pantene_bottle
+  hand: left
+  template: cola_side_grasp_left
+- op: place_in
+  object: pantene_bottle
+  target: drawer_1
+  hand: left
+  template: drawer_place_in_left

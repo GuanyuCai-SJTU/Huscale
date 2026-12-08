@@ -1,0 +1,303 @@
+{
+  "schema": "g1_real_deploy_drawer_authoring_scene_v1",
+  "scene_name": "real_deploy_three_drawer_authoring",
+  "source_asset": "@REPO@/scene/scene/real_deploy/drawer_asset_v1/drawer/drawer.xml",
+  "source_asset_sha256": "251dc6bd303554706ad037c4d2766b83e675d137d826dfabe44f062bac9d3b0a",
+  "generated_scene": "@REPO@/scene/scene/real_deploy/drawer_authoring/g1_with_hand.xml",
+  "robot_state": {
+    "root": {
+      "position": [
+        0.0,
+        0.0,
+        0.793
+      ],
+      "quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "scene_graph": {
+    "objects": [
+      {
+        "name": "real_deploy_drawer_object",
+        "type": "storage_cabinet",
+        "body_name": "real_deploy_drawer_object",
+        "pose": {
+          "position": [
+            2.9033911825066543,
+            -1.2997313029570092,
+            0.0
+          ],
+          "quaternion": [
+            0.703273971918558,
+            0.0,
+            0.0,
+            -0.7109189267574014
+          ],
+          "yaw_rad": -1.581607978269704
+        }
+      },
+      {
+        "name": "real_deploy_drawer_lower_drawer",
+        "type": "drawer",
+        "body_name": "real_deploy_drawer_lower_drawer",
+        "pose": {
+          "position": [
+            2.9033911825066543,
+            -1.2997313029570092,
+            0.0
+          ],
+          "quaternion": [
+            0.703273971918558,
+            0.0,
+            0.0,
+            -0.7109189267574014
+          ],
+          "yaw_rad": -1.581607978269704
+        },
+        "articulation": {
+          "joint": "real_deploy_drawer_lower_drawer_slide",
+          "closed_position": 0.0,
+          "open_position": 0.3,
+          "joint_range": [
+            0.0,
+            0.36
+          ]
+        },
+        "interaction": {
+          "semantic": "open",
+          "handle_site": "real_deploy_drawer_lower_drawer_handle_site",
+          "binding_base_object_name": "real_deploy_drawer_object"
+        }
+      },
+      {
+        "name": "real_deploy_drawer_middle_drawer",
+        "type": "drawer",
+        "body_name": "real_deploy_drawer_middle_drawer",
+        "pose": {
+          "position": [
+            2.9033911825066543,
+            -1.2997313029570092,
+            0.0
+          ],
+          "quaternion": [
+            0.703273971918558,
+            0.0,
+            0.0,
+            -0.7109189267574014
+          ],
+          "yaw_rad": -1.581607978269704
+        },
+        "articulation": {
+          "joint": "real_deploy_drawer_middle_drawer_slide",
+          "closed_position": 0.0,
+          "open_position": 0.3,
+          "joint_range": [
+            0.0,
+            0.36
+          ]
+        },
+        "interaction": {
+          "semantic": "open",
+          "handle_site": "real_deploy_drawer_middle_drawer_handle_site",
+          "binding_base_object_name": "real_deploy_drawer_object"
+        }
+      },
+      {
+        "name": "real_deploy_drawer_upper_drawer",
+        "type": "drawer",
+        "body_name": "real_deploy_drawer_upper_drawer",
+        "pose": {
+          "position": [
+            2.9033911825066543,
+            -1.2997313029570092,
+            0.0
+          ],
+          "quaternion": [
+            0.703273971918558,
+            0.0,
+            0.0,
+            -0.7109189267574014
+          ],
+          "yaw_rad": -1.581607978269704
+        },
+        "articulation": {
+          "joint": "real_deploy_drawer_upper_drawer_slide",
+          "closed_position": 0.0,
+          "open_position": 0.3,
+          "joint_range": [
+            0.0,
+            0.36
+          ]
+        },
+        "interaction": {
+          "semantic": "open",
+          "handle_site": "real_deploy_drawer_upper_drawer_handle_site",
+          "binding_base_object_name": "real_deploy_drawer_object"
+        },
+        "containment": {
+          "frame": "object",
+          "min": [
+            -0.168,
+            -0.189462,
+            0.37
+          ],
+          "max": [
+            0.168,
+            0.186538,
+            0.489
+          ],
+          "open_top": true,
+          "source": "real_deploy_upper_drawer_collision_interior_v2",
+          "maximum_closed_displacement_m": 0.01
+        }
+      },
+      {
+        "name": "pantene_bottle",
+        "type": "bottle",
+        "mass": 0.35,
+        "pose": {
+          "position": [
+            1.1924291102751865,
+            -0.9948790144137527,
+            0.8765
+          ],
+          "quaternion": [
+            0.7031445234908937,
+            0.0,
+            0.0,
+            -0.711046959830899
+          ]
+        },
+        "size": [
+          0.07194017246365547,
+          0.0922650508582592,
+          0.24999448657035828
+        ],
+        "asset": {
+          "mesh": "data/scene_manitwin_pantene/assets/pantene_000.obj",
+          "source_glb": "data/scene_manitwin_pantene/assets/pantene_000.glb",
+          "annotation": "data/scene_manitwin_pantene/assets/manipulation_annotations.json"
+        },
+        "local_bounds": {
+          "min": [
+            -0.03597964718937874,
+            -0.0462532602250576,
+            -0.1250266581773758
+          ],
+          "max": [
+            0.03596052527427673,
+            0.0460117906332016,
+            0.12496782839298248
+          ],
+          "center": [
+            -9.560957551002502e-06,
+            -0.0001207347959280014,
+            -2.9414892196655273e-05
+          ],
+          "bottom_center": [
+            -9.560957551002502e-06,
+            -0.0001207347959280014,
+            -0.1250266581773758
+          ]
+        },
+        "grasp_pose": {
+          "frame": "object",
+          "grasp_position": [
+            0.0023593907445384026,
+            -0.02269035981578376,
+            -0.10088850692746704
+          ],
+          "pregrasp_position": [
+            -0.019430694542470546,
+            -0.16098422151320269,
+            -0.10088850692746698
+          ],
+          "position": [
+            0.0023593907445384026,
+            -0.02269035981578376,
+            -0.10088850692746704
+          ],
+          "approach_position": [
+            -0.019430694542470546,
+            -0.16098422151320269,
+            -0.10088850692746698
+          ],
+          "quaternion": [
+            0.0748048935701106,
+            0.01863050989869243,
+            -0.2694895689080241,
+            -0.9599127586654147
+          ],
+          "source_grasp_id": "grasp_581",
+          "source_grasp_type": "parallel_jaw",
+          "source_confidence": 0.9,
+          "source_group": "grasp",
+          "source_selector": "id_1",
+          "source_ranking_index": 2,
+          "selection_score": 8.983769886410435,
+          "selection_diagnostics": {
+            "score": 8.736077578718128,
+            "height_above_table_m": 0.02563815124990887,
+            "vertical_score": 0.8540565527013642,
+            "horizontal_approach_score": 0.4798397423356333,
+            "object_alignment_score": 0.9985730348470753,
+            "robot_alignment_score": 0.9513164231497627,
+            "clearance_score": 0.0,
+            "grasp_world_position": [
+              1.1574303749801442,
+              -0.18236895170208942,
+              1.0256381512499089
+            ],
+            "finger_vertical_axis_world": [
+              0.5145856444238524,
+              0.07608560534523387,
+              0.8540565527013642
+            ],
+            "approach_axis_world": [
+              0.8435592002954636,
+              0.13357088733484468,
+              -0.5201602576643667
+            ]
+          }
+        },
+        "manitwin": {
+          "dataset": "ManiTwin-100K",
+          "category": "pantene",
+          "instance": "000",
+          "glb_url": "https://huggingface.co/datasets/ManiTwin/ManiTwin-100K/resolve/main/ManiTwin-100K/pantene/000/base_rescaled.glb",
+          "annotation_url": "https://huggingface.co/datasets/ManiTwin/ManiTwin-100K/resolve/main/ManiTwin-100K/pantene/000/manipulation_annotations.json",
+          "selected_grasp_id": "grasp_581",
+          "selected_grasp_group": "grasp"
+        }
+      }
+    ]
+  },
+  "tables": [
+    {
+      "name": "task2_table",
+      "position": [
+        1.3959953429120624,
+        -0.738983024400177,
+        0.375
+      ],
+      "size": [
+        0.6,
+        0.95,
+        0.75
+      ],
+      "planning_padding_xy": [
+        0.0,
+        0.0
+      ],
+      "spawn_physics": false,
+      "visual_supports": false
+    }
+  ],
+  "success": {
+    "containment_target": "real_deploy_drawer_upper_drawer"
+  }
+}

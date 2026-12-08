@@ -1,0 +1,262 @@
+
+
+deploy:
+  deploy_mode: "multiple"
+  recording_steps: null
+  recording_fps: null
+  print_cmd: False
+  gripper_state: "open"
+  gripper_target: null
+  left_gripper_target: null
+  right_gripper_target: null
+  gripper_schedule:
+    enabled: False
+    close_phase: 0.88
+    left_close_phase: 0.88
+    right_close_phase: 0.88
+    close_ramp_phase: 0.0
+    close_fraction: 1.0
+    thumb_close_fraction: 1.0
+    thumb_close_delay_fraction: 0.0
+    release_phase: null
+    left_before: "open"
+    right_before: "open"
+    left_after: "open"
+    right_after: "closed"
+    left_after_release: "open"
+    right_after_release: "open"
+    grasp_constraint_enabled: False
+    grasp_constraint_object_name: ""
+    grasp_constraint_side: "right"
+    grasp_constraint_current_site: ""
+    grasp_constraint_target_site: ""
+    grasp_constraint_max_error_m: 0.04
+    completion:
+      enabled: False
+      check_phase: 0.95
+      failure_phase: 0.999
+      object_body_name: ""
+      table_center_site: ""
+      left_hand_site: ""
+      left_handle_site: ""
+      right_hand_site: ""
+      right_handle_site: ""
+      support_half_extents_xy_m: [0.0, 0.0]
+      table_radius_m: 0.0
+      table_radial_margin_m: 0.0
+      max_bottom_height_error_m: 0.035
+      max_upright_error_deg: 8.0
+      max_linear_speed_m_s: 0.06
+      max_angular_speed_rad_s: 0.35
+      required_stable_steps: 15
+      stop_on_success: True
+      stop_on_failure: True
+  gripper_state_machine:
+    enabled: False
+    default_left_state: "open"
+    default_right_state: "open"
+    entries:
+      - enabled: False
+        name: "right_grasp"
+        keypoint_name: "right_hand"
+        gripper_side: "right"
+        reference_override_name: ""
+        current_site_name: ""
+        target_position_source: null
+        target_position_local_offset: null
+        target_position_offset_quaternion_source: null
+        close_error_threshold_m: 0.02
+        active_phase_start: null
+        active_phase_end: null
+        release_phase: 1.0
+        open_state: "open"
+        closed_state: "closed"
+  motion_warmup:
+    enabled: False
+    duration_s: 0.0
+  gripper_step: 0.02
+  fall_reset_min_height: 0.45
+  fall_reset_max_abs_roll: 1.05
+  fall_reset_max_abs_pitch: 1.05
+  fall_reset_on_non_foot_ground_contact: True
+  log_contacts: False
+  grasp_scene:
+    enabled: True
+    contact_preset: "stable"
+    scene_metadata: null
+    pad_surface_protrusion: 0.0034
+    pad_half_thickness: 0.0016
+    pad_contact_margin: 0.0006
+  post_motion_hand_sequence:
+    enabled: False
+    keypoint_name: "right_hand"
+    target_object_name: ""
+    use_live_object_pose: True
+    gripper_side: "right"
+    current_site_name: "right_gripper_ee"
+    walk_end_phase: 0.0
+    approach_steps: 1
+    grasp_steps: 500
+    close_timeout_steps: 180
+    close_error_threshold_m: 0.02
+    lift_steps: 120
+    lift_height_m: 0.10
+    target_position_local_offset: [0.0, 0.0, 0.0]
+    target_position_offset_quaternion_source: "target"
+
+robot:
+  motion:
+    motion_file: "example/motion_data"
+log_task_name: motion_tracking # just for compatibility, don't think about it
+
+
+obs:
+  obs_dict:
+    actor_obs:
+    - base_ang_vel
+    - projected_gravity
+    - dof_pos
+    - dof_vel
+    - actions
+    - ref_motion_phase
+    - history_actor
+    critic_obs:
+    - base_lin_vel
+    - base_ang_vel
+    - projected_gravity
+    - dof_pos
+    - dof_vel
+    - actions
+    - ref_motion_phase
+    - dif_local_rigid_body_pos
+    - local_ref_rigid_body_pos
+    - history_critic
+  obs_auxiliary:
+    history_actor:
+      base_ang_vel: 4
+      projected_gravity: 4
+      dof_pos: 4
+      dof_vel: 4
+      actions: 4
+      ref_motion_phase: 4
+      relyaw: 4
+    history_critic:
+      base_lin_vel: 4
+      base_ang_vel: 4
+      projected_gravity: 4
+      dof_pos: 4
+      dof_vel: 4
+      actions: 4
+      ref_motion_phase: 4
+      relyaw: 4
+    short_history:
+      base_ang_vel: 5
+      projected_gravity: 5
+      dof_pos: 5
+      dof_vel: 5
+      actions: 5
+      command_lin_vel: 5
+      command_ang_vel: 5
+  obs_scales:
+    base_lin_vel: 2.0
+    base_ang_vel: 0.25
+    projected_gravity: 1.0
+    command_lin_vel: 1.0
+    command_ang_vel: 1.0
+    dof_pos: 1.0
+    dof_vel: 0.05
+    base_ang_vel_noise: 0.25
+    projected_gravity_noise: 1.0
+    dof_pos_noise: 1.0
+    dof_vel_noise: 0.05
+    history: 1.0
+    short_history: 1.0
+    actions: 1.0
+    dif_joint_angles: 1.0
+    dif_joint_velocities: 1.0
+    # dif_joint_velocities: 0.05
+    local_ref_rigid_body_vel: 1.0
+    global_ref_rigid_body_vel: 1.0
+    dif_local_rigid_body_pos: 1.0
+    local_ref_rigid_body_pos: 1.0
+    local_ref_rigid_body_pos_relyaw: 1.0
+    relyaw: 1.0
+    ref_motion_phase: 1.0
+    history_actor: 1.0
+    history_critic: 1.0
+    dr_base_com: 1.0
+    dr_link_mass: 1.0
+    dr_kp: 1.0
+    dr_kd: 1.0
+    dr_friction: 1.0
+    dr_ctrl_delay: 1.0
+  noise_scales:
+    base_lin_vel: 0.0
+    base_ang_vel: 0.0
+    projected_gravity: 0.0
+    base_ang_vel_noise: 0.3
+    projected_gravity_noise: 0.2
+    dof_pos_noise: 0.01
+    dof_vel_noise: 1.0
+    command_lin_vel: 0.0
+    command_ang_vel: 0.0
+    dof_pos: 0.0
+    dof_vel: 0.0
+    actions: 0.0
+    dif_joint_angles: 0.0
+    dif_joint_velocities: 0.0
+    local_ref_rigid_body_vel: 0.0
+    global_ref_rigid_body_vel: 0.0
+    dif_local_rigid_body_pos: 0.0
+    local_ref_rigid_body_pos: 0.0
+    local_ref_rigid_body_pos_relyaw: 0.0
+    relyaw: 0.0
+    ref_motion_phase: 0.0
+    history_actor: 0.0
+    history_critic: 0.0
+    history: 0.0
+    short_history: 0.0
+    dr_base_com: 0.0
+    dr_link_mass: 0.0
+    dr_kp: 0.0
+    dr_kd: 0.0
+    dr_friction: 0.0
+    dr_ctrl_delay: 0.0
+  add_noise_currculum: false
+  noise_initial_value: 0.05
+  noise_value_max: 1.0
+  noise_value_min: 1.0e-05
+  soft_dof_pos_curriculum_degree: 1.0e-05
+  soft_dof_pos_curriculum_level_down_threshold: 100
+  soft_dof_pos_curriculum_level_up_threshold: 900
+  history_len: 5
+  future_ref_steps: 0
+  obs_dims:
+  - base_lin_vel: 3
+  - base_ang_vel: 3
+  - projected_gravity: 3
+  - command_lin_vel: 2
+  - command_ang_vel: 1
+  - dof_pos: ${robot.dof_obs_size}
+  - dof_vel: ${robot.dof_obs_size}
+  - base_ang_vel_noise: 3
+  - projected_gravity_noise: 3
+  - dof_pos_noise: ${robot.dof_obs_size}
+  - dof_vel_noise: ${robot.dof_obs_size}
+  - actions: ${robot.dof_obs_size}
+  - dif_joint_angles: ${robot.dof_obs_size}
+  - dif_joint_velocities: ${robot.dof_obs_size}
+  - dif_local_rigid_body_pos: ${eval:'3 * ${robot.num_bodies} + 9'}
+  - local_ref_rigid_body_pos: ${eval:'3 * ${robot.num_bodies} + 9'}
+  - local_ref_rigid_body_vel: ${eval:'3 * ${robot.num_bodies} + 9'}
+  - global_ref_rigid_body_vel: ${eval:'3 * ${robot.num_bodies} + 9'}
+  - local_ref_rigid_body_pos_relyaw: ${eval:'3 * ${robot.num_bodies} + 9'}
+  - relyaw: 1
+  - ref_motion_phase: 1
+  - dr_base_com: 3
+  - dr_link_mass: 22
+  - dr_kp: ${robot.dof_obs_size}
+  - dr_kd: ${robot.dof_obs_size}
+  - dr_friction: 1
+  - dr_ctrl_delay: 1
+  post_compute_config: {}

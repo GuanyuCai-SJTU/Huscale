@@ -1,0 +1,14 @@
+schema: g1_semantic_task_v1
+id: task3_vla_forward
+description: 拿起瓶子，走到垃圾桶前，踩开盖子并把瓶子投入垃圾桶。
+scene_instance: "@TASK@/scene.yaml"
+steps:
+- op: grasp
+  object: pantene_bottle
+  hand: right
+  template: bottle_side_grasp_right
+- op: place_in
+  object: pantene_bottle
+  target: trash_bin_1
+  hand: right
+  template: trash_bin_place_in_right

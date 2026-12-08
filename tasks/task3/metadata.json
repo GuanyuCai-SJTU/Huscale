@@ -1,0 +1,271 @@
+{
+  "schema": "g1_compositional_scene_metadata_v1",
+  "scene_name": "g1_bottle_trash_drawer_compositional",
+  "scene_xml": "@REPO@/scene/scene/g1_compositional/g1/scene_43dof.xml",
+  "robot_state": {
+    "root": {
+      "position": [
+        -0.36,
+        -1.08,
+        0.755
+      ],
+      "quaternion": [
+        0.9747941070689433,
+        0.0,
+        0.0,
+        0.22310636213174545
+      ]
+    }
+  },
+  "tables": [
+    {
+      "name": "scene_task2_table",
+      "position": [
+        2.747362119673103,
+        0.3853521298150967,
+        0.375
+      ],
+      "size": [
+        0.6,
+        0.95,
+        0.75
+      ],
+      "planning_padding_xy": [
+        0.0,
+        0.0
+      ],
+      "spawn_physics": false
+    }
+  ],
+  "scene_graph": {
+    "objects": [
+      {
+        "name": "pantene_bottle",
+        "type": "bottle",
+        "body_name": "scene_pantene_bottle",
+        "pose": {
+          "position": [
+            2.6696637388133144,
+            0.6736813218839377,
+            0.8765
+          ],
+          "quaternion": [
+            0.6672163434575535,
+            0.0,
+            0.0,
+            -0.7448639815584669
+          ],
+          "yaw_rad": -1.6806619166333663
+        },
+        "size": [
+          0.0719401725,
+          0.0922650509,
+          0.2499944866
+        ],
+        "local_bounds": {
+          "min": [
+            -0.0359796472,
+            -0.0462532602,
+            -0.1250266582
+          ],
+          "max": [
+            0.0359605253,
+            0.0460117906,
+            0.1249678284
+          ]
+        },
+        "planning_obstacle": false
+      },
+      {
+        "name": "trash_bin_mount",
+        "type": "functional_object",
+        "body_name": "step_trash_can_mount",
+        "pose": {
+          "position": [
+            3.3000306576462695,
+            -1.429297859815893,
+            0.0
+          ],
+          "quaternion": [
+            0.9499297877078167,
+            0.0,
+            0.0,
+            -0.3124634353414533
+          ],
+          "yaw_rad": -0.635570423450157
+        },
+        "size": [
+          0.43,
+          0.4,
+          0.82
+        ],
+        "local_bounds": {
+          "min": [
+            -0.215,
+            -0.2,
+            0.0
+          ],
+          "max": [
+            0.215,
+            0.2,
+            0.82
+          ]
+        }
+      },
+      {
+        "name": "trash_bin_1",
+        "type": "trash_bin",
+        "body_name": "step_trash_can_mount",
+        "pose": {
+          "position": [
+            3.3000306576462695,
+            -1.429297859815893,
+            0.0
+          ],
+          "quaternion": [
+            0.9499297877078167,
+            0.0,
+            0.0,
+            -0.3124634353414533
+          ],
+          "yaw_rad": -0.635570423450157
+        },
+        "size": [
+          0.43,
+          0.4,
+          0.82
+        ],
+        "containment": {
+          "min": [
+            -0.18,
+            -0.17,
+            0.03
+          ],
+          "max": [
+            0.18,
+            0.17,
+            0.54
+          ],
+          "frame": "object",
+          "bin_body": "step_trash_can_body",
+          "lid_joint": "step_trash_can_lid_hinge",
+          "pedal_joint": "task10_trash_pedal_hinge",
+          "open_top": true,
+          "require_below_rim": true,
+          "minimum_pedal_angle_rad": 0.38,
+          "maximum_lid_angle_rad": -1.19
+        },
+        "planning_obstacle": false
+      },
+      {
+        "name": "pedal_1",
+        "type": "pedal",
+        "body_name": "task10_trash_pedal",
+        "pose": {
+          "position": [
+            3.151616861181803,
+            -1.327271662106658,
+            0.03202610000000001
+          ],
+          "quaternion": [
+            0.4507567805365087,
+            0.0,
+            0.0,
+            -0.8926468085420806
+          ],
+          "yaw_rad": -2.2063667502450537
+        },
+        "planning_obstacle": false
+      },
+      {
+        "name": "drawer_cabinet",
+        "type": "storage_cabinet",
+        "body_name": "composite_drawer_mount",
+        "pose": {
+          "position": [
+            1.08,
+            0.9,
+            0.0
+          ],
+          "quaternion": [
+            6.123233995736766e-17,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "yaw_rad": 3.141592653589793
+        },
+        "size": [
+          0.48,
+          0.48,
+          0.8
+        ],
+        "local_bounds": {
+          "min": [
+            -0.24,
+            -0.24,
+            0.0
+          ],
+          "max": [
+            0.24,
+            0.24,
+            0.8
+          ]
+        }
+      },
+      {
+        "name": "drawer_1",
+        "type": "drawer",
+        "body_name": "task10_trash_drawer",
+        "pose": {
+          "position": [
+            1.2357687000000002,
+            0.8999865,
+            0.55936213
+          ],
+          "quaternion": [
+            0.7071067811865475,
+            0.0,
+            0.0,
+            0.7071067811865476
+          ],
+          "yaw_rad": 1.5707963267948968
+        },
+        "size": [
+          0.28,
+          0.36,
+          0.17
+        ],
+        "containment": {
+          "min": [
+            -0.18,
+            -0.15,
+            0.515
+          ],
+          "max": [
+            0.18,
+            0.22,
+            0.79
+          ],
+          "frame": "object",
+          "open_top": false,
+          "drawer_body": "composite_drawer_body",
+          "drawer_joint": "task10_trash_drawer_hinge",
+          "minimum_open_angle_rad": 1.3,
+          "maximum_closed_angle_rad": 0.3
+        },
+        "planning_obstacle": false
+      }
+    ]
+  },
+  "task_generation_provenance": {
+    "schema": "g1_composite_scene_build_v1",
+    "sources": [
+      "scene/scene/task2/g1/scene_43dof.xml",
+      "scripts/build_g1_task10_trash_scene.py",
+      "scripts/build_g1_task10_drawer_scene.py"
+    ],
+    "initialization_only": true,
+    "runtime_state_override_allowed": false
+  }
+}

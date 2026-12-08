@@ -1,0 +1,417 @@
+# Chinese UI text<TAB>English UI text. Literal \n encodes a newline.
+G1 人机交互式 IK 规划器	G1 interactive IK planner
+G1 交互绑定工作台	G1 interaction binding workbench
+任务 1｜单手抓瓶并稳定抬起	Task 1 | Pick and lift a bottle
+任务 2｜同桌抓瓶并放入开口箱	Task 2 | Pick and place in an open box
+任务 3｜踩踏板并把瓶子投入垃圾桶	Task 3 | Pedal disposal
+任务 4｜转把手、开门并穿过门框	Task 4 | Operate the bedside door
+任务 5｜抓瓶、开抽屉、放入并关闭	Task 5 | Drawer storage
+任务 6｜双桌双瓶连续换手往返	Task 6 | Two-object transport
+接近桌面瓶子，单手真实抓取、抬起并稳定保持。	Approach the bottle, grasp it with one hand, lift, and hold it steadily.
+抓起同桌瓶子，越过箱沿后掌心向下释放到开口箱内。	Lift the bottle over the rim and release it into the open box.
+持瓶导航到垃圾桶，踩下踏板打开盖子，投放并恢复稳定。	Walk to the bin, press the pedal, deposit the bottle, and recover.
+真实压动横杆把手并开门，接续 SONIC 穿门后恢复稳定。	Operate the lever and door, then follow a SONIC motion through the opening.
+左手持瓶、右手操作抽屉，放入瓶子后关闭并恢复姿态。	Carry the bottle in the left hand, operate the drawer with the right, and close it after placement.
+无 reset 完成双桌搬运、真实落姿重抓、左右手切换与返程放置。	Transfer objects between two tables with a hand change, without resetting the robot.
+工作区切换	Switch workspace
+当前物体／Interaction	Object / interaction
+保存并切换	Save and switch
+动作段时间线	Segment timeline
+当前 SONIC 段	Current SONIC segment
+当前 IK 段的 Phase 关键点序列	Current IK segment: keypoint phases
+当前 Phase 的关键点	Keypoints in the current phase
+当前关键点的 Rollout 补偿授权	Rollout compensation for this keypoint
+Phase 序列编辑	Edit phase sequence
+检查、保存与发布	Inspect, save, and publish
+MuJoCo 碰撞物理预览	MuJoCo contact preview
+场景标定	Scene calibration
+Task 场景	Task scene
+第一步：选择 Task 与场景	Step 1. Select a task and scene
+第二步：编排任务段	Step 2. Arrange task segments
+第一段固定为 SONIC 导航；第二段起按执行顺序组合 IK 与后续 SONIC。	The first segment is SONIC navigation. Add IK and SONIC segments in execution order.
+IK 操作段：编辑 Phase 终态	IK segment: edit phase endpoints
+SONIC 导航段：设置起终点、朝向与平滑接续	SONIC segment: set endpoints, heading and handoff
+自定义场景（导入 MJCF）	Custom scene (import MJCF)
+自定义 MJCF/XML 路径	Path to custom MJCF/XML
+自定义 metadata JSON 路径（可留空）	Path to metadata JSON (optional)
+自定义 Task 项目保存路径	Path for saving the custom project
+加载所选场景并新建编排（含首段 SONIC）	Load scene and start a new timeline (with SONIC)
+打开所选 Task 已保存的编排	Open the selected task's saved timeline
+保存整个 Task 并导出物理 Rollout	Save task and export for physical rollout
+场景资产（可选）	Scene assets (optional)
+编辑场景物体	Edit scene objects
+当前物理根资产	Physical root asset
+位置 XYZ（m）	Position XYZ (m)
+姿态 RPY（度）	Roll, pitch, yaw (deg)
+应用位姿并检查稳定性	Apply pose and check stability
+重新检查稳定性	Recheck stability
+复制当前资产（添加同类实例）	Duplicate asset as a new instance
+从当前 Task 删除该资产	Remove asset from this task
+添加独立资产 MJCF/XML 路径	Standalone asset MJCF/XML path
+新增资产显示名称（可留空）	Asset display name (optional)
+将该资产加入当前 Task 场景	Add asset to this task scene
+当前任务段	Current task segment
+当前动作段	Current segment
+当前段上移	Move segment up
+当前段下移	Move segment down
+动作段上移	Move segment up
+动作段下移	Move segment down
+删除当前段	Delete current segment
+删除当前动作段	Delete current segment
+动作段名称	Segment name
+进入本段的平滑交接时间（秒）	Handoff duration into this segment (s)
+进入本段平滑插值（秒）	Handoff interpolation into this segment (s)
+在当前段后新增 SONIC 导航段	Insert SONIC segment after current
+在当前段后新增 IK 操作段	Insert IK segment after current
+在后面添加 SONIC 段	Insert SONIC segment after current
+在后面添加 IK 段	Insert IK segment after current
+SONIC 导航	SONIC navigation
+IK 操作	IK manipulation
+SONIC 中段期望速度（m/s）	SONIC travel speed (m/s)
+编辑首段 SONIC 起点（关闭时编辑终点）	Edit first SONIC start (off: edit endpoint)
+操作初始姿态	Initial manipulation pose
+编辑 Auto Route / IK 共用默认姿态（29 个全身关节）	Edit shared Auto Route / IK default pose (29 joints)
+保存为 Auto Route / IK 共用默认姿态	Save shared Auto Route / IK default pose
+放弃修改并重新读取共用默认姿态	Discard edits and reload shared default pose
+当前 SONIC 段上身恢复默认姿态	Restore default SONIC upper-body pose
+整段恢复默认（保持当前落脚点和朝向）	Restore default whole-body pose (keep stance and heading)
+单点恢复默认（手部将锁定本 Phase 起始姿态）	Reset this keypoint (hand: hold phase-start posture)
+继承共享默认	Inherit shared default
+已显式设置	Explicitly set
+当前动作阶段	Current phase
+当前 Phase	Current phase
+阶段名称	Phase name
+阶段类型	Phase type
+Phase 名称	Phase name
+Phase 类型	Phase type
+阶段持续时间（秒）	Phase duration (s)
+持续时间（秒）	Duration (s)
+前插新 Phase	Insert new phase before
+后插新 Phase	Insert new phase after
+新 Phase 名称	New phase name
+新 Phase 类型	New phase type
+在前面插入动作阶段	Insert phase before
+在后面插入动作阶段	Insert phase after
+删除当前动作阶段	Delete current phase
+删除 Phase	Delete phase
+复制 Phase	Duplicate phase
+Phase 上移	Move phase up
+Phase 下移	Move phase down
+空间动作	Spatial motion
+关键点动作	Keypoint motion
+开手动作	Open hand
+闭手动作	Close hand
+保持动作	Hold action
+开／闭手作用范围	Hand scope for opening/closing
+左手状态	Left-hand state
+右手状态	Right-hand state
+保持上一状态	Keep previous state
+右手掌心	Right palm
+左手掌心	Left palm
+右手	Right hand
+左手	Left hand
+头部	Head
+骨盆	Pelvis
+右脚	Right foot
+左脚	Left foot
+双手	Both hands
+当前关键点	Current keypoint
+启用这个关键点约束	Constrain this keypoint
+同时约束朝向	Constrain orientation
+当前关键点启用 Rollout 补偿	Enable rollout compensation for this keypoint
+所选绑定点启用 Rollout 补偿	Enable rollout compensation for selected binding
+补偿重规划最大次数	Maximum compensation replans
+重规划最大次数	Maximum replans
+要绑定的机器人关键点	Robot keypoint to bind
+要绑定的物体刚体	Object body to bind
+当前绑定关系列表	Current bindings
+当前没有绑定关系	No current bindings
+可跨 Task 复用的绑定模板	Reusable binding template
+共享模板名称	Shared template name
+Binding 名称	Binding name
+使用当前姿态新建/覆写共享模板	Create or overwrite template from current pose
+绑定／应用共享点（不自动启用补偿）	Bind/apply shared point without enabling compensation
+删除选中的绑定关系	Delete selected binding
+朝向规则	Heading rule
+朝向物体	Face object
+跟随物体朝向	Use object heading
+固定世界朝向	Fixed world heading
+预览求解当前 Phase IK	Solve and preview current phase IK
+预览当前 Phase	Preview current phase
+预览播放全部 Phase	Preview all phases
+播放当前 IK 段全部 Phase	Play all phases in current IK segment
+停止动作预览	Stop motion preview
+停止 Phase 播放	Stop phase playback
+撤回上一个关键点修改	Undo last keypoint edit
+保存绑定草稿	Save binding draft
+发布 Binding / Interaction	Publish binding / interaction
+启动物理预览	Run physics preview
+停止物理预览	Stop physics preview
+载入最近回放	Load latest replay
+返回标定视图	Return to calibration
+物理回放速度	Physics replay speed
+播放回放	Play replay
+暂停回放	Pause replay
+页面内物理回放帧	Replay frame
+叠加青色 Ref	Overlay cyan reference
+时长 	Duration 
+播放完成	Playback finished
+当前没有运行中的碰撞物理预览。	No physics preview is running.
+碰撞物理预览已经在运行。	A physics preview is already running.
+碰撞物理预览已经结束。	The physics preview has finished.
+碰撞物理预览运行中；请先停止再切换工作区。	Stop physics preview before switching workspaces.
+已请求停止碰撞物理预览；正在等待物理进程退出。	Stop requested. Waiting for the preview process to exit.
+物理预览超时，已终止子进程。可修改参数后重试。	Physics preview timed out. The child process was stopped. Adjust settings and retry.
+### 状态	### Status
+### 错误	### Error
+草稿已加载。	Draft loaded.
+草稿已保存：	Draft saved: 
+草稿保存失败：	Could not save draft: 
+已自动保存 	Autosaved 
+已保存完整可编辑 Task：	Saved editable task: 
+已导出可直接执行的物理 Rollout 目标：	Exported executable physical rollout target: 
+物理 Rollout 目标完整绝对路径：	Full path to physical rollout target:
+实际物理验证命令：	Physical verification command:
+物理 Rollout 目标：	Physical rollout target:
+尚未保存并导出。	Not saved and exported yet.
+工作区切换失败：	Could not switch workspace: 
+切换动作段失败：	Could not switch segment: 
+删除动作段失败：	Could not delete segment: 
+插入动作段失败：	Could not insert segment: 
+移动动作段失败：	Could not move segment: 
+删除当前资产失败：	Could not remove asset: 
+复制当前资产失败：	Could not duplicate asset: 
+自定义资产导入失败：	Could not import custom asset: 
+物体位姿应用失败：	Could not apply object pose: 
+Task 场景加载失败：	Could not load scene: 
+已保存 Task 打开失败：	Could not open saved task: 
+保存/物理 Rollout 导出失败：	Save or physical rollout export failed: 
+预览求解失败	Preview solve failed
+IK 预览失败：	IK preview failed: 
+IK 求解失败：	IK solve failed: 
+整套流程播放失败	Full sequence playback failed
+全 Phase 动作预览失败：	Full phase preview failed: 
+物理预览前保存草稿失败：	Could not save draft before preview: 
+物理预览启动失败	Could not start physics preview
+物理预览失败	Physics preview failed
+物理预览完成（不计 task success）	Physics preview finished (not a task success test)
+已载入最近一次物理预览（不计 task success）	Loaded latest physics preview (not a task success test)
+尚未载入物理 replay；请先运行碰撞物理预览。	No replay loaded. Run a physics preview first.
+尚未载入物理 replay。	No physical replay loaded.
+载入最近物理 replay 失败：	Could not load latest physical replay: 
+物理 replay 不存在：	Physical replay not found: 
+页面内物理回放已暂停。	In-browser replay paused.
+页面内物理回放已结束；可拖动帧滑条逐帧查看。	Replay finished. Use the frame slider to inspect it.
+页面内物理回放正在播放。	In-browser replay is playing.
+碰撞物理预览完成，已在当前页面载入 actual MuJoCo replay。	Contact preview finished. Actual MuJoCo replay loaded.
+已在当前页面载入最近一次 actual MuJoCo replay。	Loaded latest actual MuJoCo replay.
+已返回当前标定 Phase；最近 replay 仍可重新播放。	Returned to the calibration phase. The latest replay remains available.
+碰撞物理预览已启动；IK reference 仍由正式 backend 逐 Phase 实时求解。	Contact preview started. The physical backend solves the IK reference phase by phase.
+正在运行	Running
+日志：	Log: 
+视频：	Video: 
+输出目录：	Output directory: 
+诊断：	Diagnostics: 
+错误输出末尾：	Final lines of stderr: 
+子进程退出码 	Process exit code 
+底层 ABI：	Tracker ABI: 
+；总耗时：	; total time: 
+（EGL）	 (EGL)
+帧：	Frame: 
+仿真时间：	Sim time: 
+最大位置误差 	maximum position error 
+最大旋转误差 	maximum rotation error 
+位置误差 	position error 
+旋转误差 	rotation error 
+通过门限	within tolerance
+未通过门限	outside tolerance
+尚未预览求解	Not solved yet
+尚未启用任何作者态 IK 关键点。	No active IK keypoints for this preview.
+尚未启用任何作者态 IK 关键点	No active IK keypoints for this preview
+尚未求解记录	No solution recorded
+预览已失效；请重新求解。	Preview is out of date. Solve again.
+预览完成，局部 joint 软先验已更新。	Preview finished. Updated the optional joint posture prior.
+开手/闭手 Phase 只继承身体，不执行 IK	Hand open/close phases inherit the body pose and skip IK
+开手/闭手 Phase 只能继承身体姿态。	Hand open/close phases must inherit the body pose.
+开爪/闭爪阶段不求解身体 IK；完整姿态继承上一 Phase。	Hand open/close phases inherit pose from the previous phase and skip body IK.
+至少保留一个 IK Phase。	Keep at least one IK phase.
+至少需要保留两个动作阶段。	Keep at least two phases.
+新 Phase 名称不能为空。	Enter a name for the new phase.
+阶段名称不能为空。	Enter a phase name.
+自定义 Phase 名称不能重复。	Custom phase names must be distinct.
+尚未运行。输出会保存 actual/reference 视频与物理日志。	Not run yet. The preview writes actual/reference video and physics logs.
+物理回放中：实体机器人是 **actual**；半透明青色机器人是同一时刻的 **ref**。	In replay, the solid robot is **actual** and translucent cyan is the synchronized **reference**.
+**当前是 IK 段**：导航终点和 SONIC 上身关节环隐藏，六个控件编辑当前 Phase。切换动作段不会重置已标定内容。	**IK segment.** The six handles edit this phase. Navigation and SONIC joint handles are hidden. Switching segments preserves calibration.
+**当前是 SONIC 段**：彩色大坐标轴编辑导航终点 XY/yaw；腰、肩、肘和手腕关节环同时编辑本段上身姿态。根与双腿继续由 SONIC 生成，IK Phase 控件隐藏。	**SONIC segment.** Use the axes to edit endpoint XY/yaw and the joint rings for upper-body pose. SONIC generates root and leg motion. IK phase controls are hidden.
+从下面选择一个**物体／Interaction 工作区**；每个工作区仍独立保存绑定草稿。保存内容不含关节解、轨迹或 MotionLib；正式 rollout 仍按实时物体位姿逐 Phase 解 IK。	Choose an **object / interaction workspace**. Each workspace saves its own draft. Drafts store no solved trajectories or MotionLib; the live rollout solves IK from object pose.
+发布只写导航站位、Phase 结构、人工绑定点的 `T_object_to_keypoint`，以及当前 Phase 解相对起点的 29-DoF 软姿态先验。它不会保存预览轨迹、不会直接写物理 qpos，也不会把 `needs_authoring` 自动升级为 `ready`。	Publishing writes the navigation stance, phases, object-relative keypoint transforms and a 29-DoF posture prior from the preview. It does not write simulator state or promote a draft to ready.
+该入口固定调用 V2 滑动窗口底层策略（当前帧 + 后续 9 帧、20 ms 间隔），并复用正式任务相同的 SONIC、JIT IK 和 MuJoCo contact backend。若 interaction 要求某只手已持物，标定预览只把该手空载闭合；因此它只能检查接触与机构响应，不能计作抓取、放置或任务成功。	This preview uses the same V2 tracker (current plus 9 future frames at 20 ms), SONIC, IK and MuJoCo contacts as collection. If an interaction requires a held object, the isolated preview only closes the corresponding empty hand. Use it to inspect contact, not to score task success.
+六个彩色坐标轴都参与作者态 IK，并提供好的 IK 初值。拖动任一点会自动把它按 `T_object_to_keypoint` 绑定到当前物体；没有拖动的默认点只用于提取局部 joint 相对姿态。物体绑定不会自动授予 rollout 补偿；只有在下方对当前关键点单独勾选后，该点才允许在物理 rollout 中冻结时间重规划。公共规则仍强制支撑脚继承 Phase 起点 XYZ/鞋底倾角、脚 yaw 仅允许 ±15°，并执行关节限位、root/下肢正则、脚底地面与 dense path 检查。	Drag any of the six gizmos to bind its pose relative to the object. Untouched defaults only seed the joint posture. Select compensation separately for each binding. The solver preserves support-foot position and tilt, permits ±15° foot yaw, and checks limits, foot contact and path validity.
+就绪。网页显示 task 场景、完整 G1 与夹爪；IK 使用完整机器人运动学与脚底支撑几何，不对场景包围盒避让。	Ready. The browser shows the task scene, G1 and grippers. IK uses full-body kinematics and foot support geometry without scene bounding-box avoidance.
+IK 段起点自动继承上一段终态。这里编辑每个 Phase 的结束姿势；后续 Phase 从上一 Phase 终态用 quintic / SLERP 平滑插值过来。六个关键点可同时拖动，点击“预览求解当前 Phase IK”才求解；开/闭爪 Phase 的身体继承上一 Phase。默认全身姿态只在首段 SONIC 编辑。Task 完成后使用顶部唯一的“保存整个 Task 并导出物理 Rollout”。	An IK segment inherits its start from the previous segment. Edit each phase endpoint with the six gizmos, then solve and preview that phase. Hand-only phases inherit the preceding pose. Edit the default pose in the first SONIC segment. Use the top Save and Export control when done.
+拖动场景中的 root 坐标系设置全局 XY，绕全局 Z 轴旋转设置到达后的 facing yaw。首段可用“编辑首段 SONIC 起点”在起点与终点之间切换；后续 SONIC 起点仍严格继承上一段终态。青色线只用于显示上一段到当前目标的大致关系；正式路线仍由碰撞感知的全局 route planner 搜索，再由 SONIC 离线生成 motion。拖动结果会直接保存为本段导航目标。	Drag the root gizmo to set world XY and rotate around Z to set destination heading. Only the first SONIC segment has an editable start. The cyan line is illustrative; collection computes the collision-aware route, then generates SONIC motion. Dragging updates the navigation target.
+系统会从当前 Task 的 MJCF 自动识别物理根资产。只有物理根资产可改位姿；关节/子刚体和 metadata 语义点仍可用于关键点绑定，但不能当作独立资产移动。	The editor finds root assets from the task MJCF. Only root asset poses are editable. Child bodies and metadata points remain available as binding targets.
+路径应指向独立场景资产 MJCF，不应包含另一台机器人。导入后会生成当前项目专属场景 XML；预览、保存和物理 Rollout 都读取同一份资产清单。	Provide an asset MJCF with no additional robot. Import creates a project-local scene XML used by calibration and collection.
+物理资产，可编辑	Editable physical asset
+语义目标，仅绑定	Semantic target (binding only)
+关节/子刚体，仅绑定	Joint/child body (binding only)
+当前场景没有可编辑的物理根资产	There are no editable root assets in this scene
+抓取点	Grasp point
+按压点	Press point
+放置点	Placement point
+交互点	Interaction point
+骨盆	Pelvis
+保持	Hold
+关闭	Off
+启用	On
+张开	Open
+闭合	Close
+未指定	Unspecified
+未知	Unknown
+无	None
+未通过	Failed
+通过	Passed
+。 	. 
+物理预览需要 Linux 和 Bash。可保存草稿后在 Linux 上运行。	Physics preview requires Linux and Bash. Save the draft and open it in a Linux checkout.
+缺少 SONIC 导航模型：	Missing SONIC navigation model: 
+瓶子抓取	Bottle grasp
+箱内放置	Box placement
+物体：	Object: 
+模板状态：	Template status: 
+草稿：	Draft: 
+正在求解所有关键点 Phase；随后按 50 Hz quintic/SLERP 平滑 reference 播放……	Solving keypoint phases, then playing the 50 Hz interpolated reference…
+尚未预览。预览结果只用于可达性检查，不会写入 binding 或正式 rollout。	Not previewed yet. The preview checks reachability and does not modify bindings or physical execution.
+当前 Phase 尚未预览求解。该结果只检查可达性，不供正式 rollout 使用。	This phase has not been solved yet. The preview checks reachability only.
+目标已更新，尚未预览求解。请点击“预览求解当前 Phase IK”。	Targets updated. Use Solve and preview current phase IK to refresh the preview.
+脚约束：XYZ 固定，roll/pitch 保持；IK 可在基准朝向 ±15° 内调整平面 yaw。	Foot constraint: keep XYZ and tilt fixed. Allow yaw within ±15° of the baseline.
+选择一个物体后显示其 MJCF 物理属性。	Select an object to inspect its MJCF properties.
+当前已选物体	Selected object
+已识别 **	Detected **
+** 个可编辑物理根资产，**	** editable root assets and **
+** 个仅绑定对象/语义目标。	** binding-only objects or semantic targets.
+尚未检查。	Not checked.
+尚未检查	Not checked
+⚠ 不稳定	Unstable
+⚠ 无法检查	Check unavailable
+稳定（固定约束）	Stable (fixed constraint)
+稳定（隔离物理释放 1.0 s）	Stable after release for 1.0 s in an isolated simulation
+固定刚体由约束保持	Fixed body is held by a constraint
+当前物体：	Current object: 
+质量：	Mass: 
+稳定性：	Stability: 
+物理属性：	Physical properties: 
+直接碰撞/视觉 geom 数：	Direct collision/visual geoms: 
+自由刚体最大漂移 	Maximum free-body drift 
+当前设定位姿未通过稳定性检查	The current pose did not pass the stability check
+物理稳定性检查失败：	Stability check failed: 
+场景物体编辑模式启用失败：	Could not enter scene object edit mode: 
+已加载自定义场景。	Custom scene loaded.
+已恢复保存的完整任务编排。	Restored the saved task timeline.
+已保存编排	Saved timeline
+新编排	New timeline
+已加载 	Loaded 
+ 场景和	 scene and 
+已切换到 	Switched to 
+已删除任务段：	Deleted segment: 
+无法删除当前任务段：	Could not delete current segment: 
+时间线异常：缺失首段 SONIC	Invalid timeline: missing first SONIC segment
+起点：人工设置	Start: manually set
+起点：上一任务段实际终态	Start: actual end of the preceding segment
+目标 root = (	Target root = (
+起始 root = (	Start root = (
+) m，朝向 = 	) m, heading = 
+) m，起始朝向 = 	) m, initial heading = 
+SONIC 导航终点和朝向已更新。	Updated the SONIC destination and heading.
+第一段 SONIC 已就绪，可设置终点并标定共享默认姿态。	The first SONIC segment is ready. Set its endpoint and shared default posture.
+第一段 SONIC 已自动创建，请设置导航终点和共享默认姿态。	Created the first SONIC segment. Set its endpoint and shared default posture.
+场景已加载。第一段 SONIC 导航已创建；请设置终点、朝向和共享默认全身姿态。	Scene loaded. Set the first SONIC segment's destination, heading and shared default posture.
+本段起点严格继承上一段当前 reference 的终态，不单独编辑。	This segment starts at the end of the preceding reference and cannot be edited independently.
+已返回首段 SONIC 终点编辑。	Returned to editing the first SONIC destination.
+当前不是 SONIC 段	This is not a SONIC segment
+当前已经是所选物体／Interaction 工作区。	This object / interaction workspace is already open.
+当前是 IK 段；请在动作段时间线中选择 SONIC 段。	This is an IK segment. Select a SONIC segment in the timeline.
+导航终点已修改	Navigation endpoint updated
+导航朝向规则已修改	Heading rule updated
+动作段属性已修改	Segment properties updated
+动作段顺序已修改	Segment order updated
+Phase 属性已修改	Phase properties updated
+Phase 顺序已修改	Phase order updated
+关键点约束属性已修改	Keypoint constraint updated
+已插入 	Inserted 
+已新增 	Added 
+已新增 Phase 	Added phase 
+已删除阶段 	Deleted phase 
+已删除 Phase 	Deleted phase 
+已删除动作段 	Deleted segment 
+当前 IK Phase	Current IK phase
+整条 IK Phase 序列	Full IK phase sequence
+当前 Phase 作者态	Current authoring phase
+当前 Phase 已改为	Changed current phase to 
+当前段上身姿态：	Current upper-body posture: 
+姿态目标：	Posture target: 
+局部 joint 软先验：	Local joint posture prior: 
+本 Phase 起始姿态锁定：	Phase-start posture hold: 
+明确启用 Rollout 补偿：	Explicit rollout compensation: 
+未拖动、仅作姿态参考：	Not edited; posture reference only: 
+已拖动并绑定物体：	Edited and bound to object: 
+已拖动，并自动绑定到当前物体	Edited and automatically bound to current object
+已恢复到机器人默认 FK，并取消物体绑定	Restored the default FK pose and cleared object binding
+当前位置/朝向上的水平整机默认姿态	Level default whole-body posture at current stance and heading
+恢复当前 Phase 默认姿态失败：	Could not restore default posture for current phase: 
+恢复 SONIC 默认上身姿态失败：	Could not restore the default SONIC upper body: 
+当前 SONIC 段上身已恢复共享默认姿态	Restored the shared default upper-body pose for this SONIC segment
+已返回当前标定 Phase 视图；六个关键点均可继续编辑。	Returned to calibration. All six keypoints remain editable.
+已停止 Phase 播放；已取消的求解结果不会覆盖当前画面。	Playback stopped. A canceled solve will not overwrite the current view.
+已停止全 Phase 动作预览。	Stopped full phase preview.
+整套 Phase 流程正在播放。	The full sequence is already playing.
+整套 Phase 平滑预览完成：	Smoothed sequence preview finished: 
+全 Phase 动作预览正在播放；这不是 rollout reference。	Playing all phases. This is not the physical rollout reference.
+全 Phase reference 预览完成，共 	Full phase reference preview finished, total 
+规划期间设置已经变化，请重新点击播放。	Settings changed during the solve. Start playback again.
+检测到未失效的规划结果，直接按时序播放，不重新规划。	Playing the cached preview; no need to solve again.
+所有 Phase 末端均通过门限。	All phase endpoints are within tolerance.
+存在未通过门限的 Phase；当前仅用于观察，请返回逐段调整。	Some phases exceed tolerance. Use this view for inspection and adjust those phases.
+部分 Phase 末端 IK 未通过门限，仍播放实际求解结果供调整：	Some endpoints exceed IK tolerance. Playing the solved motion for inspection: 
+预览通过	Preview passed
+预览未通过	Preview did not pass
+预览失败	Preview failed
+无法撤回关键点修改：	Could not undo the keypoint edit: 
+当前没有可撤回的关键点拖动。	There is no keypoint edit to undo.
+当前没有可删除的绑定关系。	There is no binding to delete.
+绑定/共享点应用失败：	Could not apply shared binding: 
+已将当前姿态保存为全局共享点	Saved current pose as a shared keypoint
+已用共享点立即覆写当前关键点目标	Applied shared keypoint pose to the current target
+只能对已经绑定物体的关键点启用 Rollout 补偿。	Rollout compensation requires an object-bound keypoint.
+只能对已经绑定当前物体的关键点启用 Rollout 补偿。	Rollout compensation requires a keypoint bound to this object.
+开爪/闭爪阶段不允许建立身体关键点绑定。	Hand-only phases do not accept new body bindings.
+开手/闭手 Phase 没有可恢复的关键点 Target。	Hand-only phases have no body keypoint to restore.
+已取消笛卡尔 IK/物体绑定；该侧肩、肘、腕将在本 Phase 锁定其起始姿态	Cleared the Cartesian/asset target. The selected shoulder, elbow and wrist will hold the phase-start pose.
+已启用补偿	Compensation enabled
+几何已发布：	Published geometry: 
+发布被拒绝：	Could not publish: 
+发布几何不会自动改成 ready	Publishing geometry does not mark it ready
+已有视频：	Available video: 
+存在 replay，但页面载入失败：	Replay exists, but could not load it: 
+已载入失败前的物理 replay，可在页面中播放/逐帧查看。	Loaded the replay up to failure. Play it or inspect it frame by frame.
+物理进程未完整结束（exit=	Physics process did not finish (exit=
+碰撞物理预览失败（exit=	Contact preview failed (exit=
+碰撞物理预览启动失败：	Could not start contact preview: 
+(无子进程错误输出)	(No stderr from the child process)
+正在当前页面播放 actual MuJoCo replay。	Playing actual MuJoCo replay in this page.
+Ref：本帧无有效记录	Reference unavailable for this frame
+Root XY 误差：	Root XY error: 
+Root Z 误差：	Root Z error: 
+倾斜 actual/ref：	Tilt actual/reference: 
+物理预览使用当前配置的 OpenGL 后端。	Physics preview uses the configured OpenGL backend.
+回放已保存，视频未导出。请检查日志中的 OpenGL 错误。	Replay was recorded but video was not exported. Check the log for OpenGL errors.
+ 毫米 / 	 mm / 
+ 毫米，	 mm, 
+ 度。	 deg.
+ 度；约束点 	 deg; constrained keypoints: 
+ 秒。	 s.
+ 帧，时长 	 frames; duration 
+ 帧，	 frames, 
+°。正在播放平滑预览。	°. Playing the smoothed preview.
+\n### 状态\n	\n### Status\n
+### 状态\n	### Status\n
+### 错误\n	### Error\n

@@ -1,0 +1,26 @@
+{
+  "task1": {
+    "name": "Pick-and-Lift",
+    "seed": 261022500
+  },
+  "task2": {
+    "name": "Pick-and-Place",
+    "seed": 438000001
+  },
+  "task3": {
+    "name": "Pedal Disposal",
+    "seed": 438830051
+  },
+  "task4": {
+    "name": "Bedside Cabinet",
+    "seed": 261028500
+  },
+  "task5": {
+    "name": "Drawer Storage",
+    "seed": 439190171
+  },
+  "task6": {
+    "name": "Two-Object Transport",
+    "seed": 438000017
+  }
+}
