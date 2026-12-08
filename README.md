@@ -24,7 +24,7 @@ The paper then uses the generated data to train **KeypointVLA**. The same six-ke
 
 ## Open-source roadmap
 
-- [x] [Bilingual Viser calibration and six example tasks](docs/release-guide.md)
+- [x] [Bilingual Viser calibration and six example tasks](docs/release-guide.md#calibrate-in-viser)
 - [x] [Custom atomic skills and task composition](docs/custom-skills.md)
 - [x] [Whole-body tracker inference weights (`model_14490.onnx`)](models/tracker/model_14490.onnx)
 - [x] [MuJoCo physics-based data collection](docs/release-guide.md#collect-episodes)

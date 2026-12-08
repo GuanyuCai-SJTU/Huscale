@@ -29,13 +29,13 @@ Install the common Linux tools and native CPU runtime. Add one graphics option o
 
 ```bash
 sudo apt update
-sudo apt install git curl ca-certificates bash coreutils util-linux mawk libgomp1
+sudo apt install git curl ca-certificates bash coreutils findutils util-linux mawk libgomp1 libgl1
 
 # Option A: CPU software rendering (OSMesa and Mesa EGL).
 # sudo apt install libosmesa6 libegl1 libegl-mesa0 libgl1-mesa-dri
 
 # Option B: GPU EGL user-space loader. The matching vendor driver must already work.
-# sudo apt install libegl1 libgl1 libopengl0
+# sudo apt install libegl1 libopengl0
 ```
 
 Install Conda if needed, then create the `huscale` environment from [`environment.yml`](../environment.yml). This file installs Python and pip. The next two commands install the pinned Python packages inside that environment. [Conda environment documentation](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html)
@@ -79,7 +79,7 @@ python calibrate.py --task task2 --lang en
 python calibrate.py --mode binding --task task2 --port 10089 --lang en
 ```
 
-Open `http://127.0.0.1:10088` or `http://127.0.0.1:10089`, respectively. Use **Language / 语言** at the top to switch without reloading or clearing the draft. Project, object and phase names you enter are not translated. For a remote Linux host, use `ssh -L 10088:127.0.0.1:10088 user@host` and open the local address. Each editor works on a copy under `runs/calibration`. Use `--workdir runs/my_calibration` to keep another set of drafts.
+Open `http://127.0.0.1:10088` for the task planner or `http://127.0.0.1:10089` for the binding workbench. Use **Language / 语言** to switch without clearing the draft. User-defined names are not translated. If Viser runs on a remote Linux host, forward the ports you use with `ssh -N -L 10088:127.0.0.1:10088 -L 10089:127.0.0.1:10089 user@host`, then open the same local addresses. Both editors copy their inputs under `runs/calibration`. Use `--workdir runs/my_calibration` to keep drafts separate.
 
 [![Released English Viser binding editor showing the 3D scene and the segment controls](media/viser-binding-en.webp)](media/viser-binding-en.webp)
 
@@ -122,14 +122,17 @@ On Linux, `python tests/smoke_viser.py` checks both panels, language switching, 
 *From left to right, the robot approaches, grasps, and lifts the bottle. Click to enlarge the strip.*
 
 ```bash
-# One new physical rollout per task, with the bundled layout/seed pairs.
-python collect.py --task all --workers 2 --require-all --output runs/smoke
+# Start with one task and verify physical success.
+python collect.py --task task1 --require-all --output runs/smoke
+
+# One rollout for each of the six bundled layout/seed pairs.
+python collect.py --task all --workers 2 --require-all --output runs/six_tasks
 
 # One pedal-disposal rollout with synchronized 320×320 head-camera RGB (auto backend).
 python collect.py --task task3 --ego-rgb --require-all --output runs/task3-rgb
 
-# Run a different calibrated layout from a HuScale task export.
-python collect.py --target /path/to/generated_task.json --output runs/custom
+# Run the target JSON shown by Viser's Save and Export button.
+python collect.py --target "/path/to/exported_task.json" --output runs/custom
 ```
 
 | Argument | Task |
@@ -173,18 +176,18 @@ The furniture and room geometry are visual additions to this offline MuJoCo repl
 
 *A frame from an actual `model_14490.onnx` Task 1 simulation replay. Both views are generated from the same recorded state.*
 
-Keep the `.mjb` model and `.npz` capture together in the attempt directory. Render an MP4 without rerunning the policy or changing the trajectory.
+Keep the `.mjb` model and `.npz` capture together in the attempt directory. The following commands use the Task 1 output under `runs/smoke` without rerunning the policy.
 
 ```bash
-python -m scripts.render_g1_replay \
-  path/to/attempt/actual_replay.npz --output runs/replay.mp4 --width 1280 --height 720
+REPLAY=$(find runs/smoke/physics -name actual_replay.npz -print -quit)
+python -m scripts.render_g1_replay "$REPLAY" --output runs/replay.mp4 --width 1280 --height 720
 
 # Add synchronized 320×320 camera RGB to the rollout NPZ files from a batch.
 python -m scripts.augment_g1_rollout_ego_rgb_from_replay \
   --manifest runs/smoke/physics/batch_manifest.json --width 320 --height 320
 ```
 
-Offline RGB export updates each selected rollout NPZ and its metadata in place. Keep a copy if you need the original files. The starting point is a trajectory with a valid replay and recorded rollout data. No Isaac Sim or upper-level policy is needed.
+Offline RGB export updates each selected rollout NPZ and its metadata in place. Keep a copy if you need the original files. Run the exporter with `--refresh-manifest` in a separate command if you want the batch summary to reflect the exported RGB. That option updates metadata only and does not render frames.
 
 Add `--cpu-render` to force a tested software renderer, or `--gl egl` to require EGL. Collection without `--ego-rgb` always disables OpenGL. Test the backend first with `python -m scripts.check_runtime --for replay --cpu-render`.
 
@@ -204,4 +207,4 @@ The model returns a `[1, 23]` action. For direct ONNX Runtime inference, pass th
 
 The collector generates navigation with SONIC and solves object-relative full-body IK for manipulation. The original phase runtime measures the live error for explicitly authorized bound keypoints, accumulates the correction on the IK target, and replans while simulation time is frozen. It keeps the reference seam continuous and clears the offset when a new SONIC segment starts. This does not move the object or write a correction into the simulator joint state. Runtime records named `*_compensation_*.json` identify the replans for each attempt.
 
-The bundled assets retain their upstream notices. The external GEAR-SONIC planner is distributed under NVIDIA's model license.
+See the [repository license](../LICENSE-CC-BY-NC-4.0.md), [GEAR-SONIC model license](https://huggingface.co/nvidia/GEAR-SONIC/blob/7980b819ef25e35590be2e60b9354544399a072b/LICENSE), and [CC0 room-asset credits](media/room-replay-provenance.json).

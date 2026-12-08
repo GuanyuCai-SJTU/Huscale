@@ -1,6 +1,6 @@
 # Author an atomic skill and compose a task
 
-[Project overview](../README.md) · [Release guide](release-guide.md) · [简体中文](custom-skills.zh-CN.md)
+[Project overview](../README.md) · [Release guide](release-guide.md) · [Viser controls](viser-controls.md) · [简体中文](custom-skills.zh-CN.md)
 
 HuScale separates **what a skill does** from **which scene and task use it**. An interaction YAML stores navigation, phases, hand events, and preconditions/effects. Its binding JSON stores the object-relative keypoint poses. A semantic task YAML names the scene and calls those skills in order. Use the Conda setup in the [release guide](release-guide.md#recommended-environment) first.
 
@@ -13,12 +13,12 @@ python calibrate.py --mode binding --init-only \
   --workdir runs/my_skills --new-grasp-id my_bottle_grasp
 
 W=runs/my_skills/binding/task2
-python calibrate.py --mode binding --lang en --workdir runs/my_skills \
+python calibrate.py --mode binding --lang en --port 10089 --workdir runs/my_skills \
   --workspace-catalog "$W/binding_workspaces.json" \
   --binding-library "$W/global_object_keypoint_bindings_g1.json"
 ```
 
-Open `http://127.0.0.1:10088`. Choose **Custom bottle grasp**, select an IK segment and a spatial phase, then adjust the keypoint gizmos relative to the bottle. Use separate **Close hand** or **Open hand** phases to change gripper state. Check **Preview current phase**, then **Save binding draft**. Click **Publish binding / interaction** to write the edited geometry and phase sequence into the workspace YAML and binding JSON. Saving the draft alone does not change what the task composer reads.
+Open `http://127.0.0.1:10089`. Choose **Custom bottle grasp**, select an IK segment and a spatial phase, then adjust the keypoint gizmos relative to the bottle. Use separate **Close hand** or **Open hand** phases to change gripper state. Check **Preview current phase**, then **Save binding draft**. Click **Publish binding / interaction** to write the edited geometry and phase sequence into the workspace YAML and binding JSON. Saving the draft alone does not change what the task composer reads.
 
 The optional **Run physics preview** checks this interaction in isolation. A placement that requires a held object may use a closed empty hand in that preview. Validate grasp-to-placement handoff with a full task rollout. Publishing geometry does not certify physical success or automatically mark a `needs_authoring` template `ready`.
 
@@ -43,6 +43,7 @@ steps:
 ```
 
 ```bash
+W=runs/my_skills/binding/task2
 python compose.py --task "$W/my_task.yaml" \
   --interactions "$W/interactions" \
   --bindings "$W/global_object_keypoint_bindings_g1.json" \

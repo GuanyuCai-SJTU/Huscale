@@ -29,13 +29,13 @@
 
 ```bash
 sudo apt update
-sudo apt install git curl ca-certificates bash coreutils util-linux mawk libgomp1
+sudo apt install git curl ca-certificates bash coreutils findutils util-linux mawk libgomp1 libgl1
 
 # 方案 A：CPU 软件渲染（OSMesa 和 Mesa EGL）。
 # sudo apt install libosmesa6 libegl1 libegl-mesa0 libgl1-mesa-dri
 
 # 方案 B：GPU EGL 加载器。先确保匹配的厂商驱动已可用。
-# sudo apt install libegl1 libgl1 libopengl0
+# sudo apt install libegl1 libopengl0
 ```
 
 先安装 Conda，再用仓库的 [`environment.yml`](../environment.yml) 创建 `huscale` 环境。配置文件安装 Python 和 pip，随后的命令在这个 Conda 环境内安装固定的 Python 依赖。[Conda 环境文档](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html)
@@ -79,7 +79,7 @@ python calibrate.py --task task2 --lang zh
 python calibrate.py --mode binding --task task2 --port 10089 --lang zh
 ```
 
-分别在浏览器打开 `http://127.0.0.1:10088` 或 `http://127.0.0.1:10089`。页面顶部的 **Language / 语言** 可随时切换，切换不会清除草稿，也不会翻译你输入的物体名和 Phase 名。服务器上运行时可用 `ssh -L 10088:127.0.0.1:10088 user@host` 转发到本机。草稿和场景副本写在 `runs/calibration`，可用 `--workdir runs/my_calibration` 为一套新标定分开存放。
+在浏览器打开 `http://127.0.0.1:10088` 进入任务编排器，或打开 `http://127.0.0.1:10089` 进入绑定工作台。顶部的 **Language / 语言** 可随时切换，不会清除草稿，也不会翻译自定义名称。远端 Linux 上运行时，用 `ssh -N -L 10088:127.0.0.1:10088 -L 10089:127.0.0.1:10089 user@host` 转发所需端口，再打开同样的本机地址。草稿和场景副本写在 `runs/calibration`，可用 `--workdir runs/my_calibration` 分开存放。
 
 [![发布版中文 Viser 实屏，左侧为机器人和场景，右侧为语言、工作区和动作段控件](media/viser-binding-zh.webp)](media/viser-binding-zh.webp)
 
@@ -123,33 +123,30 @@ python calibrate.py --mode binding --task task2 --port 10089 --lang zh
 
 *从左到右分别是走近、抓取和抬起。点击可放大。*
 
-### 本地回放示例
-
-使用同一条已通过物理验收的任务 1 抓瓶与抬起轨迹，在两套带家具的房间中重新渲染。每张图左侧是第三人称，右侧是同一时刻的头部相机 RGB。点击图像可放大。
-
-[![公寓客厅内的任务 1 回放和同步头部视角](media/room-replay-apartment.webp)](media/room-replay-apartment.webp)
-
-[![同一条任务 1 轨迹在办公室茶水间中的回放和同步头部视角](media/room-replay-break-room.webp)](media/room-replay-break-room.webp)
-
-家具和房间只用于 MuJoCo 离线可视化，原有机器人、瓶子、桌子和执行轨迹保持不变。下面的命令回放实际采集时的场景。两套房间素材均为 CC0。[公寓客厅](https://tevy.dev/models/apartment-room) · [办公室茶水间](https://tevy.dev/models/break-room) · [渲染来源记录](media/room-replay-provenance.json)
-
 ```bash
-# 六个示例任务各采一条，要求全部通过物理验收。
-python collect.py --task all --workers 2 --require-all --output runs/smoke
+# 先采一条任务 1，要求通过物理验收。
+python collect.py --task task1 --require-all --output runs/smoke
 
-# 使用示例 A 中导出的任务。
-python collect.py --target /path/to/interactive_task_segments.json --output runs/custom
+# 用内置场景和种子，六个任务各采一条。
+python collect.py --task all --workers 2 --require-all --output runs/six_tasks
 
-# 不重跑策略，从已录制的轨迹离线渲染 MP4。
-python -m scripts.render_g1_replay \
-  path/to/attempt/actual_replay.npz --output runs/replay.mp4 --width 1280 --height 720
+# 采任务 3，同时记录 320×320 头部单目 RGB。
+python collect.py --task task3 --ego-rgb --require-all --output runs/task3-rgb
 
-# 给一批已有轨迹追加 320×320 单目 RGB。
-python -m scripts.augment_g1_rollout_ego_rgb_from_replay \
-  --manifest runs/smoke/physics/batch_manifest.json --width 320 --height 320
+# 把路径替换成 Viser 保存并导出时显示的目标 JSON。
+python collect.py --target "/path/to/exported_task.json" --output runs/custom
 ```
 
-每次采集选新的输出目录。回放需要把 `actual_replay.npz` 和对应 `.mjb` 保存在同一尝试目录。离线 RGB 导出会原地更新已记录的 rollout NPZ 和元数据，若要保留未附 RGB 的原始版本，请先复制。成功样本看 `batch_attempt.json` 中的 `verified_success`，有回放不代表验收通过。
+| 参数 | 任务 |
+| --- | --- |
+| `task1` | 抓取并抬起瓶子 |
+| `task2` | 抓瓶并放入开口箱 |
+| `task3` | 踩踏板投放 |
+| `task4` | 操作床头柜门 |
+| `task5` | 抽屉收纳 |
+| `task6` | 双物体搬运 |
+
+每次采集选新的输出目录。用 `--attempts N` 增加每个场景的尝试数，`--seed` 可覆盖示例种子。每次尝试写到 `OUTPUT/physics/<task>/attempt_*`，`actual_replay.npz` 存实际仿真状态，`rollout/` 存 50 Hz 控制序列。有回放不代表验收通过，成功样本以 `batch_attempt.json` 中的 `verified_success` 为准。
 
 ### CUDA IK
 
@@ -167,6 +164,35 @@ GPU 批量执行密集 IK 雅可比的有限差分正运动学计算。优化器
 
 CUDA 模式会先在每张指定卡上运行真实的 Warp 内核，失败会报告 `HS_IK_CUDA`。无 GPU 时用 `--ik-backend cpu --workers 2`。尝试记录里每个完成的 IK 段都有 `gpu_jacobian_batch_count`。同一个种子下，CPU 和 CUDA 走出的接触轨迹不保证相同，大规模采集前应先在目标场景核对物理验收结果。
 
+### 本地回放示例
+
+以下是同一条已通过物理验收的任务 1 轨迹在两套带家具的房间里重渲染的画面。左侧是第三人称，右侧是同步头部相机 RGB，点击可放大。
+
+[![公寓客厅内的任务 1 回放和同步头部视角](media/room-replay-apartment.webp)](media/room-replay-apartment.webp)
+
+[![同一条任务 1 轨迹在办公室茶水间中的回放和同步头部视角](media/room-replay-break-room.webp)](media/room-replay-break-room.webp)
+
+房间只用于离线可视化，机器人、任务物体和执行轨迹保持不变。下面的命令回放实际采集时的场景。两套房间素材均为 CC0。[公寓客厅](https://tevy.dev/models/apartment-room) · [办公室茶水间](https://tevy.dev/models/break-room) · [渲染来源记录](media/room-replay-provenance.json)
+
+把 `actual_replay.npz` 和配套 `.mjb` 保存在同一尝试目录。以下命令接用上面任务 1 的 `runs/smoke`，无需重跑策略。
+
+```bash
+REPLAY=$(find runs/smoke/physics -name actual_replay.npz -print -quit)
+python -m scripts.render_g1_replay "$REPLAY" --output runs/replay.mp4 --width 1280 --height 720
+
+# 给已采轨迹追加 320×320 单目 RGB。
+python -m scripts.augment_g1_rollout_ego_rgb_from_replay \
+  --manifest runs/smoke/physics/batch_manifest.json --width 320 --height 320
+```
+
+离线 RGB 导出会原地更新 rollout NPZ 和元数据，要保留原始文件请先复制。如需刷新批次汇总，可在导出后单独运行同一入口并加 `--refresh-manifest`。这个选项只刷新元数据，不渲染图像。
+
 渲染命令可加 `--cpu-render` 强制软件渲染，或加 `--gl egl` 要求使用 EGL。采集不加 `--ego-rgb` 时始终禁用 OpenGL。可先跑 `python -m scripts.check_runtime --for replay --cpu-render` 验证本机后端。
 
-底层 ONNX 的三路输入分别是 `actor_obs_current [1,1,99]`、`actor_obs_past [1,10,75]`、`actor_obs_future [1,10,60]`，输出 `[1,23]`。这些是运行时组装的观测，不是直接输入关节角。权重 SHA-256 为 `fb210583679bf024a89e9085b2c4274af3c75fc2ffc27fab6ea71766c3f81e3d`。资产与外部规划器的许可说明见英文 README。
+## Tracker 与补偿
+
+底层 ONNX 的三路输入分别是 `actor_obs_current [1,1,99]`、`actor_obs_past [1,10,75]`、`actor_obs_future [1,10,60]`，输出 `[1,23]`。输入是运行时组装的观测，不是直接输入关节角。参考窗口含当前帧与之后九帧，覆盖 0–180 ms。请将权重、相邻配置与 ABI 文件放在一起。可用 `python collect.py --check-tracker` 核验摘要、张量形状和控制时序。权重 SHA-256 为 `fb210583679bf024a89e9085b2c4274af3c75fc2ffc27fab6ea71766c3f81e3d`。
+
+采集使用 SONIC 生成导航，并通过物体相对的全身 IK 执行操作。只有显式授权的绑定点才允许在冻结仿真时间时按实测偏差重规划，补偿不会直接修改机器人关节状态，也不会移动物体。进入下一 SONIC 段会清零补偿，记录可在该尝试的 `*_compensation_*.json` 中查看。
+
+许可见[仓库许可](../LICENSE-CC-BY-NC-4.0.md)、[GEAR-SONIC 模型许可](https://huggingface.co/nvidia/GEAR-SONIC/blob/7980b819ef25e35590be2e60b9354544399a072b/LICENSE)及[房间素材出处](media/room-replay-provenance.json)。

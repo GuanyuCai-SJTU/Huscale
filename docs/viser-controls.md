@@ -1,6 +1,6 @@
 # Viser controls reference
 
-[简体中文](viser-controls.zh-CN.md) · [Release guide](release-guide.md) · [Custom skills](custom-skills.md)
+[Project overview](../README.md) · [简体中文](viser-controls.zh-CN.md) · [Release guide](release-guide.md) · [Custom skills](custom-skills.md)
 
 HuScale has two Viser editors. The **Task planner** (`calibrate.py --mode ik`, the default) arranges a full task of SONIC navigation and IK manipulation segments. The **Binding workbench** (`calibrate.py --mode binding`) calibrates reusable skills such as a grasp or a placement. **Language / 语言** switches the current panel between English and Chinese without reloading the draft.
 

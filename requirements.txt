@@ -1,4 +1,4 @@
-# Python 3.11, Linux x86-64. Install PyTorch separately as described in README.
+# Python 3.11, Linux x86-64. Install PyTorch first, as shown in docs/release-guide.md.
 numpy==2.4.6
 scipy==1.17.1
 mujoco==3.8.1

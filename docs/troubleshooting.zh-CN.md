@@ -51,12 +51,12 @@ MUJOCO_EGL_DEVICE_ID=0 python -m scripts.render_g1_replay \
 
 | 报错 | 对应处理 |
 | --- | --- |
-| `HS_PY_VERSION`、`HS_PY_PACKAGE` | 激活 Python 3.11 虚拟环境，用同一个解释器执行 `python -m pip install -r requirements.txt`，并按 README 装 CPU PyTorch。对照报告的 `executable` 排查装到了另一套环境的问题。 |
+| `HS_PY_VERSION`、`HS_PY_PACKAGE` | 激活 `huscale` Conda 环境，按[安装步骤](release-guide.zh-CN.md#ubuntu-安装步骤)先装 CPU PyTorch，再装 `requirements.txt`。对照报告的 `executable` 确认使用了同一个 Python。 |
 | `HS_NATIVE_IMPORT` 或 `lib*.so` 缺失 | 看 `detail` 点名的库。Debian／Ubuntu 常见对应项有 `libgomp1`、`libgl1` 和 `libegl1`。如果是 `GLIBC`／`GLIBCXX` 版本不匹配，应换兼容的发行版或环境，不要手工覆盖系统库。原生进程崩溃时也要查 wheel 的架构和 CPU 指令集。 |
 | `HS_PLATFORM`、`HS_SHELL` | 用 Linux 跑物理采集和预览。根据报告补 shell 工具。Debian／Ubuntu 下 `flock` 来自 `util-linux`，`tee`／`mktemp` 来自 `coreutils`，另需 `bash` 和 `mawk` 或 `gawk`。容器中也要在 `PATH` 可见。 |
 | `HS_ORT_CPU`、`HS_TRACKER` | 使用发布要求的 CPU `onnxruntime`，不要在同一环境混装 GPU 版和 CPU 版。执行 `python collect.py --check-tracker`，必要时从同一个提交恢复 ONNX、相邻配置和 ABI 文件。 |
 | `HS_IK_CUDA` | 激活 HuScale 的 Conda 环境并安装 `requirements-cuda-ik.txt`。确认选中的物理卡号在当前任务内可见，且 NVIDIA 驱动能运行 Warp 内核。如果提示内核缓存不可写，把 `WARP_CACHE_PATH` 指向可写目录。可用 `--for collect --ik-backend cuda` 复查，或用 `--ik-backend cpu` 走 CPU。 |
-| `HS_PLANNER_MISSING`、`HS_PLANNER_HASH` | 按 README 下载并校验固定版本 SONIC。通过 `--planner` 指定本地文件，独立预览入口可设置 `G1_SONIC_PLANNER_PATH`。这不影响单独打开 Viser 标定。 |
+| `HS_PLANNER_MISSING`、`HS_PLANNER_HASH` | [下载并校验固定版本的 SONIC 规划器](release-guide.zh-CN.md#补充导航规划器并自检)。放在其他位置时，运行 `calibrate.py`、`collect.py` 或自检时用 `--planner` 指定。独立的绑定物理预览入口读取 `G1_SONIC_PLANNER_PATH`。不安装规划器也能打开 Viser 标定和预览 IK。 |
 | `HS_RENDER_OPTION` | 清理旧的 `MUJOCO_GL`／`HUSCALE_RENDER_BACKEND`，或显式加 `--gl auto`、`egl`、`osmesa`、`egl-software` 或 `glfw`。`--cpu-render` 不要与 `egl`／`glfw` 同时使用。 |
 | `HS_RENDER_BACKEND`，EGL 初始化失败或设备无效 | 在目标容器内跑诊断，核对 GPU 驱动和 EGL/OpenGL 库，清理无效 `MUJOCO_EGL_DEVICE_ID`。NVIDIA 容器即使能用 CUDA，也可能未挂载 graphics 库，启动时需包含 `graphics` capability。无 GPU 图形支持可换 `--cpu-render` 或先不采 RGB。 |
 | `HS_RENDER_BACKEND`，OSMesa／Mesa 软件渲染失败 | Debian／Ubuntu 中 OSMesa 对应 `libosmesa6`，Mesa 软件 EGL 检查 `libegl1`、`libegl-mesa0` 和 `libgl1-mesa-dri`。分别用 `--for replay --gl osmesa` 或 `--gl egl-software` 验证。`glGetError` 出现在 `NoneType` 上通常是 OSMesa 运行库不可用。 |
@@ -71,6 +71,6 @@ MUJOCO_EGL_DEVICE_ID=0 python -m scripts.render_g1_replay \
 
 ## 复现测试
 
-`python tests/test_runtime.py` 不需要 GPU，覆盖后端回退、缺依赖、错误码、平台限制和超时。`python tests/smoke_viser.py` 在配好依赖的 Linux 上检查两个标定面板。硬件验证可用上述 `--for replay` 命令，再分别渲染一条真实轨迹、在关闭 GL 的情况下采集一条 `task1`。
+`python tests/test_release_docs.py` 不用联网，检查仓库内链接、章节跳转和中英文命令是否对齐。`python tests/test_runtime.py` 不需要 GPU，检查依赖与后端回退。`python tests/smoke_viser.py` 在配好依赖的 Linux 上检查两个标定面板。验证完整流程可先[采一条任务 1](release-guide.zh-CN.md#物理采集示例)，再[离线渲染](release-guide.zh-CN.md#本地回放示例)。
 
 本版在 Ubuntu 24.04 x86-64、Python 3.11 上完成回归。NVIDIA EGL、Mesa 软件 EGL 和 OSMesa 都从真实轨迹导出了 MP4。同一主机上，纯 CPU 配置分别通过无 GL 采集和 320×320 RGB 采集。无显示时的物理预览虽然没有视频，仍保存了状态回放。这些测试未覆盖原生 Windows/macOS/ARM 图形环境，也未实测 AMD/Intel 硬件加速。

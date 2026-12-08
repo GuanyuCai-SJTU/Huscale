@@ -1,6 +1,6 @@
 # 自定义原子技能与任务组合
 
-[项目简介](../README.zh-CN.md) · [发布版使用手册](release-guide.zh-CN.md) · [English](custom-skills.md)
+[项目简介](../README.zh-CN.md) · [发布版使用手册](release-guide.zh-CN.md) · [Viser 按钮速查](viser-controls.zh-CN.md) · [English](custom-skills.md)
 
 HuScale 把**技能怎么做**和**任务在哪做、先做什么**分开。技能 YAML 保存导航、Phase、开闭手动作、前置条件和效果，绑定 JSON 保存相对物体的关键点位姿，任务 YAML 则指定场景和技能调用顺序。先按[发布版手册](release-guide.zh-CN.md#推荐环境)配好 Conda 环境。
 
@@ -13,12 +13,12 @@ python calibrate.py --mode binding --init-only \
   --workdir runs/my_skills --new-grasp-id my_bottle_grasp
 
 W=runs/my_skills/binding/task2
-python calibrate.py --mode binding --lang zh --workdir runs/my_skills \
+python calibrate.py --mode binding --lang zh --port 10089 --workdir runs/my_skills \
   --workspace-catalog "$W/binding_workspaces.json" \
   --binding-library "$W/global_object_keypoint_bindings_g1.json"
 ```
 
-打开 `http://127.0.0.1:10088`。选择「自定义瓶子抓取」，进入 IK 段里的空间动作 Phase，拖动相对瓶子的关键点。需要改变手爪状态时，单独用「闭手动作」或「开手动作」Phase。点「预览当前 Phase」并「保存绑定草稿」。确认后点「发布 Binding / Interaction」，把位姿和 Phase 序列写入工作区的技能 YAML 和绑定 JSON。**只保存草稿不会更新任务组合读取的模板。**
+打开 `http://127.0.0.1:10089`。选择「自定义瓶子抓取」，进入 IK 段里的空间动作 Phase，拖动相对瓶子的关键点。需要改变手爪状态时，单独用「闭手动作」或「开手动作」Phase。点「预览当前 Phase」并「保存绑定草稿」。确认后点「发布 Binding / Interaction」，把位姿和 Phase 序列写入工作区的技能 YAML 和绑定 JSON。**只保存草稿不会更新任务组合读取的模板。**
 
 「启动物理预览」可检查单个技能的接触。对需要持物的放置预览，手可能只是空载闭合。抓取到放置的交接要通过完整任务 rollout 验证。发布几何不等于通过验收，也不会自动把 `needs_authoring` 改成 `ready`。
 
@@ -43,6 +43,7 @@ steps:
 ```
 
 ```bash
+W=runs/my_skills/binding/task2
 python compose.py --task "$W/my_task.yaml" \
   --interactions "$W/interactions" \
   --bindings "$W/global_object_keypoint_bindings_g1.json" \
@@ -60,7 +61,7 @@ python collect.py --target runs/my_composed_task/generated_task.json \
   --seed 438000001 --output runs/my_composed_rollouts
 ```
 
-查看 `physics/batch_manifest.json` 和尝试目录下的 `batch_attempt.json`。保存了回放只表示记录到了轨迹，**物理验收以 `verified_success` 为准**。如果有任何未通过或未验证的试验就应该退出失败，加 `--require-all`。量产前可用[本地回放命令](release-guide.zh-CN.md#采集回放与导出)检查完整动作。
+查看 `physics/batch_manifest.json` 和尝试目录下的 `batch_attempt.json`。保存了回放只表示记录到了轨迹，**物理验收以 `verified_success` 为准**。如果有任何未通过或未验证的试验就应该退出失败，加 `--require-all`。量产前可用[本地回放命令](release-guide.zh-CN.md#本地回放示例)检查完整动作。
 
 ## 接入自己的物体和场景
 

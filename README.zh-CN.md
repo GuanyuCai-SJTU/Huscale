@@ -24,12 +24,12 @@
 
 ## 开源进度
 
-- [x] [双语 Viser 标定与六个任务示例](docs/release-guide.zh-CN.md)
+- [x] [双语 Viser 标定与六个任务示例](docs/release-guide.zh-CN.md#在-viser-中标定)
 - [x] [自定义原子技能与任务组合](docs/custom-skills.zh-CN.md)
 - [x] [全身 Tracker 推理权重（`model_14490.onnx`）](models/tracker/model_14490.onnx)
-- [x] [MuJoCo 物理数据采集](docs/release-guide.zh-CN.md)
+- [x] [MuJoCo 物理数据采集](docs/release-guide.zh-CN.md#物理采集示例)
 - [x] [CUDA 批量 IK 与多卡并行采集](docs/release-guide.zh-CN.md#cuda-ik)
-- [x] [MuJoCo 本地渲染与导出](docs/release-guide.zh-CN.md)
+- [x] [MuJoCo 本地渲染与导出](docs/release-guide.zh-CN.md#本地回放示例)
 - [ ] 全身 Tracker 训练
 - [ ] GPT6 Astra 标定流程
 - [ ] Isaac Sim 视觉增强
