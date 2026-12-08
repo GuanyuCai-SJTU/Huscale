@@ -5,8 +5,6 @@ from __future__ import annotations
 
 import argparse
 import copy
-from functools import lru_cache
-import importlib.util
 import math
 import os
 from pathlib import Path
@@ -22,6 +20,7 @@ import viser
 
 from scripts.viser_ui import LocalizedGui, translate
 from scripts.viser_ik_worker import solve_preview
+from scripts.viser_mujoco_mesh import merge_body_geoms
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
@@ -129,35 +128,6 @@ KEYFRAME_LABEL_ZH = {"ready": "准备", "interact": "交互", "hold": "保持"}
 NEW_GLOBAL_BINDING_OPTION = "使用当前姿态新建/覆写共享模板"
 NO_EDITABLE_ASSET_OPTION = "当前场景没有可编辑的物理根资产"
 KEYPOINT_GIZMO_OCCLUSION_TOLERANCE_M = 0.04
-
-
-@lru_cache(maxsize=1)
-def _lightweight_merge_geoms() -> Any:
-    """Load mjlab's pure trimesh conversion without importing mjlab itself.
-
-    Importing ``mjlab`` executes task registration plus Warp/Torch/CUDA setup.
-    The default browser renderer only needs this standalone conversion module,
-    whose own dependencies are CPU-only.  Full mjlab import remains available
-    on demand for the explicit ``--render-mode mesh`` path.
-    """
-
-    package_spec = importlib.util.find_spec("mjlab")
-    locations = (
-        list(package_spec.submodule_search_locations or [])
-        if package_spec is not None
-        else []
-    )
-    if not locations:
-        raise ImportError("Cannot locate the mjlab package")
-    module_path = Path(locations[0]) / "viewer" / "viser_conversions.py"
-    module_spec = importlib.util.spec_from_file_location(
-        "_g1_lightweight_viser_conversions", module_path
-    )
-    if module_spec is None or module_spec.loader is None:
-        raise ImportError(f"Cannot load MuJoCo mesh converter: {module_path}")
-    module = importlib.util.module_from_spec(module_spec)
-    module_spec.loader.exec_module(module)
-    return module.merge_geoms
 
 
 def _camera_frustum_contains_point(
@@ -678,7 +648,9 @@ class RobotMeshMujocoScene:
         def add_body_mesh(
             *, body_id: int, geom_ids: list[int], path_prefix: str, vertex_budget: float
         ) -> Any:
-            mesh = _lightweight_merge_geoms()(model, geom_ids)
+            mesh = merge_body_geoms(model, geom_ids)
+            if mesh is None:
+                return None
             if robot_rgba is not None and path_prefix == "g1_visual":
                 rgba = np.asarray(robot_rgba, dtype=np.float64).reshape(4)
                 rgba_u8 = np.asarray(
@@ -703,19 +675,23 @@ class RobotMeshMujocoScene:
 
         if include_task_visuals:
             for body_id, geom_ids in _task_visual_geoms_by_body(model).items():
-                self.task_handles[body_id] = add_body_mesh(
+                handle = add_body_mesh(
                     body_id=body_id,
                     geom_ids=geom_ids,
                     path_prefix="task_visual",
                     vertex_budget=6000.0,
                 )
+                if handle is not None:
+                    self.task_handles[body_id] = handle
         for body_id, geom_ids in _robot_visual_geoms_by_body(model).items():
-            self.robot_handles[body_id] = add_body_mesh(
+            handle = add_body_mesh(
                 body_id=body_id,
                 geom_ids=geom_ids,
                 path_prefix="g1_visual",
                 vertex_budget=2500.0,
             )
+            if handle is not None:
+                self.robot_handles[body_id] = handle
 
     def update_from_mjdata(self, data: mujoco.MjData) -> None:
         with self.server.atomic():

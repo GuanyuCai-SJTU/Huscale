@@ -16,6 +16,42 @@ from collect import ROOT, TASKS, materialize
 from scripts.viser_ui import bounded_output, check_port
 
 
+def check_standalone_mesh_conversion():
+    import mujoco
+    import numpy as np
+    from scripts.viser_mujoco_mesh import merge_body_geoms
+
+    model = mujoco.MjModel.from_xml_string("""
+    <mujoco>
+      <compiler angle="degree"/>
+      <asset>
+        <material name="green" rgba="0 1 0 1"/>
+        <mesh name="tetra" vertex="0 0 0 1 0 0 0 1 0 0 0 1"/>
+      </asset>
+      <worldbody>
+        <geom type="plane" size="0 0 0.1"/>
+        <body pos="10 0 0">
+          <geom name="box" type="box" size=".2 .1 .3" pos="1 0 0"
+                euler="0 0 90" material="green"/>
+          <geom name="mesh" type="mesh" mesh="tetra" pos="2 1 0"/>
+        </body>
+      </worldbody>
+    </mujoco>
+    """)
+    assert merge_body_geoms(model, [0]) is None
+    box = merge_body_geoms(model, [1])
+    np.testing.assert_allclose(box.bounds, [[.9, -.2, -.3], [1.1, .2, .3]], atol=1e-6)
+    assert np.all(box.visual.vertex_colors == [0, 255, 0, 255])
+    mesh = merge_body_geoms(model, [2])
+    np.testing.assert_allclose(mesh.bounds, [[2, 1, 0], [3, 2, 1]], atol=1e-6)
+    merged = merge_body_geoms(model, [1, 2])
+    assert len(merged.faces) == len(box.faces) + len(mesh.faces)
+    print('Standalone body-local MuJoCo mesh positions and material colors verified', flush=True)
+
+
+check_standalone_mesh_conversion()
+
+
 def port():
     with socket.socket() as s:
         s.bind(('127.0.0.1', 0))
@@ -45,6 +81,7 @@ with TemporaryDirectory(prefix='HuScale 测试 ') as temp:
     app = InteractivePlannerServer(project, host='127.0.0.1', port=x, render_mode='lite')
     try:
         assert urllib.request.urlopen(f'http://127.0.0.1:{x}', timeout=5).status == 200
+        assert app.scene.robot_handles and app.scene.task_handles
         old_task = app.task_select.value
         assert 'Task 2' in app.task_select._raw.value, app.task_select._raw.value
         app.ui.set_language('zh')
@@ -152,6 +189,7 @@ with TemporaryDirectory(prefix='HuScale 测试 ') as temp:
     binding = InteractionBindingAuthorServer(draft, workspaces=all_ws, current_workspace_id=initial.workspace_id,
                                              host='127.0.0.1', port=port())
     try:
+        assert binding.scene.robot_handles and binding.scene.task_handles
         binding.ui.set_language('en')
         for ws in all_ws:
             binding._switch_workspace(ws)

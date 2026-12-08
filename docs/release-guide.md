@@ -82,7 +82,7 @@ For rendering, run `python -m scripts.check_runtime --for replay --cpu-render` o
 python calibrate.py --workdir runs/project --skill grasp_bottle_right --lang en
 ```
 
-Open `http://127.0.0.1:10088`. **Switch workspace** selects one of the seven atomic skills. **Language / 语言** switches the interface without clearing the draft. User-defined names are not translated. For a remote host, forward the port with `ssh -N -L 10088:127.0.0.1:10088 user@host`.
+Open `http://127.0.0.1:10088`. **Switch workspace** selects one of the seven atomic skills. **Language / 语言** switches the interface without clearing the draft. User-defined names are not translated. The default browser view builds display meshes from MuJoCo and trimesh, so it needs no MJLab, GPU or server-side OpenGL context. For a remote host, forward the port with `ssh -N -L 10088:127.0.0.1:10088 user@host`.
 
 [![Released English Viser binding editor showing the 3D scene and the segment controls](media/viser-binding-en.webp)](media/viser-binding-en.webp)
 

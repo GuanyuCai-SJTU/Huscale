@@ -82,7 +82,7 @@ python -m scripts.check_runtime --for collect
 python calibrate.py --workdir runs/project --skill grasp_bottle_right --lang zh
 ```
 
-打开 `http://127.0.0.1:10088`。用**工作区切换**选择七个技能之一，顶部 **Language / 语言** 可即时切换而不清除草稿。自定义名称不翻译。远端可以先用 `ssh -N -L 10088:127.0.0.1:10088 user@host` 转发端口。
+打开 `http://127.0.0.1:10088`。用**工作区切换**选择七个技能之一，顶部 **Language / 语言** 可即时切换而不清除草稿。自定义名称不翻译。默认浏览器视图用 MuJoCo 和 trimesh 生成显示网格，无需 MJLab、GPU 或服务端 OpenGL。远端可以先用 `ssh -N -L 10088:127.0.0.1:10088 user@host` 转发端口。
 
 [![中文版 Viser 绑定界面中的三维场景和分段控件](media/viser-binding-zh.webp)](media/viser-binding-zh.webp)
 
