@@ -4,20 +4,50 @@
 
 本仓库包含 Viser 六点标定、MuJoCo 物理采集和本地回放、RGB 导出。唯一随仓库发布的模型是已验证的底层推理权重 `models/tracker/model_14490.onnx`。不包含底层训练代码、其他权重、上层 VLA 模型或训练代码，也不包含已采集的数据和真机部署链路。
 
-## 安装与自检
+## 推荐环境
 
-完整流程在 Linux x86-64、Python 3.11 和 Bash 上验证。IK、导航和底层推理用 CPU，视频和 RGB 导出需要可用的 MuJoCo OpenGL 后端。Windows 用户可在 WSL2 或 Linux 服务器运行，在本机浏览器打开标定界面。
+推荐使用 **Ubuntu 24.04 LTS x86-64、CPython 3.11、Bash 和独立虚拟环境**。发布版固定 MuJoCo **3.8.1**、CPU ONNX Runtime **1.26.0** 和 Viser **1.1.1**，PyTorch 安装 **2.11.0 CPU 版**。导航、IK、MuJoCo 物理和底层推理都使用 CPU，即使用 GPU 渲染也不需要 CUDA Toolkit，只需要可用的 OpenGL/EGL 驱动。Windows 用户可在 WSL2 或远端 Linux 运行完整流程，用本机浏览器打开 Viser。
+
+| 使用场景 | 建议配置 |
+| --- | --- |
+| Viser 标定与 IK 预览 | 仅 CPU。运行 `--for editor` 检查环境，不需要 SONIC 或服务端 OpenGL。 |
+| 不带 RGB 的物理采集 | 仅 CPU，下载固定版本 SONIC。先用 `--workers 1`，根据实测内存和吞吐调并发。 |
+| 无 GPU 的 RGB 或 MP4 导出 | 安装 Mesa OSMesa 或 Mesa 软件 EGL，使用 `--cpu-render`。先跑一个渲染进程。 |
+| 经常导出 RGB 或 MP4 | 先用一张通过 `--for replay --gl egl` 检查的 GPU，Python 依赖仍用 CPU 版。 |
+
+首次安装并跑单 worker，可以按 **8 个逻辑 CPU 线程、16 GiB 内存、SSD 预留 20 GiB** 规划。这是起步建议，不是测得的最低要求。20 GiB 只考虑安装、规划器和短测试，不是数据集容量。正式采集前，先按计划的分辨率和 RGB 设置采几条，再估算空间和并发。
+
+### Ubuntu 安装步骤
+
+先安装通用 Linux 工具和 CPU 原生运行库。有渲染需求时，再按用途选装图形选项。
+
+```bash
+sudo apt update
+sudo apt install git curl ca-certificates bash coreutils util-linux mawk libgomp1
+
+# 方案 A：CPU 软件渲染（OSMesa 和 Mesa EGL）。
+# sudo apt install libosmesa6 libegl1 libegl-mesa0 libgl1-mesa-dri
+
+# 方案 B：GPU EGL 加载器。先确保匹配的厂商驱动已可用。
+# sudo apt install libegl1 libgl1 libopengl0
+```
+
+创建 Python 3.11 虚拟环境。如果系统没有 `python3.11` 或缺少 `venv` 模块，可安装 `uv`，把下面的 `python3.11 -m venv` 命令换成 `uv venv --python 3.11 --seed .venv`，无需替换系统 Python。[安装 uv](https://docs.astral.sh/uv/getting-started/installation/) · [uv 虚拟环境说明](https://docs.astral.sh/uv/pip/environments/)
 
 ```bash
 git clone https://github.com/GuanyuCai-SJTU/Huscale.git
 cd Huscale
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install torch==2.11.0+cpu --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
+python -m pip check
 python -m scripts.check_runtime --for editor
-python collect.py --check-tracker
 ```
+
+先从 PyTorch 官方 CPU 源安装 PyTorch，再从 PyPI 安装仓库固定的依赖。同一环境不混装 `onnxruntime` 和 `onnxruntime-gpu`。[PyTorch CPU wheel](https://pytorch.org/get-started/previous-versions/)
+
+### 补充导航规划器并自检
 
 只编辑和试解 IK 不需要下载导航权重。到站导航、物理采集和物理预览使用 NVIDIA 的 GEAR-SONIC 行走参考规划器。它不是执行动作的底层策略，需单独下载，也可用 `--planner` 指向已有文件。
 
@@ -27,9 +57,11 @@ curl --fail --location \
   https://huggingface.co/nvidia/GEAR-SONIC/resolve/7980b819ef25e35590be2e60b9354544399a072b/planner_sonic.onnx \
   --output models/sonic/planner_sonic.onnx
 echo '39b553e197f62f077975ba38512bc04781a3fc37c2af7c6756e04629f760edea  models/sonic/planner_sonic.onnx' | sha256sum -c -
+python collect.py --check-tracker
+python -m scripts.check_runtime --for collect
 ```
 
-运行 `python -m scripts.check_runtime --for all` 可以分别检查标定、底层推理、物理采集、RGB、回放和预览。[硬件兼容与报错排查](docs/troubleshooting.zh-CN.md) 列出纯 CPU、GPU EGL、桌面显示、Linux 系统依赖和各错误码的处理方式。
+要导出视频，用 `python -m scripts.check_runtime --for replay --cpu-render` 检查软件渲染，或用 `python -m scripts.check_runtime --for replay --gl egl` 检查 GPU EGL。两者都会真实渲染一帧并试编码 MP4，默认使用 `imageio-ffmpeg` 提供的编码器。运行 `python -m scripts.check_runtime --for all` 可以查看每个模块的自检结果。[硬件兼容与报错排查](docs/troubleshooting.zh-CN.md) 列出驱动、Linux 系统依赖和各错误码的处理方式。
 
 ## 在 Viser 中标定
 

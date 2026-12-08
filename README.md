@@ -4,19 +4,50 @@
 
 Use the Viser calibration interface to edit six-keypoint manipulation references, collect physical rollouts in MuJoCo, and render or export them locally. The only bundled weight is the verified, inference-only **14490 low-level tracker**. This release does not contain tracker training code, any upper-level VLA model or training code, real-robot deployment instructions, or a pre-collected dataset.
 
-## Setup
+## Recommended environment
 
-The full pipeline is tested on Linux x86-64 with Python 3.11 and Bash. Navigation, IK and tracker inference run on the CPU. Video and RGB need a working MuJoCo OpenGL backend. The browser can run on a different machine. On Windows, use WSL2 or a Linux host for the full pipeline.
+Use **Ubuntu 24.04 LTS x86-64, CPython 3.11 and Bash** in an isolated virtual environment. The release pins MuJoCo **3.8.1**, CPU ONNX Runtime **1.26.0**, and Viser **1.1.1**. Install CPU PyTorch **2.11.0** even if you use a GPU for rendering. Navigation, IK, MuJoCo physics and tracker inference run on the CPU. The GPU path needs an OpenGL/EGL driver, not a CUDA toolkit. The browser can run on a different machine. For the full pipeline from a Windows laptop, use WSL2 or a Linux host and open Viser in your local browser.
+
+| Workload | Recommended starting configuration |
+| --- | --- |
+| Viser editing and IK preview | CPU only. Use `--for editor` to check the Python environment. Neither SONIC nor a server-side OpenGL context is required. |
+| Physical collection without RGB | CPU only. Start with `--workers 1`, then increase based on RAM and measured throughput. Download the pinned SONIC planner before running. |
+| Offline RGB or MP4 on a CPU-only machine | Install Mesa OSMesa or Mesa software EGL and pass `--cpu-render`. Start with one render process. |
+| Repeated RGB or MP4 rendering | Start with one GPU whose EGL driver passes `--for replay --gl egl`. Keep the Python packages on the CPU configuration. |
+
+For a first install and a one-worker trial, **8 logical CPU threads, 16 GiB RAM and 20 GiB free on an SSD** are a planning starting point, not tested minimum requirements. The space estimate is for installation, the planner, and a short smoke run, not a dataset. Size larger collections by measuring a few completed attempts with the intended resolution and RGB settings.
+
+### Install on Ubuntu
+
+Install the common Linux tools and native CPU runtime. Add one graphics option only if you need to render.
+
+```bash
+sudo apt update
+sudo apt install git curl ca-certificates bash coreutils util-linux mawk libgomp1
+
+# Option A: CPU software rendering (OSMesa and Mesa EGL).
+# sudo apt install libosmesa6 libegl1 libegl-mesa0 libgl1-mesa-dri
+
+# Option B: GPU EGL user-space loader. The matching vendor driver must already work.
+# sudo apt install libegl1 libgl1 libopengl0
+```
+
+Create a Python 3.11 environment. If `python3.11` or its `venv` module is not available, install `uv` and use `uv venv --python 3.11 --seed .venv` in place of the `python3.11 -m venv` command. This does not change the system Python. [Install uv](https://docs.astral.sh/uv/getting-started/installation/) · [Python environments with uv](https://docs.astral.sh/uv/pip/environments/)
 
 ```bash
 git clone https://github.com/GuanyuCai-SJTU/Huscale.git
 cd Huscale
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install torch==2.11.0+cpu --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
+python -m pip check
 python -m scripts.check_runtime --for editor
 ```
+
+Install PyTorch from the CPU wheel index before installing the rest of the pinned dependencies from PyPI. Do not mix `onnxruntime` and `onnxruntime-gpu` in the same environment. [PyTorch CPU wheels](https://pytorch.org/get-started/previous-versions/)
+
+### Add the navigation planner and verify the runtime
 
 Download NVIDIA's [GEAR-SONIC kinematic planner](https://huggingface.co/nvidia/GEAR-SONIC/blob/7980b819ef25e35590be2e60b9354544399a072b/planner_sonic.onnx). It generates the walking reference. It is not the low-level controller that executes the rollout. The 774 MB planner is not stored in this repository. You can instead point `--planner` at an existing copy.
 
@@ -27,9 +58,10 @@ curl --fail --location \
   --output models/sonic/planner_sonic.onnx
 echo '39b553e197f62f077975ba38512bc04781a3fc37c2af7c6756e04629f760edea  models/sonic/planner_sonic.onnx' | sha256sum -c -
 python collect.py --check-tracker
+python -m scripts.check_runtime --for collect
 ```
 
-Use `python -m scripts.check_runtime --for all` for separate editor, tracker, collection, RGB and preview results. The [hardware and troubleshooting guide](docs/troubleshooting.md) covers CPU-only hosts, GPU EGL, desktop graphics, Linux libraries, and each diagnostic code.
+For rendering, run `python -m scripts.check_runtime --for replay --cpu-render` or `python -m scripts.check_runtime --for replay --gl egl`. These test a real MuJoCo frame and a real MP4 encode. `imageio-ffmpeg` provides the encoder by default. Use `python -m scripts.check_runtime --for all` for separate results for each component. The [hardware and troubleshooting guide](docs/troubleshooting.md) covers graphics drivers, Linux libraries, and diagnostic codes.
 
 ## Calibrate in Viser
 
