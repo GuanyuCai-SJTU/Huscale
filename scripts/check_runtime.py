@@ -22,16 +22,16 @@ PLANNER = ROOT / 'models/sonic/planner_sonic.onnx'
 PLANNER_SHA = '39b553e197f62f077975ba38512bc04781a3fc37c2af7c6756e04629f760edea'
 BACKENDS = ('auto', 'egl', 'egl-software', 'osmesa', 'glfw')
 PROFILES = ('editor', 'tracker', 'collect', 'rgb', 'replay', 'preview')
+_SIMULATION_MODULES = ('mujoco', 'numpy', 'scipy', 'torch', 'onnxruntime', 'omegaconf', 'hydra',
+                       'yaml', 'joblib', 'loguru', 'lxml.etree', 'trimesh', 'easydict', 'rich', 'stl', 'termcolor')
 MODULES = {
-    'editor': ('mujoco', 'numpy', 'scipy', 'viser', 'yaml', 'trimesh', 'torch'),
-    'compile': ('mujoco', 'numpy', 'scipy', 'yaml', 'trimesh', 'torch', 'omegaconf'),
+    'editor': ('mujoco', 'numpy', 'scipy', 'viser', 'yaml', 'trimesh', 'torch', 'joblib'),
+    'compile': ('mujoco', 'numpy', 'scipy', 'yaml', 'trimesh', 'torch', 'omegaconf', 'joblib'),
     'tracker': ('numpy', 'onnxruntime', 'omegaconf'),
-    'collect': ('mujoco', 'numpy', 'scipy', 'torch', 'onnxruntime', 'omegaconf', 'hydra',
-                'yaml', 'joblib', 'loguru', 'lxml.etree', 'trimesh'),
+    'collect': _SIMULATION_MODULES,
     'rgb': ('mujoco', 'numpy'),
     'replay': ('mujoco', 'numpy', 'imageio', 'PIL'),
-    'preview': ('mujoco', 'numpy', 'scipy', 'torch', 'onnxruntime', 'omegaconf', 'hydra',
-                'yaml', 'joblib', 'loguru', 'lxml.etree', 'trimesh'),
+    'preview': _SIMULATION_MODULES,
 }
 DOC = 'docs/troubleshooting.md'
 
@@ -258,7 +258,7 @@ def check_base(profile, *, planner=PLANNER, output=None, verify_planner=True, en
             packages['tracker_probe'] = tracker
             if not tracker['ok']:
                 issues.append(Issue('HS_TRACKER', 'The bundled tracker did not complete a CPU inference.',
-                                    'Run collect.py --check-tracker and verify the model and CPU wheels.', tracker.get('detail', '')))
+                                    'Restore the model and adjacent files from the same commit, and verify the CPU wheels.', tracker.get('detail', '')))
     filesystem = None
     if output is not None:
         try:
