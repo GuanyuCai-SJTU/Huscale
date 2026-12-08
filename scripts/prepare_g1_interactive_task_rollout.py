@@ -96,8 +96,19 @@ def write_runtime_scene_metadata_with_object_aliases(
             continue
         position = [float(value) for value in frame["position"]]
         quaternion = [float(value) for value in frame["quaternion_wxyz"]]
+        body = frame.get("mjcf_body_name")
+        concrete = [item for item in existing_records.values()
+                    if body and (item.get("body_name") or item.get("mjcf_body_name")) == body]
+        source_record = existing_records.get(body) if body else None
+        if not source_record or (source_record.get("body_name") or source_record.get("mjcf_body_name")) != body:
+            source_record = concrete[0] if len(concrete) == 1 else {}
+        # An alias for the same physical body can carry its acceptance geometry,
+        # but must never create a second planning obstacle or guess missing bounds.
+        acceptance_geometry = {key: copy.deepcopy(source_record[key])
+                               for key in ("local_bounds", "containment") if key in source_record}
         objects.append(
             {
+                **acceptance_geometry,
                 "name": name,
                 "type": str(frame.get("object_type", "semantic_object")),
                 "pose": {

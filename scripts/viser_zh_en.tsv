@@ -275,6 +275,7 @@ IK 段起点自动继承上一段终态。这里编辑每个 Phase 的结束姿�
 物理预览需要 Linux 和 Bash。可保存草稿后在 Linux 上运行。	Physics preview requires Linux and Bash. Save the draft and open it in a Linux checkout.
 缺少 SONIC 导航模型：	Missing SONIC navigation model: 
 瓶子抓取	Bottle grasp
+自定义瓶子抓取	Custom bottle grasp
 箱内放置	Box placement
 物体：	Object: 
 模板状态：	Template status: 

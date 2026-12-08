@@ -1,6 +1,6 @@
 # Hardware, Linux dependencies, and diagnostics
 
-[简体中文](troubleshooting.zh-CN.md) · [Return to README](../README.md)
+[简体中文](troubleshooting.zh-CN.md) · [Release guide](release-guide.md) · [Project overview](../README.md)
 
 ## Check the operation you want to run
 
@@ -66,6 +66,7 @@ MUJOCO_EGL_DEVICE_ID=0 python -m scripts.render_g1_replay \
 | `HS_PORT`, `HS_OUTPUT` | Choose another Viser port or a new writable output folder. Check quotas, not just filesystem free space. Existing collections are not overwritten. |
 | `HS_INPUT`, `HS_REPLAY` | Keep `actual_replay.npz` and its matching `.mjb` together. Use the same MuJoCo version that created the `.mjb`. Manifests point at actual attempt directories. Restore their referenced paths after moving data. If preview wrote the replay but no MP4, use the Viser replay slider or re-render locally. |
 | `HS_PREVIEW_RUN`, `HS_COLLECT_RUN` | Read `physics_preview.log`, `batch_manifest.json` and the attempt logs. If the process completed but grasp/contact acceptance failed, inspect the physics result. That is distinct from a hardware or dependency failure. |
+| `HS_COMPOSE` | Check the scene paths, object names, published binding IDs, and template preconditions. See the [custom-skill walkthrough](custom-skills.md). |
 
 The probe creates a small context and a small video. It cannot predict memory needs at your requested resolution or worker count. If a larger run fails, try one worker, a smaller frame size, or separate physics and rendering. See [MuJoCo rendering](https://mujoco.readthedocs.io/en/latest/programming/rendering.html) and the [NVIDIA container graphics capability reference](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/docker-specialized.html#driver-capabilities).
 

@@ -949,12 +949,11 @@ def _worker_env(
         source = _read_json(Path(job.source))
         context = source.get("execution_context", {})
         task_id = context.get("stag_randomization", {}).get("task_id", context.get("task_id"))
-        if task_id not in pitches:
-            raise ValueError(f"No calibrated SONIC pitch for {task_id!r}")
-        pitch = float(pitches[task_id])
-        if not math.isfinite(pitch) or not 0.0 <= pitch <= 15.0:
-            raise ValueError("Invalid calibrated SONIC pitch")
-        env["G1_REFERENCE_TORSO_PITCH_DEG"] = str(pitch)
+        if task_id in pitches:
+            pitch = float(pitches[task_id])
+            if not math.isfinite(pitch) or not 0.0 <= pitch <= 15.0:
+                raise ValueError("Invalid calibrated SONIC pitch")
+            env["G1_REFERENCE_TORSO_PITCH_DEG"] = str(pitch)
     if job.gpu is not None:
         env["CUDA_VISIBLE_DEVICES"] = str(job.gpu)
         # EGL enumerates physical devices independently from CUDA visibility.
