@@ -2,21 +2,22 @@
 
 [项目简介](../README.zh-CN.md) · [English](release-guide.md) · [自定义原子技能](custom-skills.zh-CN.md) · [报错排查](troubleshooting.zh-CN.md)
 
-本仓库包含 Viser 六点标定、MuJoCo 物理采集和本地回放、RGB 导出。唯一随仓库发布的模型是已验证的底层推理权重 `models/tracker/model_14490.onnx`。不包含底层训练代码、其他权重、上层 VLA 模型或训练代码，也不包含已采集的数据和真机部署链路。
+使用 Viser 编辑六点跟踪参考，搭配已验证的 **14490 全身 Tracker** 在 MuJoCo 中进行物理采集，随后在本地回放和导出 RGB。
 
 | [01 · Viser 标定](#在-viser-中标定) | [02 · 物理采集](#采集回放与导出) | [03 · 本地渲染](#采集回放与导出) |
 | :---: | :---: | :---: |
 | ![HuScale 标定示例](media/workflow-calibration.webp) | ![HuScale 仿真采集示例](media/workflow-simulation.webp) | ![第三人称画面与同步头部视角](media/mujoco-rollout-and-rgb.webp) |
-| CPU · 编辑不需要规划器 | CPU · 需 SONIC · 不要求图形后端 | NVIDIA EGL 或 Mesa 软件渲染 |
+| CPU · 编辑不需要规划器 | CPU 或 CUDA 批量 IK · 无需图形后端 | NVIDIA EGL 或 Mesa 软件渲染 |
 
 ## 推荐环境
 
-推荐使用 **Ubuntu 24.04 LTS x86-64、Conda（Python 3.11）和 Bash**。发布版固定 MuJoCo **3.8.1**、CPU ONNX Runtime **1.26.0** 和 Viser **1.1.1**，PyTorch 安装 **2.11.0 CPU 版**。导航、IK、MuJoCo 物理和底层推理都使用 CPU，即使用 GPU 渲染也不需要 CUDA Toolkit，只需要可用的 OpenGL/EGL 驱动。Windows 用户可在 WSL2 或远端 Linux 运行完整流程，用本机浏览器打开 Viser。
+推荐使用 **Ubuntu 24.04 LTS x86-64、Conda（Python 3.11）和 Bash**。发布版固定 MuJoCo **3.8.1**、CPU ONNX Runtime **1.26.0** 和 Viser **1.1.1**。无论用 CUDA IK 还是 GPU 渲染，PyTorch 都可安装 **2.11.0 CPU 版**。导航、MuJoCo 物理和底层推理仍走 CPU，CUDA IK 需要 Warp 和兼容的 NVIDIA 驱动，GPU 渲染则单独使用 EGL。Windows 用户可在 WSL2 或远端 Linux 运行完整流程，用本机浏览器打开 Viser。
 
 | 使用场景 | 建议配置 |
 | --- | --- |
 | Viser 标定与 IK 预览 | 仅 CPU。运行 `--for editor` 检查环境，不需要 SONIC 或服务端 OpenGL。 |
-| 不带 RGB 的物理采集 | 仅 CPU，下载固定版本 SONIC。先用 `--workers 1`，根据实测内存和吞吐调并发。 |
+| 不带 RGB 的物理采集 | 默认 CPU，下载固定版本 SONIC，从 `--workers 1` 开始。 |
+| CUDA IK 并行采集 | 可用的 NVIDIA CUDA 设备与[可选 Warp 依赖](../requirements-cuda-ik.txt)。从每卡两个 worker 开始，按实测吞吐调整。 |
 | 无 GPU 的 RGB 或 MP4 导出 | 安装 Mesa OSMesa 或 Mesa 软件 EGL，使用 `--cpu-render`。先跑一个渲染进程。 |
 | 经常导出 RGB 或 MP4 | 先用一张通过 `--for replay --gl egl` 检查的 GPU，Python 依赖仍用 CPU 版。 |
 
@@ -135,6 +136,22 @@ python -m scripts.augment_g1_rollout_ego_rgb_from_replay \
 ```
 
 每次采集选新的输出目录。回放需要把 `actual_replay.npz` 和对应 `.mjb` 保存在同一尝试目录。离线 RGB 导出会原地更新已记录的 rollout NPZ 和元数据，若要保留未附 RGB 的原始版本，请先复制。成功样本看 `batch_attempt.json` 中的 `verified_success`，有回放不代表验收通过。
+
+### CUDA IK
+
+在同一个 Conda 环境安装 Warp。用 `--gpus` 指定 `nvidia-smi` 显示的物理卡号，例如 `--gpus 0,1`。不指定时自动选择一张当前可见的 GPU。
+
+```bash
+conda activate huscale
+python -m pip install -r requirements-cuda-ik.txt
+python -m scripts.check_runtime --for collect --ik-backend cuda --gpus 0
+python collect.py --task all --ik-backend cuda --gpus 0 \
+  --workers-per-gpu 2 --attempts 2 --output runs/cuda-ik
+```
+
+GPU 批量执行密集 IK 雅可比的有限差分正运动学计算。优化器、MuJoCo 仿真、SONIC 和 Tracker 推理仍走 CPU。建议从每卡两个 worker 开始，以每分钟完成的轨迹数调并发。批量采集时可先录物理轨迹，再离线渲染 RGB。
+
+CUDA 模式会先在每张指定卡上运行真实的 Warp 内核，失败会报告 `HS_IK_CUDA`。无 GPU 时用 `--ik-backend cpu --workers 2`。尝试记录里每个完成的 IK 段都有 `gpu_jacobian_batch_count`。同一个种子下，CPU 和 CUDA 走出的接触轨迹不保证相同，大规模采集前应先在目标场景核对物理验收结果。
 
 渲染命令可加 `--cpu-render` 强制软件渲染，或加 `--gl egl` 要求使用 EGL。采集不加 `--ego-rgb` 时始终禁用 OpenGL。可先跑 `python -m scripts.check_runtime --for replay --cpu-render` 验证本机后端。
 

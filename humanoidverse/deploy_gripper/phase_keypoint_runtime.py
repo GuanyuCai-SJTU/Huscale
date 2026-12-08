@@ -2105,7 +2105,13 @@ def plan_phase_keypoint_motion(
     )
     dense_project.pop("solution", None)
     dense_started = time.perf_counter()
-    dense_solution = solve_project_keyframes(dense_project)
+    dense_backend = os.environ.get("G1_PHASE_DENSE_IK_RESIDUAL_BACKEND")
+    dense_solution = (
+        solve_project_keyframes(dense_project, residual_backend=dense_backend)
+        if dense_backend is not None else solve_project_keyframes(dense_project)
+    )
+    gpu_batches = sum(int(item.get("gpu_jacobian_batch_count", 0))
+                      for item in dense_solution["records"])
     dense_solve_s = time.perf_counter() - dense_started
     # Runtime diagnostics and any downstream acceptance logic must describe
     # the endpoint actually written to MotionLib, not the earlier coarse
@@ -2345,10 +2351,11 @@ def plan_phase_keypoint_motion(
                     ]
                 )
             ),
-            "ik_backend": (
+            "ik_backend": "scipy_cpu:warp_cuda_batched_jacobian" if gpu_batches else (
                 "scipy_least_squares_cpu:"
                 + str(dense_project["solver"]["jacobian_mode"])
             ),
+            "gpu_jacobian_batch_count": gpu_batches,
         },
         "reference_switch_contract": {
             "passed": True,

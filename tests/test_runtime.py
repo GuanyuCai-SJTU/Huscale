@@ -7,9 +7,11 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts import check_runtime as runtime
+from collect import runtime_env
 
 
 class CompatibilityTests(unittest.TestCase):
@@ -91,6 +93,48 @@ class CompatibilityTests(unittest.TestCase):
             self.assertIn('timed out', runtime.child_probe('gl', timeout=15)['detail'])
         with patch.object(subprocess, 'run', return_value=subprocess.CompletedProcess([], -11, '', '')):
             self.assertIn('code -11', runtime.child_probe('gl')['detail'])
+
+    def test_gpu_probe_keeps_job_visibility_and_uses_the_checked_uuid(self):
+        env = {'CUDA_VISIBLE_DEVICES': 'GPU-second', 'WARP_CACHE_PATH': 'cache'}
+        inventory = SimpleNamespace(stdout='0, GPU-first\n1, GPU-second\n')
+        with patch.object(subprocess, 'run', return_value=inventory):
+            with patch.object(runtime, 'child_probe', side_effect=[
+                {'ok': True, 'devices': ['GPU-second']},
+                {'ok': True, 'uuid': 'GPU-second'},
+            ]) as probe:
+                self.assertEqual(list(runtime.check_cuda_ik(env=env)), ['1'])
+                self.assertEqual(probe.call_args.args, ('warp_fk', ('GPU-second',)))
+                self.assertEqual(probe.call_args.kwargs['env']['CUDA_VISIBLE_DEVICES'], 'GPU-second')
+            with patch.object(runtime, 'child_probe', return_value={'ok': True, 'devices': ['GPU-second']}) as probe:
+                with self.assertRaisesRegex(runtime.RuntimeCheckError, r'\[HS_IK_CUDA\].*'):
+                    runtime.check_cuda_ik('0,1', env)
+                self.assertEqual(probe.call_count, 1)
+
+    def test_gpu_probe_reports_missing_warp_and_failed_kernel(self):
+        with patch.object(runtime, 'child_probe', return_value={'ok': False, 'detail': 'No module named warp'}):
+            with self.assertRaises(runtime.RuntimeCheckError) as ctx:
+                runtime.check_cuda_ik(env={})
+        self.assertEqual(ctx.exception.issue.code, 'HS_IK_CUDA')
+        self.assertIn('No module named warp', ctx.exception.issue.detail)
+        with patch.object(subprocess, 'run', return_value=SimpleNamespace(stdout='0, GPU-one\n')):
+            with patch.object(runtime, 'child_probe', side_effect=[
+                {'ok': True, 'devices': ['GPU-one']},
+                {'ok': False, 'detail': 'kernel failed to compile'},
+            ]):
+                with self.assertRaises(runtime.RuntimeCheckError) as ctx:
+                    runtime.check_cuda_ik('0', env={})
+        self.assertEqual(ctx.exception.issue.code, 'HS_IK_CUDA')
+        self.assertIn('kernel failed to compile', ctx.exception.issue.detail)
+
+    def test_public_cuda_only_changes_the_dense_ik_backend(self):
+        env = {'MUJOCO_GL': 'disable', 'G1_IK_RESIDUAL_BACKEND': 'old', 'HUSCALE_BATCH_CUDA_UUIDS': 'old'}
+        cpu = runtime_env(Path('planner'), Path('scratch'), env)
+        cuda = runtime_env(Path('planner'), Path('scratch'), env, {'3': {'uuid': 'GPU-one'}})
+        self.assertEqual(cpu['G1_IK_RESIDUAL_BACKEND'], cuda['G1_IK_RESIDUAL_BACKEND'])
+        self.assertEqual(cuda['G1_PHASE_DENSE_IK_RESIDUAL_BACKEND'], 'gpu_batched_jacobian')
+        self.assertEqual(cuda['MUJOCO_GL'], 'disable')
+        self.assertNotIn('G1_PHASE_DENSE_IK_RESIDUAL_BACKEND', cpu)
+        self.assertNotIn('HUSCALE_BATCH_CUDA_UUIDS', cpu)
 
     def test_cli_help_does_not_require_a_gpu_or_ml_imports(self):
         for script in ('collect.py', 'calibrate.py', 'scripts/render_g1_replay.py',

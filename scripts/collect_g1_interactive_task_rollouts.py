@@ -560,6 +560,7 @@ def _phase_planning_evidence(output_dir: Path) -> dict[str, Any]:
                     "dense_ik_mean_residual_evaluations"
                 ),
                 "ik_backend": performance.get("ik_backend"),
+                "gpu_jacobian_batch_count": performance.get("gpu_jacobian_batch_count", 0),
             }
         )
     planning_seconds = sum(
@@ -955,11 +956,13 @@ def _worker_env(
                 raise ValueError("Invalid calibrated SONIC pitch")
             env["G1_REFERENCE_TORSO_PITCH_DEG"] = str(pitch)
     if job.gpu is not None:
-        env["CUDA_VISIBLE_DEVICES"] = str(job.gpu)
-        # EGL enumerates physical devices independently from CUDA visibility.
-        env["MUJOCO_EGL_DEVICE_ID"] = str(job.gpu)
-        env["MUJOCO_GL"] = "egl"
-        env["PYOPENGL_PLATFORM"] = "egl"
+        gpu_uuids = json.loads(env.get("HUSCALE_BATCH_CUDA_UUIDS", "{}"))
+        env["CUDA_VISIBLE_DEVICES"] = gpu_uuids[str(job.gpu)] if gpu_uuids else str(job.gpu)
+        if not gpu_uuids:
+            # Legacy caller. The release launcher checks and selects GL separately.
+            env["MUJOCO_EGL_DEVICE_ID"] = str(job.gpu)
+            env["MUJOCO_GL"] = "egl"
+            env["PYOPENGL_PLATFORM"] = "egl"
     elif not render_video and not capture_ego_rgb:
         # A physics-only rollout does not need a GL backend.  Forcing EGL here
         # makes an otherwise CPU-only MuJoCo run fail on hosts without an EGL
@@ -1458,6 +1461,7 @@ def main() -> int:
         "numexpr_threads_per_worker": 1,
         "dense_ik_jacobian_mode": args.dense_ik_jacobian_mode,
         "ik_residual_backend": os.environ.get("G1_IK_RESIDUAL_BACKEND", "full_forward"),
+        "dense_ik_residual_backend": os.environ.get("G1_PHASE_DENSE_IK_RESIDUAL_BACKEND"),
         "requested_gpus": args.gpus,
         "auto_gpu_min_free_mib": int(args.auto_gpu_min_free_mib),
         "assigned_gpus": gpus,
@@ -1472,14 +1476,21 @@ def main() -> int:
         "render_provider": (
             "MuJoCo EGL GPU"
             if (args.render == "all" or args.capture_ego_rgb) and gpus
+            and not os.environ.get("HUSCALE_BATCH_CUDA_UUIDS")
+            else os.environ.get("MUJOCO_GL", "disabled_or_default")
+            if (args.render == "all" or args.capture_ego_rgb)
             else "disabled_or_default"
         ),
         "gpu_workloads": [
             workload
             for workload, enabled in (
                 ("sonic_onnx", sonic_provider == "cuda"),
-                ("ego_rgb_egl", bool(args.capture_ego_rgb) and bool(gpus)),
-                ("offline_video_egl", args.render == "all" and bool(gpus)),
+                ("dense_ik_jacobian", os.environ.get("G1_PHASE_DENSE_IK_RESIDUAL_BACKEND")
+                 == "gpu_batched_jacobian" and bool(gpus)),
+                ("ego_rgb_egl", bool(args.capture_ego_rgb) and bool(gpus)
+                 and not os.environ.get("HUSCALE_BATCH_CUDA_UUIDS")),
+                ("offline_video_egl", args.render == "all" and bool(gpus)
+                 and not os.environ.get("HUSCALE_BATCH_CUDA_UUIDS")),
             )
             if enabled
         ],

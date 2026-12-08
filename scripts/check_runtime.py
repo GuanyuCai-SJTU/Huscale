@@ -100,7 +100,7 @@ def apply_render_env(env):
 
 
 def child_probe(kind, args=(), env=None, timeout=25):
-    program = [sys.executable, str(Path(__file__).resolve()), '_probe', kind, *args]
+    program = [sys.executable, '-m', 'scripts.check_runtime', '_probe', kind, *args]
     child_env = dict(os.environ if env is None else env)
     child_env.setdefault('OMP_NUM_THREADS', '1')
     child_env.setdefault('OPENBLAS_NUM_THREADS', '1')
@@ -116,6 +116,50 @@ def child_probe(kind, args=(), env=None, timeout=25):
             return json.loads(line[len('HUSCALE_PROBE '):])
     return {'ok': False, 'detail': (result.stderr or result.stdout).strip()[-2200:]
             or f'{kind} probe exited with code {result.returncode}'}
+
+
+def warp_cache_path(env):
+    return env.get('WARP_CACHE_PATH') or str(
+        Path(env.get('XDG_CACHE_HOME') or Path.home() / '.cache') / 'huscale' / 'warp'
+    )
+
+
+def check_cuda_ik(devices='auto', env=None):
+    """Map physical nvidia-smi indices to UUIDs without expanding CUDA visibility."""
+    env = dict(os.environ if env is None else env)
+    env['WARP_CACHE_PATH'] = warp_cache_path(env)
+    hint = ('Activate the huscale Conda environment, install requirements-cuda-ik.txt, '
+            'and check the NVIDIA driver and GPU visibility. Use --ik-backend cpu for CPU IK.')
+
+    def fail(detail):
+        raise RuntimeCheckError(Issue('HS_IK_CUDA', 'CUDA IK preflight failed.', hint, detail))
+
+    inventory = child_probe('warp_inventory', env=env, timeout=30)
+    if not inventory['ok']:
+        fail(inventory.get('detail', 'Warp could not enumerate CUDA devices.'))
+    visible = {uuid.lower() for uuid in inventory['devices']}
+    if not visible:
+        fail('Warp found no visible CUDA devices. Check CUDA_VISIBLE_DEVICES or your job allocation.')
+    try:
+        smi = subprocess.run(
+            ['nvidia-smi', '--query-gpu=index,uuid', '--format=csv,noheader'],
+            env=env, check=True, capture_output=True, text=True, timeout=10,
+        )
+        physical = dict(tuple(col.strip() for col in line.split(',')) for line in smi.stdout.splitlines() if line.strip())
+    except (OSError, subprocess.SubprocessError, ValueError) as error:
+        fail(f'nvidia-smi could not read physical GPU indices: {error}')
+    allowed = {key: uuid for key, uuid in physical.items() if uuid.lower() in visible}
+    selected = list(allowed)[:1] if devices == 'auto' else [part.strip() for part in devices.split(',')]
+    if not selected or len(set(selected)) != len(selected) or any(idx not in allowed for idx in selected):
+        fail(f'GPU selection {devices!r} must use distinct visible physical indices. Visible indices: {list(allowed)}.')
+    reports = {}
+    for index in selected:
+        uuid = allowed[index]
+        report = child_probe('warp_fk', (uuid,), env=dict(env, CUDA_VISIBLE_DEVICES=uuid), timeout=90)
+        if not report['ok']:
+            fail(f'GPU {index}: {report.get("detail", "Warp FK probe failed.")}')
+        reports[index] = report
+    return reports
 
 
 def is_software(renderer):
@@ -287,6 +331,12 @@ def report_render(report):
 
 
 def _probe(kind, args):
+    if kind == 'warp_inventory':
+        import warp as wp
+        return {'ok': True, 'devices': [device.uuid for device in wp.get_cuda_devices()]}
+    if kind == 'warp_fk':
+        from scripts.cuda_ik_smoke import run_probe
+        return run_probe(args[0])
     if kind == 'packages':
         found, errors = {}, {}
         for name in args:
@@ -360,8 +410,14 @@ def main(argv=None):
     parser.add_argument('--output-dir', type=Path)
     parser.add_argument('--gl', choices=BACKENDS)
     parser.add_argument('--cpu-render', action='store_true')
+    parser.add_argument('--ik-backend', choices=('cpu', 'cuda'), default='cpu')
+    parser.add_argument('--gpus', default=None, help='Physical indices for CUDA IK, or auto for one visible GPU')
     parser.add_argument('--json', action='store_true')
     options = parser.parse_args(argv)
+    if options.gpus is not None and options.ik_backend != 'cuda':
+        parser.error('--gpus requires --ik-backend cuda')
+    if options.ik_backend == 'cuda' and options.profile not in ('collect', 'all'):
+        parser.error('--ik-backend cuda is a collection check; use --for collect or --for all')
     profiles = PROFILES if options.profile == 'all' else (options.profile,)
     reports = {}
     render_report = None
@@ -369,6 +425,11 @@ def main(argv=None):
     for profile in profiles:
         report, issues = check_base(profile, planner=options.planner.expanduser().resolve(), output=options.output_dir)
         warnings = []
+        if profile == 'collect' and options.ik_backend == 'cuda' and not issues:
+            try:
+                report['cuda_ik'] = check_cuda_ik(options.gpus or 'auto')
+            except RuntimeCheckError as error:
+                issues.append(error.issue)
         if profile in ('preview', 'rgb', 'replay') and not issues:
             if render_report is None:
                 try:
@@ -397,6 +458,8 @@ def main(argv=None):
         print(f'{host["platform"]} | Python {host["python"]} ({host["executable"]})')
         for profile, report in reports.items():
             print(f'{profile}: {"ready" if report["ok"] else "unavailable"}')
+            for index, gpu in report.get('cuda_ik', {}).items():
+                print(f'  CUDA IK GPU {index}: {gpu["name"]} (Warp {gpu["warp"]})')
             if report.get('render', {}).get('ok'):
                 print(f'  {report["render"]["backend"]}: {report["render"]["renderer"]}')
             for severity in ('issues', 'warnings'):

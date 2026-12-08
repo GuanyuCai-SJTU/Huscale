@@ -2,21 +2,22 @@
 
 [Project overview](../README.md) · [简体中文](release-guide.zh-CN.md) · [Custom skills](custom-skills.md) · [Troubleshooting](troubleshooting.md)
 
-Use the Viser calibration interface to edit six-keypoint manipulation references, collect physical rollouts in MuJoCo, and render or export them locally. The only bundled weight is the verified, inference-only **14490 low-level tracker**. This release does not contain tracker training code, any upper-level VLA model or training code, real-robot deployment instructions, or a pre-collected dataset.
+Use the Viser calibration interface to edit six-keypoint manipulation references, collect physical rollouts in MuJoCo with the verified **14490 whole-body tracker**, and render or export them locally.
 
 | [01 · Calibrate in Viser](#calibrate-in-viser) | [02 · Collect physics](#collect-episodes) | [03 · Render locally](#render-and-export-in-local-mujoco) |
 | :---: | :---: | :---: |
 | ![HuScale skill calibration example](media/workflow-calibration.webp) | ![HuScale simulation collection example](media/workflow-simulation.webp) | ![Third-person replay and synchronized head-camera view](media/mujoco-rollout-and-rgb.webp) |
-| CPU · No planner needed to edit | CPU · SONIC planner · No graphics required | NVIDIA EGL or Mesa software rendering |
+| CPU · No planner needed to edit | CPU or CUDA-batched IK · No graphics required | NVIDIA EGL or Mesa software rendering |
 
 ## Recommended environment
 
-Use **Ubuntu 24.04 LTS x86-64, Conda with Python 3.11, and Bash**. The release pins MuJoCo **3.8.1**, CPU ONNX Runtime **1.26.0**, and Viser **1.1.1**. Install CPU PyTorch **2.11.0** even if you use a GPU for rendering. Navigation, IK, MuJoCo physics and tracker inference run on the CPU. The GPU path needs an OpenGL/EGL driver, not a CUDA toolkit. The browser can run on a different machine. For the full pipeline from a Windows laptop, use WSL2 or a Linux host and open Viser in your local browser.
+Use **Ubuntu 24.04 LTS x86-64, Conda with Python 3.11, and Bash**. The release pins MuJoCo **3.8.1**, CPU ONNX Runtime **1.26.0**, and Viser **1.1.1**. The CPU PyTorch **2.11.0** wheel also works with CUDA IK and EGL rendering. Navigation, MuJoCo physics and tracker inference run on the CPU. CUDA IK uses Warp and a compatible NVIDIA driver. Hardware rendering uses EGL, independently of the IK backend. For the full pipeline from a Windows laptop, use WSL2 or a Linux host and open Viser in your local browser.
 
 | Workload | Recommended starting configuration |
 | --- | --- |
 | Viser editing and IK preview | CPU only. Use `--for editor` to check the Python environment. Neither SONIC nor a server-side OpenGL context is required. |
-| Physical collection without RGB | CPU only. Start with `--workers 1`, then increase based on RAM and measured throughput. Download the pinned SONIC planner before running. |
+| Physical collection without RGB | CPU by default. Start with `--workers 1` and download the pinned SONIC planner before running. |
+| Parallel collection with CUDA IK | NVIDIA CUDA device and the [optional Warp dependency](../requirements-cuda-ik.txt). Start at two workers per GPU and tune to measured throughput. |
 | Offline RGB or MP4 on a CPU-only machine | Install Mesa OSMesa or Mesa software EGL and pass `--cpu-render`. Start with one render process. |
 | Repeated RGB or MP4 rendering | Start with one GPU whose EGL driver passes `--for replay --gl egl`. Keep the Python packages on the CPU configuration. |
 
@@ -137,6 +138,22 @@ python collect.py --target /path/to/generated_task.json --output runs/custom
 Choose a fresh `--output` for each run. Use `--attempts N` for multiple attempts per export. `--seed` overrides the bundled seeds for a new run. For different scene layouts, pass a calibrated task export with its MJCF, metadata, and assets using `--target`. The bundled JSON and MJCF files are input templates, not pre-recorded motion or simulated results.
 
 Each attempt is under `OUTPUT/physics/<task>/attempt_*`. `actual_replay.npz` stores executed simulator states. The NPZ and JSON files in `rollout/` store the synchronized state and reference data at the 50 Hz control rate and include `image_ego_view` when RGB is enabled. `batch_attempt.json` records completion and physical acceptance. Use the `verified_success` attempts for a success-only collection. A saved replay alone does not establish task success.
+
+### Parallel collection with CUDA IK
+
+Install Warp in the same Conda environment and specify the physical GPU indices shown by `nvidia-smi`. Omit `--gpus` to use one visible device automatically. Use `--gpus 0,1` to use two visible devices.
+
+```bash
+conda activate huscale
+python -m pip install -r requirements-cuda-ik.txt
+python -m scripts.check_runtime --for collect --ik-backend cuda --gpus 0
+python collect.py --task all --ik-backend cuda --gpus 0 \
+  --workers-per-gpu 2 --attempts 2 --output runs/cuda-ik
+```
+
+The repeated finite-difference forward-kinematics evaluations for the dense IK Jacobian are batched on CUDA. SciPy handles the optimizer. MuJoCo simulation, SONIC and tracker inference still run on the CPU. Start with two workers per GPU and compare completed rollouts per minute before raising concurrency. For higher throughput, collect physics first and render RGB afterward.
+
+CUDA mode checks the actual Warp kernel on each selected GPU and fails with `HS_IK_CUDA` if it cannot run. Use `--ik-backend cpu --workers 2` to collect without CUDA. The attempt manifest records `gpu_jacobian_batch_count` for each completed IK phase. CPU and CUDA do not guarantee identical contact-rich trajectories for a fixed seed. Compare physical acceptance on your scenes before scaling a run.
 
 ## Render and export in local MuJoCo
 

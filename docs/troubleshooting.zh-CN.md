@@ -17,7 +17,7 @@ python -m scripts.check_runtime --for all --json > runtime_report.json
 | --- | --- |
 | `editor` | 导入 Viser／IK 依赖，用小模型走一步 MuJoCo 物理，不创建 GL 上下文。不需要 GPU、SONIC、显示器或 FFmpeg。正常启动另检查端口和工作区。 |
 | `tracker` | 用 ONNX Runtime 的 CPU provider 真实推理一次，验证输出为有限的 `[1,23]`。`python collect.py --check-tracker` 另核验摘要、ABI 和时序。 |
-| `collect` | 检查 Linux 命令、SONIC 文件哈希、CPU tracker 和原生库。不需要 OpenGL。 |
+| `collect` | 检查 Linux 命令、SONIC 文件哈希、CPU Tracker 和原生库。加 `--ik-backend cuda` 可在指定卡上验证 Warp 内核。不需要 OpenGL。 |
 | `rgb` | 实际渲染并读回一帧测试 RGB。只导无损 NPZ 时不要求 FFmpeg。 |
 | `replay` | 测试真实 RGB 帧，再用 `libx264` 编码一帧 MP4。 |
 | `preview` | 检查物理链路。如果缺显示后端或编码器，只给警告，仍可保留状态回放。 |
@@ -26,7 +26,7 @@ python -m scripts.check_runtime --for all --json > runtime_report.json
 
 ## 按硬件选择运行方式
 
-**本仓库的物理仿真和 ONNX 推理都在 CPU 上运行。** GPU 只影响渲染；`nvidia-smi` 正常不代表有可用的 EGL。自检会报告实际的 `GL_RENDERER`。
+**物理仿真和 ONNX 推理在 CPU 上运行。** CUDA 批量 IK 和 EGL 渲染是两条独立的 GPU 路径。渲染自检会报告实际的 `GL_RENDERER`。
 
 | 环境 | 建议用法 |
 | --- | --- |
@@ -55,6 +55,7 @@ MUJOCO_EGL_DEVICE_ID=0 python -m scripts.render_g1_replay \
 | `HS_NATIVE_IMPORT` 或 `lib*.so` 缺失 | 看 `detail` 点名的库。Debian／Ubuntu 常见对应项有 `libgomp1`、`libgl1` 和 `libegl1`。如果是 `GLIBC`／`GLIBCXX` 版本不匹配，应换兼容的发行版或环境，不要手工覆盖系统库。原生进程崩溃时也要查 wheel 的架构和 CPU 指令集。 |
 | `HS_PLATFORM`、`HS_SHELL` | 用 Linux 跑物理采集和预览。根据报告补 shell 工具。Debian／Ubuntu 下 `flock` 来自 `util-linux`，`tee`／`mktemp` 来自 `coreutils`，另需 `bash` 和 `mawk` 或 `gawk`。容器中也要在 `PATH` 可见。 |
 | `HS_ORT_CPU`、`HS_TRACKER` | 使用发布要求的 CPU `onnxruntime`，不要在同一环境混装 GPU 版和 CPU 版。执行 `python collect.py --check-tracker`，必要时从同一个提交恢复 ONNX、相邻配置和 ABI 文件。 |
+| `HS_IK_CUDA` | 激活 HuScale 的 Conda 环境并安装 `requirements-cuda-ik.txt`。确认选中的物理卡号在当前任务内可见，且 NVIDIA 驱动能运行 Warp 内核。如果提示内核缓存不可写，把 `WARP_CACHE_PATH` 指向可写目录。可用 `--for collect --ik-backend cuda` 复查，或用 `--ik-backend cpu` 走 CPU。 |
 | `HS_PLANNER_MISSING`、`HS_PLANNER_HASH` | 按 README 下载并校验固定版本 SONIC。通过 `--planner` 指定本地文件，独立预览入口可设置 `G1_SONIC_PLANNER_PATH`。这不影响单独打开 Viser 标定。 |
 | `HS_RENDER_OPTION` | 清理旧的 `MUJOCO_GL`／`HUSCALE_RENDER_BACKEND`，或显式加 `--gl auto`、`egl`、`osmesa`、`egl-software` 或 `glfw`。`--cpu-render` 不要与 `egl`／`glfw` 同时使用。 |
 | `HS_RENDER_BACKEND`，EGL 初始化失败或设备无效 | 在目标容器内跑诊断，核对 GPU 驱动和 EGL/OpenGL 库，清理无效 `MUJOCO_EGL_DEVICE_ID`。NVIDIA 容器即使能用 CUDA，也可能未挂载 graphics 库，启动时需包含 `graphics` capability。无 GPU 图形支持可换 `--cpu-render` 或先不采 RGB。 |

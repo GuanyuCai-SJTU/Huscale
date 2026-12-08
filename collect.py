@@ -60,10 +60,12 @@ def materialize(task: str, target: Path) -> Path:
     return target / "generated_task.json"
 
 
-def runtime_env(planner: Path, scratch: Path, render_env: dict[str, str]) -> dict[str, str]:
+def runtime_env(planner: Path, scratch: Path, render_env: dict[str, str],
+                cuda_ik: dict[str, dict] | None = None) -> dict[str, str]:
     # Do not inherit older experiment overrides from a training/authoring shell.
     blocked = ("G1_", "GROOT_", "CGY_", "STAG_", "MOTION_", "URCI_")
-    env = {k: v for k, v in render_env.items() if not k.startswith(blocked) and k != "PYTHONPATH"}
+    env = {k: v for k, v in render_env.items()
+           if not k.startswith(blocked) and k not in ("PYTHONPATH", "HUSCALE_BATCH_CUDA_UUIDS")}
     env.update(
         PATH=str(Path(sys.executable).absolute().parent) + os.pathsep + env.get("PATH", ""),
         PYTHONPATH=str(ROOT), PYTHONNOUSERSITE="1", PYTHONUTF8="1",
@@ -87,6 +89,13 @@ def runtime_env(planner: Path, scratch: Path, render_env: dict[str, str]) -> dic
         G1_SCENE_BUILD_SHORT_TMP_ROOT=str(scratch),
         G1_PREPARE_SLOT_DIR=str(scratch / "slots"),
     )
+    if cuda_ik:
+        env.update(
+            G1_PHASE_DENSE_IK_RESIDUAL_BACKEND="gpu_batched_jacobian",
+            G1_IK_GPU_DEVICE="cuda:0",
+            HUSCALE_BATCH_CUDA_UUIDS=json.dumps({index: report["uuid"] for index, report in cuda_ik.items()}),
+            WARP_CACHE_PATH=runtime.warp_cache_path(render_env),
+        )
     return env
 
 
@@ -98,7 +107,12 @@ def main() -> int:
     parser.add_argument("--output", type=Path, help="New run directory")
     parser.add_argument("--planner", type=Path, default=SONIC, help="Official SONIC planner ONNX")
     parser.add_argument("--check-tracker", action="store_true", help="Validate the bundled ONNX/runtime ABI and exit")
-    parser.add_argument("--workers", type=int, default=1)
+    worker_count = parser.add_mutually_exclusive_group()
+    worker_count.add_argument("--workers", type=int, help="Concurrent rollout attempts (CPU default: 1)")
+    worker_count.add_argument("--workers-per-gpu", type=int, help="Concurrent rollout slots per selected GPU (CUDA default: 2)")
+    parser.add_argument("--ik-backend", choices=("cpu", "cuda"), default="cpu",
+                        help="CPU or CUDA-batched dense IK Jacobian")
+    parser.add_argument("--gpus", help="Physical nvidia-smi indices, e.g. 0,1, or auto for one visible GPU")
     parser.add_argument("--attempts", type=int, default=1, help="Physical attempts per task export")
     parser.add_argument("--seed", type=int, help="Override bundled rollout seeds")
     parser.add_argument("--ego-rgb", action="store_true", help="Also capture synchronized 320x320 head-camera RGB")
@@ -121,20 +135,27 @@ def main() -> int:
         return 0
     if args.output is None:
         parser.error("--output is required for collection")
-    if min(args.workers, args.attempts, args.timeout) < 1:
-        parser.error("--workers, --attempts and --timeout must be positive")
+    counts = [x for x in (args.workers, args.workers_per_gpu, args.attempts, args.timeout) if x is not None]
+    if min(counts) < 1:
+        parser.error("--workers, --workers-per-gpu, --attempts and --timeout must be positive")
+    if args.ik_backend != "cuda" and (args.gpus is not None or args.workers_per_gpu is not None):
+        parser.error("--gpus and --workers-per-gpu require --ik-backend cuda")
     planner = args.planner.expanduser().resolve()
     out = args.output.expanduser().resolve()
     if out.exists():
         return runtime.report_error(runtime.Issue('HS_OUTPUT', f'Output already exists: {out}.', 'Choose a new --output directory.'))
     try:
         runtime.require_base('collect', planner=planner, output=out)
+        cuda_ik = runtime.check_cuda_ik(args.gpus or "auto") if args.ik_backend == "cuda" else {}
+        if cuda_ik:
+            print(f"[HuScale] Warp CUDA dense IK on GPU(s) {','.join(cuda_ik)}; MuJoCo and ONNX run on CPU.",
+                  file=sys.stderr, flush=True)
         if args.ego_rgb:
             selection_report, runtime_graphics_env = runtime.select_renderer(runtime.requested_backend(args.gl), cpu_only=args.cpu_render)
             runtime.report_render(selection_report)
         else:
             runtime_graphics_env = runtime.configure_env(os.environ.copy(), 'disable')
-            print('[HuScale] CPU physics and CPU ONNX; OpenGL disabled.', file=sys.stderr)
+            print(f'[HuScale] {"CUDA-batched" if cuda_ik else "CPU"} IK; OpenGL disabled.', file=sys.stderr)
         if args.target and not all(target.expanduser().is_file() for target in args.target):
             raise runtime.RuntimeCheckError(runtime.Issue('HS_INPUT', 'A --target file does not exist.', 'Use an existing calibration export JSON.'))
     except runtime.RuntimeCheckError as error:
@@ -153,11 +174,16 @@ def main() -> int:
         tasks = list(TASKS) if args.task == "all" else [args.task]
         targets = [materialize(task, out / "inputs" / task) for task in tasks]
         seeds = {str(path): TASKS[task]["seed"] for task, path in zip(tasks, targets)}
-    env = runtime_env(planner, scratch, runtime_graphics_env)
+    env = runtime_env(planner, scratch, runtime_graphics_env, cuda_ik)
+    gpu_args = ["--gpus", ",".join(cuda_ik), "--require-gpu"] if cuda_ik else ["--gpus", "none"]
+    if cuda_ik and args.workers is None:
+        worker_args = ["--workers-per-gpu", str(args.workers_per_gpu or 2)]
+    else:
+        worker_args = ["--workers", str(args.workers or 1)]
     cmd = [sys.executable, "-u", "-m", "scripts.collect_g1_interactive_task_rollouts_v2",
            *map(str, targets), "--checkpoint", str(TRACKER), "--planner", str(planner),
-           "--gpus", "none", "--sonic-provider", "cpu", "--python", sys.executable,
-           "--workers", str(args.workers), "--attempts", str(args.attempts),
+           *gpu_args, *worker_args, "--sonic-provider", "cpu", "--python", sys.executable,
+           "--attempts", str(args.attempts),
            "--output-root", str(out), "--batch-name", "physics", "--render", "none",
            "--timeout-s", str(args.timeout), "--cpu-threads-per-worker", "1", "--seed",
            str(args.seed if args.seed is not None else 17000)]

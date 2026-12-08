@@ -1,0 +1,2 @@
+# Optional. Install in the same HuScale Conda environment as requirements.txt.
+warp-lang==1.16.0

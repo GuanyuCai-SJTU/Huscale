@@ -1020,13 +1020,16 @@ def _ik_variable_velocity_map(
     return mapping
 
 
-def solve_project_keyframes(project: dict[str, Any]) -> dict[str, Any]:
+def solve_project_keyframes(
+    project: dict[str, Any], *, residual_backend: str | None = None,
+) -> dict[str, Any]:
     ensure_phase_schema(project)
     resolve_linked_keypoint_poses(project)
     scene_path = Path(project["scene"]["mjcf_path"]).expanduser().resolve()
     model = _load_mjcf_model(scene_path)
     data = mujoco.MjData(model)
-    residual_backend = os.environ.get("G1_IK_RESIDUAL_BACKEND", "full_forward")
+    if residual_backend is None:
+        residual_backend = os.environ.get("G1_IK_RESIDUAL_BACKEND", "full_forward")
     if residual_backend not in {
         "full_forward",
         "kinematics",
