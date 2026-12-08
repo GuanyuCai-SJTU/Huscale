@@ -38,6 +38,14 @@ class CompiledNavigation:
     departure_retreat_m: float = 0.0
     preserve_carried_upper_body: bool = False
     terminal_hold_s: float = 0.0
+    path_facing_only: bool = False
+
+
+def goal_heading_via_points(
+    target: Pose, points: tuple[tuple[float, float], ...],
+) -> tuple[tuple[float, float], ...]:
+    c, s = math.cos(target.yaw_rad), math.sin(target.yaw_rad)
+    return tuple((target.xyz[0] + c*x - s*y, target.xyz[1] + s*x + c*y) for x, y in points)
 
 
 @dataclass(frozen=True)
@@ -136,8 +144,16 @@ def compile_interaction(
         "right": str(current_terminal_reference.hands.get("right", "open")),
     }
     sonic_upper_body_active = False
+    overrides = interaction_call.navigation or {}
+    first_navigation = True
+    if overrides and not any(segment.navigation is not None for segment in template.sequence):
+        raise ValueError(f"Skill {template.template_id!r} has no navigation to override")
     for source_segment in template.sequence:
+        handoff = (source_segment.handoff_duration_s if interaction_call.handoff_duration_s is None
+                   else interaction_call.handoff_duration_s)
         if source_segment.segment_type == "sonic":
+            navigation_options = overrides if first_navigation else {}
+            first_navigation = False
             source_navigation = source_segment.navigation
             assert source_navigation is not None
             if source_navigation.preserve_carried_upper_body and (
@@ -177,18 +193,19 @@ def compile_interaction(
                 and source_segment.upper_body_reference is None
             )
             if (
-                needs_root_motion
+                needs_root_motion or navigation_options
                 or source_segment.upper_body_reference is not None
                 or clears_previous_upper_body_reference
             ):
                 compiled_navigation = CompiledNavigation(
                     target_root_pose=target_root,
                     target_object=target_object,
-                    required_via_points_xy_m=tuple(
-                        (target_root.xyz[0] + math.cos(target_root.yaw_rad)*x - math.sin(target_root.yaw_rad)*y,
-                         target_root.xyz[1] + math.sin(target_root.yaw_rad)*x + math.cos(target_root.yaw_rad)*y)
-                        for x, y in source_navigation.required_via_points_goal_heading_xy_m
+                    required_via_points_xy_m=goal_heading_via_points(
+                        target_root, navigation_options.get(
+                            "via_goal_heading_xy_m", source_navigation.required_via_points_goal_heading_xy_m
+                        )
                     ),
+                    nominal_speed_m_s=navigation_options.get("speed_m_s", 0.40),
                     terminal_xy_tolerance_m=source_navigation.terminal_xy_tolerance_m,
                     # Every semantic interaction navigates to the atomic
                     # skill's exact authored stance.  The shared connector may
@@ -209,9 +226,9 @@ def compile_interaction(
                         if source_segment.upper_body_reference is None
                         else source_segment.upper_body_reference.to_dict()
                     ),
-                    departure_retreat_m=source_navigation.departure_retreat_m,
+                    departure_retreat_m=navigation_options.get("departure_retreat_m", source_navigation.departure_retreat_m),
                     preserve_carried_upper_body=source_navigation.preserve_carried_upper_body,
-                    terminal_hold_s=source_navigation.terminal_hold_s,
+                    terminal_hold_s=navigation_options.get("terminal_hold_s", source_navigation.terminal_hold_s),
                 )
             if navigation is None and compiled_navigation is not None:
                 navigation = compiled_navigation
@@ -221,7 +238,7 @@ def compile_interaction(
                         segment_type="sonic",
                         name=source_segment.name,
                         navigation=compiled_navigation,
-                        handoff_duration_s=source_segment.handoff_duration_s,
+                        handoff_duration_s=handoff,
                     )
                 )
             sonic_upper_body_active = source_segment.upper_body_reference is not None
@@ -275,7 +292,7 @@ def compile_interaction(
                 name=phase.name,
                 phase_type=phase.phase_type,
                 duration_s=phase.duration_s,
-                hands=phase_hands,
+                hands={side: str(phase.hands.get(side, "hold")) for side in ("left", "right")},
                 targets=targets,
                 runtime_compensation=phase.runtime_compensation,
                 runtime_compensation_keypoints=(
@@ -311,7 +328,7 @@ def compile_interaction(
                 segment_type="ik",
                 name=source_segment.name,
                 phases=tuple(segment_phases),
-                handoff_duration_s=source_segment.handoff_duration_s,
+                handoff_duration_s=handoff,
             )
         )
 

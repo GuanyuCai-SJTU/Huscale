@@ -72,36 +72,20 @@ python -m scripts.check_runtime --for collect
 ## 在 Viser 中标定
 
 ```bash
-# 全任务 IK 编排，默认打开任务 2。
-python calibrate.py --task task2 --lang zh
-
-# 对物体标定抓取和放置动作。
-python calibrate.py --mode binding --task task2 --port 10089 --lang zh
+python calibrate.py --workdir runs/project --skill grasp_bottle_right --lang zh
 ```
 
-在浏览器打开 `http://127.0.0.1:10088` 进入任务编排器，或打开 `http://127.0.0.1:10089` 进入绑定工作台。顶部的 **Language / 语言** 可随时切换，不会清除草稿，也不会翻译自定义名称。远端 Linux 上运行时，用 `ssh -N -L 10088:127.0.0.1:10088 -L 10089:127.0.0.1:10089 user@host` 转发所需端口，再打开同样的本机地址。草稿和场景副本写在 `runs/calibration`，可用 `--workdir runs/my_calibration` 分开存放。
+打开 `http://127.0.0.1:10088`。用**工作区切换**选择七个技能之一，顶部 **Language / 语言** 可即时切换而不清除草稿。自定义名称不翻译。远端可以先用 `ssh -N -L 10088:127.0.0.1:10088 user@host` 转发端口。
 
-[![发布版中文 Viser 实屏，左侧为机器人和场景，右侧为语言、工作区和动作段控件](media/viser-binding-zh.webp)](media/viser-binding-zh.webp)
+[![英文版 Viser 绑定界面中的三维场景和分段控件](media/viser-binding-en.webp)](media/viser-binding-en.webp)
 
-*绑定工作台左侧是机器人和场景，右侧选择工作区和动作段。图中展示的是可在本仓库复现的瓶子抓取示例，点击可放大。*
+*左边是机器人与物体，右边是技能时间线。点击可放大。*
 
-两个面板的具体操作和各按钮的作用见 [Viser 按钮与控件速查](viser-controls.zh-CN.md)。
+1. 选择 IK 空间 Phase，拖动关键点后点击**预览当前 Phase**查看参考。开闭手时序在独立的开闭手 Phase 调整。
+2. **保存绑定草稿**留待继续编辑。**启动物理预览**用当前草稿单独检查接触。**发布 Binding / Interaction**才会更新本地可复用模板和绑定库。
+3. 按[任务配方指南](task-composition.zh-CN.md)组合技能、插入导航段、审查整段时间线并运行物理验收。标定和组合使用同一个 `--workdir`。
 
-### 示例 A · 标定任务 2 的完整流程
-
-1. 在「当前任务段」选择首段 SONIC 导航。用场景中的根坐标轴调整终点 XY 和朝向。
-2. 切换到抓取 IK 段并选中预抓取 Phase。拖动「右手」关键点，再点「预览求解当前 Phase IK」。如果当前 Phase 只开手或闭手，身体姿态继承上一段，不在该 Phase 再做身体 IK。
-3. 点「预览播放全部 Phase」检查参考动作。然后点「保存整个 Task 并导出物理 Rollout」。复制界面里显示的导出 JSON 路径，传给 `collect.py --target`。
-
-如果要调整站立默认姿态，在首段 SONIC 里用「编辑 Auto Route / IK 共用默认姿态（29 个全身关节）」，再点「保存为 Auto Route / IK 共用默认姿态」。新版把具名 MuJoCo 关节角写到当前工作目录的共享姿态中，不依赖旧版动作转换器，也不会覆盖仓库里的示例模板。
-
-### 示例 B · 标定物体坐标系下的瓶子抓取
-
-1. 在绑定工作台选择「瓶子抓取」，选中空间动作 Phase 后拖动关键点。该位姿以瓶子坐标系保存。手的闭合时机用独立的「闭手动作」Phase 表达。
-2. 点「预览当前 Phase」，确认后点「保存绑定草稿」。如果需要用本次标定更新本地模板，再点「发布 Binding / Interaction」。
-3. 点「启动物理预览」，用页内滑条查看实际执行和参考。也可切换到「箱内放置」继续标定。绑定模式的预览是单个技能的接触检查，不算整任务成功，整任务验收请走示例 A 和采集入口。
-
-如需在六个示例之外定义任务，见[自定义原子技能与任务组合](custom-skills.zh-CN.md)。手册给出可复用模板、任务 YAML 和完整运行命令。
+[技能标定指南](custom-skills.zh-CN.md)介绍文件位置和新建方法。[Viser 按钮速查](viser-controls.zh-CN.md)也覆盖单独的整任务时间线检查器（`--mode ik`）。
 
 ### 启动或预览失败时
 
@@ -111,7 +95,7 @@ python calibrate.py --mode binding --task task2 --port 10089 --lang zh
 | 缺包或导入失败 | 在用于启动的 Python 环境中运行 `python -m scripts.check_runtime --for editor`。界面已验证 Viser 1.0.30 和 1.1.1。 |
 | 缺少 SONIC | 可以继续编辑和试解 IK。物理预览、采集时再下载或指定 `--planner`。 |
 | EGL 不可用 | 可试 `--preview-gl osmesa` 或 `--preview-gl egl-software`。有桌面显示环境时可用 `--preview-gl glfw`。无法导出 MP4 时仍可保留物理状态，点「载入最近回放」查看。 |
-| 求解或预览卡住 | IK 和物理预览在子进程中运行，超时不会关闭编辑器。默认分别是 120 秒和 300 秒，可用 `--ik-timeout`、`--preview-timeout` 调整。物理日志位于 `runs/calibration/previews`。 |
+| 求解或预览卡住 | IK 和物理预览在子进程中运行，超时不会关闭编辑器。默认分别是 120 秒和 300 秒，可用 `--ik-timeout`、`--preview-timeout` 调整。物理日志位于 `runs/project/previews`。 |
 
 在 Linux 上可运行 `python tests/smoke_viser.py`，检查两个面板、中英文切换、草稿保存和重载、缺少规划器时的提示以及隔离 IK 求解。此测试不需要 SONIC 权重。
 
@@ -133,7 +117,7 @@ python collect.py --task all --workers 2 --require-all --output runs/six_tasks
 # 采任务 3，同时记录 320×320 头部单目 RGB。
 python collect.py --task task3 --ego-rgb --require-all --output runs/task3-rgb
 
-# 把路径替换成 Viser 保存并导出时显示的目标 JSON。
+# 把路径替换成 compose.py 导出的目标 JSON。
 python collect.py --target "/path/to/exported_task.json" --output runs/custom
 ```
 

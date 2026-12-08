@@ -1,10 +1,23 @@
-# Author an atomic skill and compose a task
+# Calibrate and author atomic skills
 
-[Project overview](../README.md) · [Release guide](release-guide.md) · [Viser controls](viser-controls.md) · [简体中文](custom-skills.zh-CN.md)
+[Project overview](../README.md) · [Release guide](release-guide.md) · [Viser controls](viser-controls.md) · [Task recipes](task-composition.md) · [简体中文](custom-skills.zh-CN.md)
 
 HuScale separates **what a skill does** from **which scene and task use it**. An interaction YAML stores navigation, phases, hand events, and preconditions/effects. Its binding JSON stores the object-relative keypoint poses. A semantic task YAML names the scene and calls those skills in order. Use the Conda setup in the [release guide](release-guide.md#recommended-environment) first.
 
+## Calibrate one of the seven included skills
+
+```bash
+python calibrate.py --workdir runs/project --skill grasp_bottle_right --lang en
+```
+
+Open `http://127.0.0.1:10088` and use **Switch workspace** to choose a skill. See [which tasks use each skill](task-composition.md). In an IK spatial phase, drag a keypoint to adjust its pose relative to the object. Put a deliberate gripper event in its own open/close phase. In a SONIC segment, use the root gizmo and **Heading rule** to change the reusable approach stance.
+
+- **Preview current phase** checks whether the intended reference can be solved. **Run physics preview** uses the current draft for an isolated MuJoCo trial. Inspect contacts and hand timing using **Load latest replay**. A placement skill preview does not verify the preceding grasp or delivery route.
+- **Save binding draft** writes the editable draft under `runs/project/skills/interactions/authoring/`. **Publish binding / interaction** writes the local template under `runs/project/skills/interactions/` and updates `runs/project/skills/bindings.json`. The catalog is `runs/project/skills/catalog.json`. Published phase and segment edits are shared by callers the next time you compose. Existing exports and the frozen six examples stay unchanged.
+
 ## 1. Start a separate calibration workspace
+
+The following independent-grasp example creates a new skill with its own IDs.
 
 From the repository root, make an editable bottle grasp with a new ID and its own binding IDs. The starting geometry comes from the shipped grasp. Your edits do not overwrite the stock grasp or the bundled tasks.
 

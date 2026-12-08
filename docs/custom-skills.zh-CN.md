@@ -1,10 +1,23 @@
-# 自定义原子技能与任务组合
+# 标定与自定义原子技能
 
-[项目简介](../README.zh-CN.md) · [发布版使用手册](release-guide.zh-CN.md) · [Viser 按钮速查](viser-controls.zh-CN.md) · [English](custom-skills.md)
+[项目简介](../README.zh-CN.md) · [发布版使用手册](release-guide.zh-CN.md) · [Viser 按钮速查](viser-controls.zh-CN.md) · [任务组合](task-composition.zh-CN.md) · [English](custom-skills.md)
 
 HuScale 把**技能怎么做**和**任务在哪做、先做什么**分开。技能 YAML 保存导航、Phase、开闭手动作、前置条件和效果，绑定 JSON 保存相对物体的关键点位姿，任务 YAML 则指定场景和技能调用顺序。先按[发布版手册](release-guide.zh-CN.md#推荐环境)配好 Conda 环境。
 
+## 标定内置的七个技能之一
+
+```bash
+python calibrate.py --workdir runs/project --skill grasp_bottle_right --lang zh
+```
+
+打开 `http://127.0.0.1:10088`，在**工作区切换**选择技能。各任务所用的技能见[组合表](task-composition.zh-CN.md)。在 IK 空间 Phase 拖动关键点调整相对物体的位姿。明确的开闭手动作用独立 Phase。在 SONIC 段用根坐标轴和**朝向规则**调整可复用的接近站位。
+
+- **预览当前 Phase**用来检查参考能否求解。**启动物理预览**用当前草稿做独立的 MuJoCo 试跑，可以**载入最近回放**检查接触与开闭手时序。单独预览放置技能不能验证之前的抓取和运输路径。
+- **保存绑定草稿**写到 `runs/project/skills/interactions/authoring/`。**发布 Binding / Interaction** 写入 `runs/project/skills/interactions/` 下的本地模板和 `runs/project/skills/bindings.json`。工作区目录是 `runs/project/skills/catalog.json`。发布后的 Phase 和分段将在下次组合时被调用方共享，已经导出的任务和六个固定示例不会被改写。
+
 ## 1. 创建独立的标定工作区
+
+下面的抓取示例会新建一个有独立 ID 的技能。
 
 在仓库根目录运行下面的命令。它从已有抓取复制起步几何，给新技能分配独立 ID 和绑定 ID。修改它不会覆盖仓库附带的抓取或六个示例任务。
 

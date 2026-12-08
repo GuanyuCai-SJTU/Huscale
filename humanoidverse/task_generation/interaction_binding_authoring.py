@@ -2151,9 +2151,11 @@ def publish_authoring_geometry(
 
     segments = authoring_segments(draft)
     legacy_shape = (
-        len(segments) == 2
+        not template.uses_explicit_sequence
+        and len(segments) == 2
         and [item["segment_type"] for item in segments] == ["sonic", "ik"]
         and not bool(segments[0]["upper_body_reference"]["enabled"])
+        and all(float(item["handoff_duration_s"]) == DEFAULT_SEGMENT_HANDOFF_DURATION_S for item in segments)
     )
     if legacy_shape:
         raw_template.pop("sequence", None)

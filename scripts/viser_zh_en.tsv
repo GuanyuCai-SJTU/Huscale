@@ -2,15 +2,22 @@
 G1 人机交互式 IK 规划器	G1 interactive IK planner
 G1 交互绑定工作台	G1 interaction binding workbench
 任务 1｜单手抓瓶并稳定抬起	Task 1 | Pick and lift a bottle
-任务 2｜同桌抓瓶并放入开口箱	Task 2 | Pick and place in an open box
+任务 2｜抓瓶并放入另一张桌上的开口箱	Task 2 | Pick and place in a box on another table
 任务 3｜踩踏板并把瓶子投入垃圾桶	Task 3 | Pedal disposal
-任务 4｜转把手、开门并穿过门框	Task 4 | Operate the bedside door
+任务 4｜抓瓶并收纳到床头柜	Task 4 | Bedside cabinet storage
 任务 5｜抓瓶、开抽屉、放入并关闭	Task 5 | Drawer storage
 任务 6｜双桌双瓶连续换手往返	Task 6 | Two-object transport
 接近桌面瓶子，单手真实抓取、抬起并稳定保持。	Approach the bottle, grasp it with one hand, lift, and hold it steadily.
-抓起同桌瓶子，越过箱沿后掌心向下释放到开口箱内。	Lift the bottle over the rim and release it into the open box.
+抓起瓶子，走到前方的桌子，越过箱沿后释放到开口箱内。	Pick up the bottle, walk to the next table, and release it over the rim into the box.
 持瓶导航到垃圾桶，踩下踏板打开盖子，投放并恢复稳定。	Walk to the bin, press the pedal, deposit the bottle, and recover.
-真实压动横杆把手并开门，接续 SONIC 穿门后恢复稳定。	Operate the lever and door, then follow a SONIC motion through the opening.
+右手持瓶到床头柜，打开上层抽屉、放入瓶子并关闭。	Carry the bottle in the right hand, open the upper drawer, stow the bottle, and close the drawer.
+右手抓瓶	Right-hand bottle grasp
+右手放入箱中	Right-hand box placement
+右手持瓶踩踏投放	Pedal disposal carrying with the right hand
+右手持瓶收纳到床头柜	Bedside cabinet storage carrying with the right hand
+左手抓瓶	Left-hand bottle grasp
+左手持瓶收纳到抽屉	Drawer storage carrying with the left hand
+左手放入箱中	Left-hand box placement
 左手持瓶、右手操作抽屉，放入瓶子后关闭并恢复姿态。	Carry the bottle in the left hand, operate the drawer with the right, and close it after placement.
 无 reset 完成双桌搬运、真实落姿重抓、左右手切换与返程放置。	Transfer objects between two tables with a hand change, without resetting the robot.
 工作区切换	Switch workspace

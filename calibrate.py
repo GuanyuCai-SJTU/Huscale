@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Open the original Viser calibration panels on local example inputs."""
+"""Calibrate reusable atomic skills in Viser. Build tasks separately with compose.py."""
 
 import argparse
 import copy
@@ -14,17 +14,20 @@ import sys
 
 from collect import ROOT, SONIC, TASKS, materialize, sha256
 from scripts import check_runtime as runtime
+from scripts.release_skill_workspace import DEFAULT_WORKDIR, scaffold_skills
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--task', choices=TASKS, default='task2')
-    parser.add_argument('--mode', choices=('ik', 'binding'), default='ik')
+    parser.add_argument('--task', choices=TASKS, default='task2', help='Scene for the legacy task timeline')
+    parser.add_argument('--mode', choices=('skills', 'binding', 'ik'), default='skills',
+                        help='skills: seven-skill workbench; binding: legacy two-skill example; ik: legacy timeline')
+    parser.add_argument('--skill', help='Open this workspace ID first in the skill workbench')
     parser.add_argument('--workspace-catalog', type=Path, help='Open your own binding workspace catalog')
     parser.add_argument('--binding-library', type=Path, help='Writable binding JSON for a custom catalog')
-    parser.add_argument('--init-only', action='store_true', help='Scaffold the binding example and exit without opening Viser')
+    parser.add_argument('--init-only', action='store_true', help='Create an editable workspace and exit without opening Viser')
     parser.add_argument('--new-grasp-id', help='Give the scaffold its own editable grasp template and bindings')
-    parser.add_argument('--workdir', type=Path, default=ROOT / 'runs' / 'calibration')
+    parser.add_argument('--workdir', type=Path)
     parser.add_argument('--port', type=int, default=10088)
     parser.add_argument('--planner', type=Path, default=SONIC)
     parser.add_argument('--lang', choices=('en', 'zh'), default='en')
@@ -33,6 +36,7 @@ def main():
     parser.add_argument('--preview-gl', choices=runtime.BACKENDS, help='Preview OpenGL backend; default auto')
     parser.add_argument('--doctor', action='store_true', help='Print runtime and optional preview dependencies')
     args = parser.parse_args()
+    args.workdir = args.workdir or (DEFAULT_WORKDIR if args.mode == 'skills' else ROOT / 'runs/calibration')
     planner = args.planner.expanduser().resolve()
     if args.doctor:
         options = ['--for', 'all', '--planner', str(planner), '--output-dir', str(args.workdir), '--json']
@@ -45,8 +49,10 @@ def main():
         runtime.require_base('compile' if args.init_only else 'editor', output=args.workdir)
     except runtime.RuntimeCheckError as error:
         return runtime.report_error(error)
-    if (args.workspace_catalog or args.binding_library or args.init_only or args.new_grasp_id) and args.mode != 'binding':
-        parser.error('Custom binding options require --mode binding')
+    if (args.workspace_catalog or args.binding_library or args.init_only or args.new_grasp_id or args.skill) and args.mode == 'ik':
+        parser.error('Skill options are not available in the legacy task timeline')
+    if args.new_grasp_id and args.mode != 'binding':
+        parser.error('--new-grasp-id requires --mode binding for the independent grasp example')
     if bool(args.workspace_catalog) != bool(args.binding_library):
         parser.error('Provide --workspace-catalog and --binding-library together')
     if args.workspace_catalog and (args.init_only or args.new_grasp_id):
@@ -59,7 +65,7 @@ def main():
         parser.error('The bundled object-binding example uses task2; use IK mode for the other tasks')
     work = args.workdir.expanduser().resolve()
     inputs = work / args.mode / args.task
-    if not args.workspace_catalog and not (inputs / 'generated_task.json').exists():
+    if args.mode != 'skills' and not args.workspace_catalog and not (inputs / 'generated_task.json').exists():
         materialize(args.task, inputs)
     if args.mode == 'ik':
         shared = work / 'ik' / 'shared'
@@ -88,6 +94,23 @@ def main():
                                                        'Check the two paths, or start with --mode binding --init-only.'))
         cmd = ['-m', 'scripts.serve_g1_interaction_binding_author',
                '--workspace-catalog', str(catalog), '--binding-library', str(library)]
+    elif args.mode == 'skills':
+        paths = scaffold_skills(work)
+        if args.init_only:
+            from humanoidverse.task_generation.interaction_binding_workspaces import load_interaction_binding_workspaces
+            from humanoidverse.task_generation.interaction_registry import InteractionRegistry
+            try:
+                catalog = load_interaction_binding_workspaces(paths['workspace_catalog'], repo_root=ROOT)
+                InteractionRegistry.from_paths(paths['interactions'], paths['bindings'])
+            except (ValueError, OSError, RuntimeError) as error:
+                return runtime.report_error(runtime.Issue('HS_INPUT', 'Cannot validate atomic skill workspace.',
+                                                           'Check the skill catalog, templates, scene and bindings.', str(error)))
+            print(json.dumps({**{k: str(v) for k, v in paths.items()},
+                              'skill_ids': [item.workspace_id for item in catalog]}, indent=2))
+            return 0
+        cmd = ['-m', 'scripts.serve_g1_interaction_binding_author',
+               '--workspace-catalog', str(paths['workspace_catalog']),
+               '--binding-library', str(paths['bindings'])]
     else:
         import yaml
         data = ROOT / 'data/g1_task_generation'
@@ -146,6 +169,8 @@ def main():
             return 0
         cmd = ['-m', 'scripts.serve_g1_interaction_binding_author',
                '--workspace-catalog', str(catalog), '--binding-library', str(library)]
+    if args.skill:
+        cmd += ['--workspace-id', args.skill]
     cmd += ['--host', '127.0.0.1', '--port', str(args.port)]
     env = dict(os.environ, PYTHONUTF8='1', G1_TRACKING_PYTHON=sys.executable, HUSCALE_VISER_LANG=args.lang,
                G1_SONIC_PLANNER_PATH=str(planner), G1_SONIC_PROVIDER='cpu',

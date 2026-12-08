@@ -183,6 +183,7 @@ def _parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
+    parser.add_argument("--workspace-id", help="Open a particular workspace from the catalog first")
     return parser
 
 
@@ -242,8 +243,14 @@ def load_or_create_authoring(
         return load_authoring_draft(args.project)
     explicit_values = (args.scene_instance, args.template, args.object_name)
     if all(value in {None, ""} for value in explicit_values) and workspaces:
+        selected = workspaces[0]
+        if args.workspace_id:
+            selected = next((entry for entry in workspaces if entry.workspace_id == args.workspace_id), None)
+        if selected is None:
+            raise ValueError(f"Unknown atomic skill workspace {args.workspace_id!r}; choose from "
+                             + ", ".join(entry.workspace_id for entry in workspaces))
         return load_or_create_workspace_authoring(
-            workspaces[0], binding_library=args.binding_library
+            selected, binding_library=args.binding_library
         )
     missing = [
         name

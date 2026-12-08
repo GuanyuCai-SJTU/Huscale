@@ -1,0 +1,284 @@
+schema: g1_interaction_template_v1
+id: cola_side_grasp_left
+object_category: bottle
+semantic: grasp
+status: ready
+profile_id: g1_bottle_compliant_v2
+parameters:
+  hand: left
+preconditions:
+- predicate: hand_free
+  hand: left
+- predicate: object_not_held
+  object: $object
+effects:
+- predicate: holding
+  hand: left
+  object: $object
+navigation:
+  required: true
+  object_argument: object
+  root_object_relative:
+    xyz:
+    - 0.17875409412280277
+    - -0.39251718947376624
+    - 0.0
+    yaw_mode: face_object
+    yaw_offset_deg: -22.169586707252233
+  terminal_xy_tolerance_m: 0.05
+  terminal_yaw_tolerance_deg: 10.0
+  planning_obstacle_exclusions: []
+manipulation:
+  phases:
+  - type: spatial
+    name: pregrasp
+    duration_s: 2.0
+    hands:
+      left: hold
+      right: hold
+    targets:
+      pelvis:
+        source: object_relative_binding
+        object_argument: object
+        binding_template:
+          binding_id: binding_36368fd5082aaa167b29
+          category: bottle
+          keypoint: pelvis
+      left_hand:
+        source: object_relative_binding
+        object_argument: object
+        binding_template:
+          binding_id: binding_6d7b34c3d2a7249bd628
+          category: bottle
+          keypoint: left_hand
+      head:
+        source: object_relative_binding
+        object_argument: object
+        binding_template:
+          binding_id: binding_535704c8c8388f56a9bc
+          category: bottle
+          keypoint: head
+      left_foot:
+        source: object_relative_binding
+        object_argument: object
+        binding_template:
+          binding_id: binding_2c1add1218de1d442705
+          category: bottle
+          keypoint: left_foot
+      right_foot:
+        source: object_relative_binding
+        object_argument: object
+        binding_template:
+          binding_id: binding_bedadaadc64a1c811dc9
+          category: bottle
+          keypoint: right_foot
+    runtime_compensation: true
+    runtime_compensation_keypoints:
+    - left_hand
+    replan_attempts: 1
+    joint_posture_prior:
+      representation: phase_start_relative_full_dof_delta
+      joint_names:
+      - left_hip_pitch_joint
+      - left_hip_roll_joint
+      - left_hip_yaw_joint
+      - left_knee_joint
+      - left_ankle_pitch_joint
+      - left_ankle_roll_joint
+      - right_hip_pitch_joint
+      - right_hip_roll_joint
+      - right_hip_yaw_joint
+      - right_knee_joint
+      - right_ankle_pitch_joint
+      - right_ankle_roll_joint
+      - waist_yaw_joint
+      - waist_roll_joint
+      - waist_pitch_joint
+      - left_shoulder_pitch_joint
+      - left_shoulder_roll_joint
+      - left_shoulder_yaw_joint
+      - left_elbow_joint
+      - left_wrist_roll_joint
+      - left_wrist_pitch_joint
+      - left_wrist_yaw_joint
+      - right_shoulder_pitch_joint
+      - right_shoulder_roll_joint
+      - right_shoulder_yaw_joint
+      - right_elbow_joint
+      - right_wrist_roll_joint
+      - right_wrist_pitch_joint
+      - right_wrist_yaw_joint
+      delta_rad:
+      - -0.42115897305443994
+      - 0.021808789557795746
+      - -0.0166860218785067
+      - 1.2657973331753485
+      - -0.5125850717496597
+      - -0.010493258192438657
+      - -0.41818309811820054
+      - 0.019809412399718108
+      - -0.01804652175247441
+      - 1.2525960841085704
+      - -0.6651261039423574
+      - -0.010137813642277331
+      - -0.0303931065779407
+      - -0.00207084608744623
+      - 0.2499998422182293
+      - -0.9152172551396777
+      - -0.5998528721124259
+      - -0.11114339620073715
+      - 1.2252085306675753
+      - 0.2224812870760151
+      - -0.32963289432577764
+      - -0.3000496818404339
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      soft_constraint_only: true
+      regularization_source: shared_whole_body_ik_joint_regularization
+  - type: spatial
+    name: 动作阶段_4
+    duration_s: 1.0
+    hands:
+      left: hold
+      right: hold
+    targets:
+      pelvis:
+        source: object_relative_binding
+        object_argument: object
+        binding_template:
+          binding_id: binding_9541e3acc43ffec3b236
+          category: bottle
+          keypoint: pelvis
+      left_hand:
+        source: object_relative_binding
+        object_argument: object
+        binding_template:
+          binding_id: binding_ad391ae6a9d76f0eafb1
+          category: bottle
+          keypoint: left_hand
+      head:
+        source: object_relative_binding
+        object_argument: object
+        binding_template:
+          binding_id: binding_8f5318fae94f557831e3
+          category: bottle
+          keypoint: head
+      left_foot:
+        source: object_relative_binding
+        object_argument: object
+        binding_template:
+          binding_id: binding_4dcad87b998a7649500d
+          category: bottle
+          keypoint: left_foot
+      right_foot:
+        source: object_relative_binding
+        object_argument: object
+        binding_template:
+          binding_id: binding_d5e764195a4b1eaa79e7
+          category: bottle
+          keypoint: right_foot
+    runtime_compensation: false
+    runtime_compensation_keypoints: []
+    replan_attempts: 1
+    joint_posture_prior:
+      representation: phase_start_relative_full_dof_delta
+      joint_names:
+      - left_hip_pitch_joint
+      - left_hip_roll_joint
+      - left_hip_yaw_joint
+      - left_knee_joint
+      - left_ankle_pitch_joint
+      - left_ankle_roll_joint
+      - right_hip_pitch_joint
+      - right_hip_roll_joint
+      - right_hip_yaw_joint
+      - right_knee_joint
+      - right_ankle_pitch_joint
+      - right_ankle_roll_joint
+      - waist_yaw_joint
+      - waist_roll_joint
+      - waist_pitch_joint
+      - left_shoulder_pitch_joint
+      - left_shoulder_roll_joint
+      - left_shoulder_yaw_joint
+      - left_elbow_joint
+      - left_wrist_roll_joint
+      - left_wrist_pitch_joint
+      - left_wrist_yaw_joint
+      - right_shoulder_pitch_joint
+      - right_shoulder_roll_joint
+      - right_shoulder_yaw_joint
+      - right_elbow_joint
+      - right_wrist_roll_joint
+      - right_wrist_pitch_joint
+      - right_wrist_yaw_joint
+      delta_rad:
+      - -0.42115897305443994
+      - 0.021808789557795746
+      - -0.0166860218785067
+      - 1.2657973331753485
+      - -0.5125850717496597
+      - -0.010493258192438657
+      - -0.41818309811820054
+      - 0.019809412399718108
+      - -0.01804652175247441
+      - 1.2525960841085704
+      - -0.6651261039423574
+      - -0.010137813642277331
+      - -0.0303931065779407
+      - -0.00207084608744623
+      - 0.2499998422182293
+      - -0.9152172551396777
+      - -0.5998528721124259
+      - -0.11114339620073715
+      - 1.2252085306675753
+      - 0.2224812870760151
+      - -0.32963289432577764
+      - -0.3000496818404339
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      soft_constraint_only: true
+      regularization_source: shared_whole_body_ik_joint_regularization
+  - type: close_hand
+    name: grasp
+    duration_s: 1.0
+    hands:
+      left: closed
+      right: hold
+    targets: {}
+    runtime_compensation: false
+    runtime_compensation_keypoints: []
+    replan_attempts: 1
+  - type: spatial
+    name: lift
+    duration_s: 2.0
+    hands:
+      left: hold
+      right: hold
+    targets: {}
+    runtime_compensation: false
+    runtime_compensation_keypoints: []
+    replan_attempts: 1
+    default_pose_recovery_mode: phase_start_xy_yaw_grounded_shared_dof_v1
+success:
+  type: stable_grasp
+  object_argument: object
+  hand_argument: hand
+valid_object_geometry:
+  radius_m:
+    min: 0.025
+    max: 0.055
+  height_m:
+    min: 0.1
+    max: 0.35
+required_authoring: []

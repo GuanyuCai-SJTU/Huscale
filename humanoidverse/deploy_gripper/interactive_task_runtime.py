@@ -476,7 +476,9 @@ def generate_task_sonic_segment_motion(
         navigation_default_full_dof=context.get(
             "navigation_default_full_dof_mujoco"
         ),
-        target_object_name=_target_object_name(task_plan, index),
+        target_object_name=(
+            None if navigation.get("path_facing_only", False) else _target_object_name(task_plan, index)
+        ),
         require_initial_target_facing=False,
         provider=str(provider),
         speed_m_s=float(

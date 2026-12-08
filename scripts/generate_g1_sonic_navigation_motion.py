@@ -497,6 +497,7 @@ def sample_route_xy_yaw_50hz(
     start_yaw_rad: float,
     goal_yaw_rad: float,
     target_xy: Iterable[float],
+    path_facing_only: bool = False,
     obstacles: Iterable[dict[str, Any]] | None = None,
     speed_m_s: float = 0.40,
     slow_speed_m_s: float | None = None,
@@ -673,18 +674,17 @@ def sample_route_xy_yaw_50hz(
             lookahead_delta[valid_lookahead, 1],
             lookahead_delta[valid_lookahead, 0],
         )
-        move_yaw, max_offset_rad = _omnidirectional_target_facing(
-            bearing,
-            path_yaw,
-            segment_length_m=length,
-            short_omni_offset_rad=math.radians(
-                max_short_omni_facing_offset_deg
-            ),
-            long_forward_offset_rad=math.radians(
-                min_long_forward_facing_offset_deg
-            ),
-            omni_decay_distance_m=omni_freedom_decay_m,
-        )
+        if path_facing_only:
+            move_yaw, max_offset_rad = path_yaw, 0.0
+        else:
+            move_yaw, max_offset_rad = _omnidirectional_target_facing(
+                bearing,
+                path_yaw,
+                segment_length_m=length,
+                short_omni_offset_rad=math.radians(max_short_omni_facing_offset_deg),
+                long_forward_offset_rad=math.radians(min_long_forward_facing_offset_deg),
+                omni_decay_distance_m=omni_freedom_decay_m,
+            )
         move_yaw = _blend_facing_while_moving(
             current_yaw,
             move_yaw,
@@ -2090,7 +2090,7 @@ def generate_sonic_navigation_motion(
     mjcf_path: Path = DEFAULT_MJCF_PATH,
     grounding_mjcf_path: Path | None = None,
     default_config_path: Path = DEFAULT_29DOF_CONFIG_PATH,
-    target_object_name: str = "pantene_bottle",
+    target_object_name: str | None = "pantene_bottle",
     require_initial_target_facing: bool = True,
     provider: str = "auto",
     speed_m_s: float = 0.40,
@@ -2244,7 +2244,7 @@ def generate_sonic_navigation_motion(
         points[-1] -= (
             terminal_braking_offset_m * terminal_delta / terminal_length
         )
-    target_xy = _target_xy(metadata, target_object_name)
+    target_xy = _target_xy(metadata, target_object_name) if target_object_name is not None else points[-1]
     expected_start_yaw = math.atan2(
         float(target_xy[1] - points[0, 1]),
         float(target_xy[0] - points[0, 0]),
@@ -2339,6 +2339,7 @@ def generate_sonic_navigation_motion(
         validated_start_escape=validated_start_escape,
         goal_yaw_rad=goal_yaw,
         target_xy=target_xy,
+        path_facing_only=target_object_name is None,
         obstacles=route.get("obstacles", []),
         speed_m_s=speed_m_s,
         slow_speed_m_s=slow_speed_m_s,

@@ -2,7 +2,7 @@
 
 [项目简介](../README.zh-CN.md) · [English](viser-controls.md) · [使用手册](release-guide.zh-CN.md) · [自定义原子技能](custom-skills.zh-CN.md)
 
-HuScale 有两个 Viser 面板。「任务编排器」对应 `calibrate.py --mode ik`，也是默认模式，用来编排完整任务。「绑定工作台」对应 `calibrate.py --mode binding`，用来标定可复用的抓取、放置等技能。面板顶部的 **Language / 语言** 可以即时切换中英界面，不会清空草稿。
+默认启动的是**绑定工作台**（`calibrate.py`），用来标定七个可复用技能。在[任务配方](task-composition.zh-CN.md)中安排共享技能的调用顺序。**任务编排器**（`calibrate.py --mode ik`）是单独的时间线检查和调试工具，其中的本地修改不会发布到七技能库。面板顶部的 **Language / 语言** 可以即时切换中英界面，不会清空草稿。
 
 [![绑定工作台的三维视窗和操作控件](media/viser-binding-zh.webp)](media/viser-binding-zh.webp)
 

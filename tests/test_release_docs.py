@@ -18,6 +18,7 @@ PAIRS = (
     ('docs/release-guide.md', 'docs/release-guide.zh-CN.md'),
     ('docs/custom-skills.md', 'docs/custom-skills.zh-CN.md'),
     ('docs/viser-controls.md', 'docs/viser-controls.zh-CN.md'),
+    ('docs/task-composition.md', 'docs/task-composition.zh-CN.md'),
     ('docs/troubleshooting.md', 'docs/troubleshooting.zh-CN.md'),
 )
 DOCS = {ROOT / name: (ROOT / name).read_text(encoding='utf-8') for pair in PAIRS for name in pair}
@@ -95,7 +96,7 @@ class ReleaseDocumentationTests(unittest.TestCase):
                 self.assertIn(docs[language], set(links(DOCS[home])))
 
     def test_guides_use_same_commands_and_get_started_paths(self):
-        for left, right in PAIRS[1:3]:
+        for left, right in (*PAIRS[1:3], PAIRS[4]):
             self.assertEqual(list(bash_examples(DOCS[ROOT / left])), list(bash_examples(DOCS[ROOT / right])), left)
 
     def test_documented_public_flags_are_accepted(self):

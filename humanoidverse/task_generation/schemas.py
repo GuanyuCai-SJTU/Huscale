@@ -31,6 +31,7 @@ class InteractionSemantic(str, Enum):
     OPEN = "open"
     CLOSE = "close"
     HANDOVER = "handover"
+    NAVIGATE = "navigate"
 
 
 class InteractionTemplateStatus(str, Enum):
@@ -905,6 +906,8 @@ class InteractionTemplate:
             status = InteractionTemplateStatus(_text(data["status"], "interaction_template.status"))
         except ValueError as exc:
             raise TaskGenerationError(FailureCode.SCHEMA_VALIDATION_FAILED, f"Invalid interaction semantic/status in {source_path}", stage="schema") from exc
+        if semantic is InteractionSemantic.NAVIGATE:
+            raise TaskGenerationError(FailureCode.SCHEMA_VALIDATION_FAILED, "'navigate' is a recipe step, not an atomic skill semantic", stage="schema")
         parameters = {str(key): _text(item, f"interaction_template.parameters.{key}") for key, item in _mapping(data["parameters"], "interaction_template.parameters").items()}
         preconditions = tuple(Predicate.from_dict(item, f"preconditions[{index}]") for index, item in enumerate(data["preconditions"] or []))
         effects = tuple(Predicate.from_dict(item, f"effects[{index}]") for index, item in enumerate(data["effects"] or []))
@@ -1418,16 +1421,58 @@ class TaskGoal:
 class InteractionCall:
     semantic: InteractionSemantic
     arguments: Mapping[str, str]
+    handoff_duration_s: float | None = None
+    navigation: Mapping[str, Any] | None = None
+    navigation_goal: tuple[float, float, float] | None = None
 
     @classmethod
     def from_dict(cls, value: Any, context: str) -> "InteractionCall":
         data = _mapping(value, context)
-        _strict_keys(data, required={"op"}, optional={"object", "target", "hand", "effector", "region", "template"}, context=context)
+        transit = data.get("op") == "navigate"
+        shared = {"handoff_duration_s", "navigation"}
+        _strict_keys(
+            data, required={"op", "goal_world_xy_m", "facing_yaw_deg"} if transit else {"op"},
+            optional=shared if transit else shared | {"object", "target", "hand", "effector", "region", "template"},
+            context=context,
+        )
         try:
             semantic = InteractionSemantic(_text(data.pop("op"), f"{context}.op"))
         except ValueError as exc:
             raise TaskGenerationError(FailureCode.UNKNOWN_INTERACTION, f"Unsupported interaction {value.get('op')!r}", stage="schema") from exc
-        return cls(semantic, {str(key): _text(item, f"{context}.{key}") for key, item in data.items()})
+        goal = None
+        if transit:
+            x, y = _vector(data.pop("goal_world_xy_m"), 2, f"{context}.goal_world_xy_m")
+            goal = (x, y, _finite(data.pop("facing_yaw_deg"), f"{context}.facing_yaw_deg"))
+        handoff = None
+        if "handoff_duration_s" in data:
+            handoff = _finite(data.pop("handoff_duration_s"), f"{context}.handoff_duration_s")
+            if not 0.8 <= handoff <= 1.5:
+                raise ValueError(f"{context}.handoff_duration_s must be within 0.8–1.5 seconds")
+        navigation = None
+        if "navigation" in data:
+            navigation = _mapping(data.pop("navigation"), f"{context}.navigation")
+            _strict_keys(navigation, required=set(), optional={
+                "speed_m_s", "departure_retreat_m", "terminal_hold_s", "via_goal_heading_xy_m",
+            }, context=f"{context}.navigation")
+            for key in ("speed_m_s", "departure_retreat_m", "terminal_hold_s"):
+                if key in navigation:
+                    number = _finite(navigation[key], f"{context}.navigation.{key}")
+                    if number < 0 or (key == "speed_m_s" and number == 0):
+                        raise ValueError(f"{context}.navigation.{key} must be "
+                                         f"{'positive' if key == 'speed_m_s' else 'nonnegative'}")
+                    if key == "departure_retreat_m" and number > 0.25:
+                        raise ValueError(f"{context}.navigation.{key} must be at most 0.25 m")
+                    navigation[key] = number
+            if "via_goal_heading_xy_m" in navigation:
+                points = navigation["via_goal_heading_xy_m"]
+                if not isinstance(points, list) or any(not isinstance(p, list) or len(p) != 2 for p in points):
+                    raise ValueError(f"{context}.navigation.via_goal_heading_xy_m must be a list of [x, y] points")
+                navigation["via_goal_heading_xy_m"] = tuple(
+                    tuple(_finite(v, f"{context}.navigation.via_goal_heading_xy_m") for v in p)
+                    for p in points
+                )
+        return cls(semantic, {str(key): _text(item, f"{context}.{key}") for key, item in data.items()},
+                   handoff, navigation, goal)
 
 
 @dataclass(frozen=True)

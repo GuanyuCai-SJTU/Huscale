@@ -139,6 +139,39 @@ with TemporaryDirectory(prefix='HuScale 测试 ') as temp:
     finally:
         binding.server.stop()
 
+    from scripts.release_skill_workspace import scaffold_skills
+    from scripts.serve_g1_interaction_binding_author import load_or_create_workspace_authoring
+    from humanoidverse.task_generation.interaction_binding_authoring import publish_authoring_geometry
+    from humanoidverse.task_generation.schemas import InteractionTemplate
+
+    skills = scaffold_skills(root / 'seven skills')
+    all_ws = load_interaction_binding_workspaces(skills['workspace_catalog'], repo_root=ROOT)
+    assert len(all_ws) == 7
+    initial = all_ws[4]
+    draft = load_or_create_workspace_authoring(initial, binding_library=skills['bindings'])
+    binding = InteractionBindingAuthorServer(draft, workspaces=all_ws, current_workspace_id=initial.workspace_id,
+                                             host='127.0.0.1', port=port())
+    try:
+        binding.ui.set_language('en')
+        for ws in all_ws:
+            binding._switch_workspace(ws)
+            assert binding.current_workspace_id == ws.workspace_id
+            assert binding.draft['object_name'] == ws.object_name
+            assert len(binding.segments) >= 2
+        binding.ui.set_language('zh')
+        binding._switch_workspace(initial)
+        assert binding.ui.language == 'zh' and binding.current_workspace_id == 'grasp_bottle_left'
+        print('All seven released skill workspaces opened and switched in both languages', flush=True)
+        binding._switch_workspace(all_ws[0])
+        binding.segments[0]['handoff_duration_s'] = .9
+        binding.segments[1]['handoff_duration_s'] = 1.2
+        publish_authoring_geometry(binding.draft)
+        updated = InteractionTemplate.from_path(all_ws[0].interaction_template_path)
+        assert [s.handoff_duration_s for s in updated.sequence] == [.9, 1.2]
+        print('Published skills preserve custom per-segment handoffs', flush=True)
+    finally:
+        binding.server.stop()
+
 child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)'], start_new_session=True,
                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 assert bounded_output(child, .5)[2] and child.poll() is not None

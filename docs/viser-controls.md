@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [简体中文](viser-controls.zh-CN.md) · [Release guide](release-guide.md) · [Custom skills](custom-skills.md)
 
-HuScale has two Viser editors. The **Task planner** (`calibrate.py --mode ik`, the default) arranges a full task of SONIC navigation and IK manipulation segments. The **Binding workbench** (`calibrate.py --mode binding`) calibrates reusable skills such as a grasp or a placement. **Language / 语言** switches the current panel between English and Chinese without reloading the draft.
+The **Binding workbench** is the default (`calibrate.py`). Calibrate one of the seven reusable skills there. Use the [task recipe](task-composition.md) to arrange calls to those shared templates. The **Task planner** (`calibrate.py --mode ik`) is a separate editor for inspecting or debugging a single materialized timeline. Its local edits do not publish to the seven-skill library. **Language / 语言** switches the current panel between English and Chinese without reloading the draft.
 
 [![Binding workbench controls and 3D view](media/viser-binding-en.webp)](media/viser-binding-en.webp)
 

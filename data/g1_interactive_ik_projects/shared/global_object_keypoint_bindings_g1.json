@@ -2,6 +2,342 @@
   "schema": "g1_global_object_keypoint_bindings_v1",
   "records": [
     {
+      "binding_id": "binding_012caa9e491306faddac",
+      "display_name": "drawer_place_in_left / new_phase / right_hand",
+      "object_category": "drawer",
+      "keypoint": "right_hand",
+      "relative_position": [
+        -0.27016193163648233,
+        -0.06757413639048876,
+        0.9241238357727594
+      ],
+      "relative_quaternion_wxyz": [
+        0.31024111821452144,
+        0.04648278743893023,
+        0.9494177637179066,
+        0.013989602488983226
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
+      "binding_id": "binding_0628953476b938c0da5a",
+      "display_name": "trash_bin_place_in_right / place / pelvis",
+      "object_category": "trash_bin",
+      "keypoint": "pelvis",
+      "relative_position": [
+        -0.5513691988773045,
+        0.15968172569910336,
+        0.7930000000000073
+      ],
+      "relative_quaternion_wxyz": [
+        0.9994865281481348,
+        -1.4604684615738781e-33,
+        -8.144125519546262e-34,
+        0.03204184842339525
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task3",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "place",
+      "source_object_name": "trash_bin_1",
+      "source_scene_instance_id": "task3_vla_forward"
+    },
+    {
+      "binding_id": "binding_0a1b20c0470735787b0d",
+      "display_name": "trash_bin_place_in_right / place / head",
+      "object_category": "trash_bin",
+      "keypoint": "head",
+      "relative_position": [
+        -0.45595480446229525,
+        0.11128313026140059,
+        1.2057627012400167
+      ],
+      "relative_quaternion_wxyz": [
+        0.9995611867432039,
+        0.0005500435491771804,
+        0.021449080319419125,
+        0.02042225164038412
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task3",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "place",
+      "source_object_name": "trash_bin_1",
+      "source_scene_instance_id": "task3_vla_forward"
+    },
+    {
+      "binding_id": "binding_11ee072cc962b418ca11",
+      "display_name": "drawer_place_in_left / place_object / left_hand",
+      "object_category": "drawer",
+      "keypoint": "left_hand",
+      "relative_position": [
+        -0.2791471442652592,
+        0.017966313857282024,
+        0.8610290141032194
+      ],
+      "relative_quaternion_wxyz": [
+        0.038769100088620535,
+        -0.6841086123935858,
+        0.012137345680211797,
+        -0.7282479304241656
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "place_object",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
+      "binding_id": "binding_13cf2641015b59a3",
+      "display_name": "real_deploy_drawer_upper_open_right / new_phase_6 / left_hand",
+      "object_category": "drawer",
+      "keypoint": "left_hand",
+      "relative_position": [
+        -0.018654865849162167,
+        -0.2700396688635688,
+        0.6767835715368634
+      ],
+      "relative_quaternion_wxyz": [
+        0.18068461968143823,
+        -0.6857635316144993,
+        -0.6773868479448619,
+        -0.1955211117744274
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "real_deploy_drawer_upper_drawer.json",
+      "source_phase_label": "new_phase_6",
+      "source_object_name": "real_deploy_drawer_upper_drawer",
+      "source_scene_instance_id": "real_deploy_three_drawer_authoring_seed"
+    },
+    {
+      "binding_id": "binding_1ad7a4a178a4c8d4",
+      "display_name": "real_deploy_drawer_upper_open_right / new_phase / pelvis",
+      "object_category": "drawer",
+      "keypoint": "pelvis",
+      "relative_position": [
+        0.12624833190817894,
+        -0.9186327803903448,
+        0.765467336376271
+      ],
+      "relative_quaternion_wxyz": [
+        0.6695547158412931,
+        -0.22736860490112826,
+        0.22736860490112837,
+        0.669554715841293
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "real_deploy_drawer_upper_drawer.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "real_deploy_drawer_upper_drawer",
+      "source_scene_instance_id": "real_deploy_three_drawer_authoring_seed"
+    },
+    {
+      "binding_id": "binding_1b3c728d2b0951fe",
+      "display_name": "real_deploy_drawer_upper_open_right / new_phase / head",
+      "object_category": "drawer",
+      "keypoint": "head",
+      "relative_position": [
+        0.12578893564187302,
+        -0.34991882866356366,
+        1.0314753733495226
+      ],
+      "relative_quaternion_wxyz": [
+        0.6907412164813542,
+        -0.14949860832686115,
+        0.14942683123882378,
+        0.6915188790395493
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "real_deploy_drawer_upper_drawer.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "real_deploy_drawer_upper_drawer",
+      "source_scene_instance_id": "real_deploy_three_drawer_authoring_seed"
+    },
+    {
+      "binding_id": "binding_2c1add1218de1d442705",
+      "display_name": "cola_side_grasp_left / pregrasp / left_foot",
+      "object_category": "bottle",
+      "keypoint": "left_foot",
+      "relative_position": [
+        0.0623683317595623,
+        -0.44736658033469645,
+        -0.8736869412309689
+      ],
+      "relative_quaternion_wxyz": [
+        0.6926674411571946,
+        0.003874896991353765,
+        -0.0037214044996488464,
+        0.7212370985207298
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "cola_grasp_calibration"
+    },
+    {
+      "binding_id": "binding_2ce8b83915139bc6",
+      "display_name": "real_deploy_drawer_upper_open_right / new_phase / left_hand",
+      "object_category": "drawer",
+      "keypoint": "left_hand",
+      "relative_position": [
+        -0.018398475569435156,
+        -0.27522223306944815,
+        0.6566101700577665
+      ],
+      "relative_quaternion_wxyz": [
+        0.13288382285216824,
+        -0.697755112795284,
+        -0.6883616514466036,
+        -0.14709836508248056
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "real_deploy_drawer_upper_drawer.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "real_deploy_drawer_upper_drawer",
+      "source_scene_instance_id": "real_deploy_three_drawer_authoring_seed"
+    },
+    {
+      "binding_id": "binding_33f1af96562d58896962",
+      "display_name": "trash_bin_place_in_right / new_phase_2 / left_foot",
+      "object_category": "trash_bin",
+      "keypoint": "left_foot",
+      "relative_position": [
+        -0.3703922385289361,
+        0.2468301036136377,
+        0.04075989487399279
+      ],
+      "relative_quaternion_wxyz": [
+        0.9999571309467656,
+        -0.00017372218548158274,
+        -7.789019799001989e-05,
+        -0.009257430660422838
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task3",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "new_phase_2",
+      "source_object_name": "trash_bin_1",
+      "source_scene_instance_id": "task3_vla_forward"
+    },
+    {
+      "binding_id": "binding_36368fd5082aaa167b29",
+      "display_name": "cola_side_grasp_left / pregrasp / pelvis",
+      "object_category": "bottle",
+      "keypoint": "pelvis",
+      "relative_position": [
+        0.18367032689345592,
+        -0.464993773563391,
+        -0.13839382867806116
+      ],
+      "relative_quaternion_wxyz": [
+        0.692677437838642,
+        -4.905846356425115e-33,
+        -9.238695878194669e-34,
+        0.7212475075238003
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": false,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "cola_grasp_calibration"
+    },
+    {
+      "binding_id": "binding_3d7aae9bf0d276a4b1f2",
+      "display_name": "drawer_place_in_left / new_phase / head",
+      "object_category": "drawer",
+      "keypoint": "head",
+      "relative_position": [
+        -0.5962070416229344,
+        0.05565088419852468,
+        1.1316453386228638
+      ],
+      "relative_quaternion_wxyz": [
+        0.9996962521161942,
+        -5.401440258670161e-07,
+        0.02145613185462672,
+        -0.012125918949910438
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
+      "binding_id": "binding_3e0d11dec552a200a964",
+      "display_name": "drawer_place_in_left / close_drawer / head",
+      "object_category": "drawer",
+      "keypoint": "head",
+      "relative_position": [
+        -0.5972994673683563,
+        -0.018406858317285085,
+        1.0312270906968852
+      ],
+      "relative_quaternion_wxyz": [
+        0.9997596726055369,
+        0.00016316901129696543,
+        0.021455511420812954,
+        -0.004497936995447788
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": false,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "close_drawer",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
+      "binding_id": "binding_41b1e43f6e0588d0b5fc",
+      "display_name": "drawer_place_in_left / open_drawer / right_hand",
+      "object_category": "drawer",
+      "keypoint": "right_hand",
+      "relative_position": [
+        -0.39153927707349157,
+        -0.04305020736336053,
+        0.5644048248388203
+      ],
+      "relative_quaternion_wxyz": [
+        0.3999732199710373,
+        -0.002250127080264633,
+        0.9160115273051753,
+        -0.030647056598688112
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "open_drawer",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
       "binding_id": "binding_425628e8f5417ef2",
       "display_name": "container_place_in_right / preplace / right_foot",
       "object_category": "open_box",
@@ -26,6 +362,126 @@
       "source_scene_instance_id": "task2_reference"
     },
     {
+      "binding_id": "binding_4dcad87b998a7649500d",
+      "display_name": "cola_side_grasp_left / pregrasp / left_foot",
+      "object_category": "bottle",
+      "keypoint": "left_foot",
+      "relative_position": [
+        0.0623683317595623,
+        -0.44736658033469645,
+        -0.8736869412309689
+      ],
+      "relative_quaternion_wxyz": [
+        0.6926674411571946,
+        0.003874896991353765,
+        -0.0037214044996488464,
+        0.7212370985207298
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "cola_grasp_calibration"
+    },
+    {
+      "binding_id": "binding_4dcf7a5eadd0ef8d9fda",
+      "display_name": "trash_bin_place_in_right / place / right_hand",
+      "object_category": "trash_bin",
+      "keypoint": "right_hand",
+      "relative_position": [
+        -0.0022241403042889876,
+        -0.022912779332725588,
+        1.0370719826198251
+      ],
+      "relative_quaternion_wxyz": [
+        0.40168068283045066,
+        0.43112693540980895,
+        0.5664628122816403,
+        0.5761094313643759
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task3",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "place",
+      "source_object_name": "trash_bin_1",
+      "source_scene_instance_id": "task3_vla_forward"
+    },
+    {
+      "binding_id": "binding_535704c8c8388f56a9bc",
+      "display_name": "bottle_side_grasp_left / pregrasp / head",
+      "object_category": "bottle",
+      "keypoint": "head",
+      "relative_position": [
+        0.18145839715005055,
+        -0.45901897793311724,
+        0.3715667181272623
+      ],
+      "relative_quaternion_wxyz": [
+        0.6845680843593128,
+        0.02118987400458238,
+        -0.02513124664211343,
+        0.7282073520354654
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "cola_grasp_calibration"
+    },
+    {
+      "binding_id": "binding_5d4de1fb88189e2fe8b6",
+      "display_name": "drawer_place_in_left / place_object / pelvis",
+      "object_category": "drawer",
+      "keypoint": "pelvis",
+      "relative_position": [
+        -0.607014211902895,
+        0.02232085075581891,
+        0.6245237308606918
+      ],
+      "relative_quaternion_wxyz": [
+        0.9997060725254856,
+        -0.005973395429592288,
+        0.0034832545371522305,
+        0.023236911166069987
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "place_object",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
+      "binding_id": "binding_5e35570d6fad90ea8b97",
+      "display_name": "drawer_place_in_left / place_object / head",
+      "object_category": "drawer",
+      "keypoint": "head",
+      "relative_position": [
+        -0.5936536901296915,
+        1.1932436944361857e-05,
+        1.0652812873965747
+      ],
+      "relative_quaternion_wxyz": [
+        0.9996770101131712,
+        0.000551953713631857,
+        0.021449031249753236,
+        0.013620200319216746
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "place_object",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
       "binding_id": "binding_5f981d72900b76df",
       "display_name": "bottle_side_grasp_right / pregrasp / pelvis",
       "object_category": "bottle",
@@ -48,6 +504,102 @@
       "source_phase_label": "pregrasp",
       "source_object_name": "pantene_bottle",
       "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_621a3f5d86e264ad6887",
+      "display_name": "drawer_place_in_left / close_drawer / right_hand",
+      "object_category": "drawer",
+      "keypoint": "right_hand",
+      "relative_position": [
+        -0.2605367683304691,
+        -0.06327748700928572,
+        0.8018415343678543
+      ],
+      "relative_quaternion_wxyz": [
+        0.43380644766590554,
+        -0.049384591680025645,
+        0.8996500808488719,
+        0.0016911820432448388
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "close_drawer",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
+      "binding_id": "binding_6d7b34c3d2a7249bd628",
+      "display_name": "bottle_side_grasp_left / pregrasp / left_hand",
+      "object_category": "bottle",
+      "keypoint": "left_hand",
+      "relative_position": [
+        -0.1083090700252603,
+        -0.08314062107066243,
+        -0.0816203856787242
+      ],
+      "relative_quaternion_wxyz": [
+        0.009427594742119506,
+        0.010263798106020391,
+        -0.6713666096876006,
+        -0.740994365904623
+      ],
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "cola_grasp_calibration",
+      "binding_frame_kind": "asset_base_rigid_frame_v1"
+    },
+    {
+      "binding_id": "binding_6f624213301243172305",
+      "display_name": "trash_bin_place_in_right / place / left_foot",
+      "object_category": "trash_bin",
+      "keypoint": "left_foot",
+      "relative_position": [
+        -0.46079239817883055,
+        0.21727485217101344,
+        0.013855718649644293
+      ],
+      "relative_quaternion_wxyz": [
+        0.9959876654394686,
+        -0.012039407795502284,
+        0.016856670460818332,
+        0.08706018385775564
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task3",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "place",
+      "source_object_name": "trash_bin_1",
+      "source_scene_instance_id": "task3_vla_forward"
+    },
+    {
+      "binding_id": "binding_7697a6bd3b0bcdea",
+      "display_name": "real_deploy_drawer_upper_open_right / new_phase_7 / left_hand",
+      "object_category": "drawer",
+      "keypoint": "left_hand",
+      "relative_position": [
+        -0.016387647219180332,
+        -0.2486421463960452,
+        0.5653329952142161
+      ],
+      "relative_quaternion_wxyz": [
+        0.10986323252390957,
+        -0.7022708847215913,
+        -0.6924087981080967,
+        -0.12375674088409079
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "real_deploy_drawer_upper_drawer.json",
+      "source_phase_label": "new_phase_7",
+      "source_object_name": "real_deploy_drawer_upper_drawer",
+      "source_scene_instance_id": "real_deploy_three_drawer_authoring_seed"
     },
     {
       "binding_id": "binding_7866e5dc6bb53a62",
@@ -98,6 +650,150 @@
       "source_scene_instance_id": "task2_reference"
     },
     {
+      "binding_id": "binding_7ca94c6c9adaad846ee7",
+      "display_name": "drawer_place_in_left / withdraw_left_hand / right_hand",
+      "object_category": "drawer",
+      "keypoint": "right_hand",
+      "relative_position": [
+        -0.32989926610669185,
+        -0.047942839573885364,
+        0.5118177871021927
+      ],
+      "relative_quaternion_wxyz": [
+        0.6200019858635558,
+        -0.001288260096630009,
+        0.7831110568730674,
+        0.048300626438154484
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "withdraw_left_hand",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
+      "binding_id": "binding_8012c5da49a542f428b0",
+      "display_name": "trash_bin_place_in_right / new_phase / left_hand",
+      "object_category": "trash_bin",
+      "keypoint": "left_hand",
+      "relative_position": [
+        0.010300671829236635,
+        0.46798417508992274,
+        1.007158877340054
+      ],
+      "relative_quaternion_wxyz": [
+        0.3843453349435878,
+        0.5528516587474608,
+        0.4252555671514624,
+        0.604806919218002
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task3",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "trash_bin_1",
+      "source_scene_instance_id": "task3_vla_forward"
+    },
+    {
+      "binding_id": "binding_84cc05b0be33318108ec",
+      "display_name": "drawer_place_in_left / new_phase / pelvis",
+      "object_category": "drawer",
+      "keypoint": "pelvis",
+      "relative_position": [
+        -0.6152867429486811,
+        0.05132848169700796,
+        0.7004022074471428
+      ],
+      "relative_quaternion_wxyz": [
+        0.9999872557866488,
+        -1.244573604772325e-34,
+        -6.283422339284012e-37,
+        -0.005048590326776681
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": false,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
+      "binding_id": "binding_8f5318fae94f557831e3",
+      "display_name": "bottle_side_grasp_left / pregrasp / head",
+      "object_category": "bottle",
+      "keypoint": "head",
+      "relative_position": [
+        0.1815443177342936,
+        -0.4574295312137555,
+        0.34739462695425793
+      ],
+      "relative_quaternion_wxyz": [
+        0.6845680843593128,
+        0.02118987400458238,
+        -0.02513124664211343,
+        0.7282073520354654
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "cola_grasp_calibration"
+    },
+    {
+      "binding_id": "binding_936a31dc9ddc017dde69",
+      "display_name": "drawer_place_in_left / open_drawer / head",
+      "object_category": "drawer",
+      "keypoint": "head",
+      "relative_position": [
+        -0.5479162810037291,
+        0.0054269382851003245,
+        1.128537882933088
+      ],
+      "relative_quaternion_wxyz": [
+        0.9980719757089036,
+        0.0015090679536873819,
+        0.02140299764906859,
+        0.05824058473325276
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "open_drawer",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
+      "binding_id": "binding_9541e3acc43ffec3b236",
+      "display_name": "cola_side_grasp_left / pregrasp / pelvis",
+      "object_category": "bottle",
+      "keypoint": "pelvis",
+      "relative_position": [
+        0.18365323029016772,
+        -0.4645708931786433,
+        -0.15067539546124775
+      ],
+      "relative_quaternion_wxyz": [
+        0.692677437838642,
+        -5.868219856236463e-33,
+        -2.332048875228628e-33,
+        0.7212475075238003
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": false,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "cola_grasp_calibration"
+    },
+    {
       "binding_id": "binding_98c257c5bfde163d",
       "display_name": "bottle_side_grasp_right / pregrasp / right_hand",
       "object_category": "bottle",
@@ -120,6 +816,198 @@
       "source_phase_label": "pregrasp",
       "source_object_name": "pantene_bottle",
       "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_9b211631bc9e3bf134f2",
+      "display_name": "drawer_place_in_left / place_object / right_hand",
+      "object_category": "drawer",
+      "keypoint": "right_hand",
+      "relative_position": [
+        -0.3693455657100374,
+        -0.054533856156103865,
+        0.5472368967638795
+      ],
+      "relative_quaternion_wxyz": [
+        0.36078223990160085,
+        0.01982113696927262,
+        0.9257298016717135,
+        -0.11165855183405829
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "place_object",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
+      "binding_id": "binding_9db8fc78c348409d2d12",
+      "display_name": "trash_bin_place_in_right / new_phase / pelvis",
+      "object_category": "trash_bin",
+      "keypoint": "pelvis",
+      "relative_position": [
+        -0.4185246417225368,
+        0.13059453223341172,
+        0.7930000000000005
+      ],
+      "relative_quaternion_wxyz": [
+        0.9999706446862101,
+        -3.7240884734822156e-33,
+        2.833129254191766e-33,
+        0.007662229822013445
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": false,
+      "source_task_profile": "release_task3",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "trash_bin_1",
+      "source_scene_instance_id": "task3_vla_forward"
+    },
+    {
+      "binding_id": "binding_a42475bdfa263dc1",
+      "display_name": "real_deploy_drawer_upper_open_right / new_phase_5 / left_hand",
+      "object_category": "drawer",
+      "keypoint": "left_hand",
+      "relative_position": [
+        -0.02082584782046348,
+        -0.5290864638548389,
+        0.545962537645124
+      ],
+      "relative_quaternion_wxyz": [
+        0.18068461968143826,
+        -0.6857635316144993,
+        -0.6773868479448619,
+        -0.19552111177442733
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "real_deploy_drawer_upper_drawer.json",
+      "source_phase_label": "new_phase_5",
+      "source_object_name": "real_deploy_drawer_upper_drawer",
+      "source_scene_instance_id": "real_deploy_three_drawer_authoring_seed"
+    },
+    {
+      "binding_id": "binding_a7a5bbc8c1c4772abbad",
+      "display_name": "trash_bin_place_in_right / new_phase / right_hand",
+      "object_category": "trash_bin",
+      "keypoint": "right_hand",
+      "relative_position": [
+        -0.025491211142882775,
+        -0.1932875541605416,
+        1.0135815745617631
+      ],
+      "relative_quaternion_wxyz": [
+        0.6171563063199961,
+        0.38943716109302845,
+        0.5758292761518184,
+        0.36861556648591887
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task3",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "trash_bin_1",
+      "source_scene_instance_id": "task3_vla_forward"
+    },
+    {
+      "binding_id": "binding_aaf2ce016db50f5c1e0a",
+      "display_name": "drawer_place_in_left / close_drawer / left_hand",
+      "object_category": "drawer",
+      "keypoint": "left_hand",
+      "relative_position": [
+        -0.26509801214920287,
+        0.2516160308138732,
+        0.9329762214472672
+      ],
+      "relative_quaternion_wxyz": [
+        0.5821963570015388,
+        0.5089705833454555,
+        0.25197527340614134,
+        0.5818116609135846
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "close_drawer",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
+      "binding_id": "binding_ad391ae6a9d76f0eafb1",
+      "display_name": "bottle_side_grasp_left / pregrasp / left_hand",
+      "object_category": "bottle",
+      "keypoint": "left_hand",
+      "relative_position": [
+        -0.0661392378616044,
+        -0.037426901092049915,
+        -0.0771103135511747
+      ],
+      "relative_quaternion_wxyz": [
+        0.009427594742119854,
+        0.010263798106020442,
+        -0.671366609687601,
+        -0.7409943659046226
+      ],
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "cola_grasp_calibration",
+      "binding_frame_kind": "asset_base_rigid_frame_v1"
+    },
+    {
+      "binding_id": "binding_ad60c100b65c8310",
+      "display_name": "real_deploy_drawer_upper_open_right / new_phase_3 / right_hand",
+      "object_category": "drawer",
+      "keypoint": "right_hand",
+      "relative_position": [
+        0.4320322113095232,
+        -0.2162427566187752,
+        0.6928080719129664
+      ],
+      "relative_quaternion_wxyz": [
+        0.1055524418019277,
+        -0.1174755141500504,
+        0.8374385949340237,
+        0.5232158114198767
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "real_deploy_drawer_upper_drawer.json",
+      "source_phase_label": "new_phase_3",
+      "source_object_name": "real_deploy_drawer_upper_drawer",
+      "source_scene_instance_id": "real_deploy_three_drawer_authoring_seed"
+    },
+    {
+      "binding_id": "binding_b76bf41bf37c7d303e76",
+      "display_name": "drawer_place_in_left / withdraw_left_hand / pelvis",
+      "object_category": "drawer",
+      "keypoint": "pelvis",
+      "relative_position": [
+        -0.5993818538230137,
+        0.02260906440608279,
+        0.5401614990016339
+      ],
+      "relative_quaternion_wxyz": [
+        0.9999872557866488,
+        -1.2445736047721626e-34,
+        -6.283422339283077e-37,
+        -0.005048590326776042
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": false,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "withdraw_left_hand",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
     },
     {
       "binding_id": "binding_baa39b9ecef78213",
@@ -170,6 +1058,78 @@
       "source_scene_instance_id": "task2_reference"
     },
     {
+      "binding_id": "binding_be566bb5ae83ed7959f2",
+      "display_name": "drawer_place_in_left / withdraw_left_hand / left_hand",
+      "object_category": "drawer",
+      "keypoint": "left_hand",
+      "relative_position": [
+        -0.32246084672550274,
+        0.274338895988298,
+        0.7895367945554777
+      ],
+      "relative_quaternion_wxyz": [
+        -0.2696208539268891,
+        -0.5127886053307541,
+        -0.3080020622958549,
+        -0.7546437377943155
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "withdraw_left_hand",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
+      "binding_id": "binding_bedadaadc64a1c811dc9",
+      "display_name": "cola_side_grasp_left / pregrasp / right_foot",
+      "object_category": "bottle",
+      "keypoint": "right_foot",
+      "relative_position": [
+        0.29928821291286306,
+        -0.4402764005849018,
+        -0.8738092786904892
+      ],
+      "relative_quaternion_wxyz": [
+        0.6925847548201689,
+        0.011798297932109878,
+        -0.011330943534943358,
+        0.721151001715452
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "cola_grasp_calibration"
+    },
+    {
+      "binding_id": "binding_bf0e3999df9f42f9",
+      "display_name": "real_deploy_drawer_upper_open_right / new_phase_5 / right_hand",
+      "object_category": "drawer",
+      "keypoint": "right_hand",
+      "relative_position": [
+        0.050735363602617274,
+        -0.3019982334128051,
+        0.7365235575675725
+      ],
+      "relative_quaternion_wxyz": [
+        0.5260152045666396,
+        -0.4951476450789622,
+        0.4863721412043317,
+        0.4915068202963088
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "real_deploy_drawer_upper_drawer.json",
+      "source_phase_label": "new_phase_5",
+      "source_object_name": "real_deploy_drawer_upper_drawer",
+      "source_scene_instance_id": "real_deploy_three_drawer_authoring_seed"
+    },
+    {
       "binding_id": "binding_c0837fefa3693a3f",
       "display_name": "container_place_in_right / preplace / head",
       "object_category": "open_box",
@@ -184,6 +1144,30 @@
         -0.0011612104587973204,
         0.021424686339016993,
         -0.02127166775692643
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "task2_open_box.json",
+      "source_phase_label": "preplace",
+      "source_object_name": "task2_open_box",
+      "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_c0837fefa3693a3f_left_candidate",
+      "display_name": "container_place_in_right / preplace / head / mirrored left candidate",
+      "object_category": "open_box",
+      "keypoint": "head",
+      "relative_position": [
+        0.31793242010782213,
+        0.019785901880471087,
+        1.1842415600756842
+      ],
+      "relative_quaternion_wxyz": [
+        0.9981939723809765,
+        0.00041346755646952534,
+        0.021452147655529243,
+        0.05611085374356189
       ],
       "binding_frame_kind": "interaction_object_rigid_frame_v1",
       "orientation_enabled": true,
@@ -218,6 +1202,102 @@
       "source_scene_instance_id": "task2_reference"
     },
     {
+      "binding_id": "binding_d17460ef77a04e44c179",
+      "display_name": "trash_bin_place_in_right / new_phase / left_foot",
+      "object_category": "trash_bin",
+      "keypoint": "left_foot",
+      "relative_position": [
+        -0.4720213867400268,
+        0.25704538847954056,
+        0.006505018707452638
+      ],
+      "relative_quaternion_wxyz": [
+        0.9989027382169239,
+        0.00033924304747222654,
+        0.0005987950403497946,
+        0.046827832977686445
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task3",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "trash_bin_1",
+      "source_scene_instance_id": "task3_vla_forward"
+    },
+    {
+      "binding_id": "binding_d5642b479344c1a69bf5",
+      "display_name": "trash_bin_place_in_right / new_phase / right_foot",
+      "object_category": "trash_bin",
+      "keypoint": "right_foot",
+      "relative_position": [
+        -0.34976186223051253,
+        0.013128005875000306,
+        0.03921321567800574
+      ],
+      "relative_quaternion_wxyz": [
+        0.9999706446862102,
+        2.4307528279949918e-18,
+        -1.3663251264904636e-17,
+        0.007662229822013311
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task3",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "trash_bin_1",
+      "source_scene_instance_id": "task3_vla_forward"
+    },
+    {
+      "binding_id": "binding_d5b2c926bfa65e94a1ea",
+      "display_name": "trash_bin_place_in_right / place / right_foot",
+      "object_category": "trash_bin",
+      "keypoint": "right_foot",
+      "relative_position": [
+        -0.21415188063072058,
+        0.01745872853208461,
+        0.025378548959451148
+      ],
+      "relative_quaternion_wxyz": [
+        0.9949748192339527,
+        -0.039302042518057856,
+        -0.09094280464488935,
+        0.014486712104325398
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task3",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "place",
+      "source_object_name": "trash_bin_1",
+      "source_scene_instance_id": "task3_vla_forward"
+    },
+    {
+      "binding_id": "binding_d5e764195a4b1eaa79e7",
+      "display_name": "cola_side_grasp_left / pregrasp / right_foot",
+      "object_category": "bottle",
+      "keypoint": "right_foot",
+      "relative_position": [
+        0.29928821291286306,
+        -0.4402764005849018,
+        -0.8738092786904892
+      ],
+      "relative_quaternion_wxyz": [
+        0.6925847548201689,
+        0.011798297932109878,
+        -0.011330943534943358,
+        0.721151001715452
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "pantene_bottle.json",
+      "source_phase_label": "pregrasp",
+      "source_object_name": "pantene_bottle",
+      "source_scene_instance_id": "cola_grasp_calibration"
+    },
+    {
       "binding_id": "binding_d91cd2d49c5e26ed",
       "display_name": "container_place_in_right / new_phase / head",
       "object_category": "open_box",
@@ -240,6 +1320,54 @@
       "source_phase_label": "new_phase",
       "source_object_name": "task2_open_box",
       "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_d9950b8f6971274f938d",
+      "display_name": "drawer_place_in_left / new_phase / left_hand",
+      "object_category": "drawer",
+      "keypoint": "left_hand",
+      "relative_position": [
+        -0.3558505930708842,
+        0.38601526772730355,
+        0.8432683722014718
+      ],
+      "relative_quaternion_wxyz": [
+        -0.34857549258511356,
+        -0.5728451603875547,
+        -0.5309083211324844,
+        -0.5181504634195447
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
+      "binding_id": "binding_eb4c7b9e730a499b",
+      "display_name": "real_deploy_drawer_upper_open_right / new_phase_3 / left_hand",
+      "object_category": "drawer",
+      "keypoint": "left_hand",
+      "relative_position": [
+        -0.016505904669031533,
+        -0.25486629647890646,
+        0.5660599316463628
+      ],
+      "relative_quaternion_wxyz": [
+        0.18112732842522936,
+        -0.6856355904287375,
+        -0.6772686058393971,
+        -0.19596929243974703
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "real_deploy_drawer_upper_drawer.json",
+      "source_phase_label": "new_phase_3",
+      "source_object_name": "real_deploy_drawer_upper_drawer",
+      "source_scene_instance_id": "real_deploy_three_drawer_authoring_seed"
     },
     {
       "binding_id": "binding_ec1b57d698729528",
@@ -266,6 +1394,78 @@
       "source_scene_instance_id": "task2_reference"
     },
     {
+      "binding_id": "binding_ec1b57d698729528_left_candidate",
+      "display_name": "container_place_in_right / preplace / left_hand / mirrored left candidate",
+      "object_category": "open_box",
+      "keypoint": "right_hand",
+      "relative_position": [
+        0.6153929258603481,
+        -0.2174848450623292,
+        0.966404525905059
+      ],
+      "relative_quaternion_wxyz": [
+        0.4806741445078631,
+        0.47106565565540637,
+        0.5150430882631717,
+        0.5308296639185783
+      ],
+      "binding_frame_kind": "interaction_object_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "task2_open_box.json",
+      "source_phase_label": "preplace",
+      "source_object_name": "task2_open_box",
+      "source_scene_instance_id": "task2_reference"
+    },
+    {
+      "binding_id": "binding_f0ea03c9bc8a77d5d608",
+      "display_name": "trash_bin_place_in_right / new_phase_2 / right_foot",
+      "object_category": "trash_bin",
+      "keypoint": "right_foot",
+      "relative_position": [
+        -0.3732339678996263,
+        -0.011861275829090287,
+        0.18949691731482637
+      ],
+      "relative_quaternion_wxyz": [
+        0.9998249251772257,
+        0.003023362574254639,
+        0.008233369054176059,
+        -0.016528457493594665
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task3",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "new_phase_2",
+      "source_object_name": "trash_bin_1",
+      "source_scene_instance_id": "task3_vla_forward"
+    },
+    {
+      "binding_id": "binding_f4dacfa844f1f3eb6643",
+      "display_name": "drawer_place_in_left / open_drawer / left_foot",
+      "object_category": "drawer",
+      "keypoint": "left_foot",
+      "relative_position": [
+        -0.5929062656716614,
+        0.12305236600633848,
+        0.0581634069579743
+      ],
+      "relative_quaternion_wxyz": [
+        0.9986425802888608,
+        -0.007175755264234744,
+        0.008086725222076721,
+        0.05095203867930104
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "open_drawer",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
       "binding_id": "binding_f59fb92ec678b1bd",
       "display_name": "bottle_side_grasp_right / pregrasp / head",
       "object_category": "bottle",
@@ -290,6 +1490,78 @@
       "source_scene_instance_id": "task2_reference"
     },
     {
+      "binding_id": "binding_f973c18d612ca106cd85",
+      "display_name": "trash_bin_place_in_right / new_phase / head",
+      "object_category": "trash_bin",
+      "keypoint": "head",
+      "relative_position": [
+        -0.40719891987648416,
+        0.13097226410767368,
+        1.2179765603737245
+      ],
+      "relative_quaternion_wxyz": [
+        0.9997360807697825,
+        -0.00010955604191093508,
+        0.021455852160391194,
+        0.008209945957195276
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": false,
+      "source_task_profile": "release_task3",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "new_phase",
+      "source_object_name": "trash_bin_1",
+      "source_scene_instance_id": "task3_vla_forward"
+    },
+    {
+      "binding_id": "binding_fe96d3da34deb4a9c5fc",
+      "display_name": "drawer_place_in_left / withdraw_left_hand / head",
+      "object_category": "drawer",
+      "keypoint": "head",
+      "relative_position": [
+        -0.6085237182239024,
+        -0.02303597357286044,
+        1.066040109484723
+      ],
+      "relative_quaternion_wxyz": [
+        0.9989863981458003,
+        0.0011086510622138467,
+        0.021427470389132147,
+        0.03957032632195417
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "withdraw_left_hand",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
+      "binding_id": "binding_ff59ef794e71891dd716",
+      "display_name": "drawer_place_in_left / open_drawer / left_hand",
+      "object_category": "drawer",
+      "keypoint": "left_hand",
+      "relative_position": [
+        -0.366888046758563,
+        0.35044870940463096,
+        0.9015464414578667
+      ],
+      "relative_quaternion_wxyz": [
+        -0.39200172980527587,
+        -0.5582122404275868,
+        -0.4181941518122254,
+        -0.5998728113996658
+      ],
+      "binding_frame_kind": "asset_base_rigid_frame_v1",
+      "orientation_enabled": true,
+      "source_task_profile": "release_task5",
+      "source_project_path": "generated_task.backend_project.json",
+      "source_phase_label": "open_drawer",
+      "source_object_name": "drawer_1",
+      "source_scene_instance_id": "task5_vla_forward"
+    },
+    {
       "binding_id": "binding_task2_open_box_right_hand_preplace_v1",
       "display_name": "open_box / right_hand / task2 preplace migration",
       "object_category": "open_box",
@@ -304,6 +1576,31 @@
         0.15063643566617504,
         0.678652340376549,
         0.1997219840734046
+      ],
+      "orientation_enabled": true,
+      "source_task_profile": "interaction_binding_authoring",
+      "source_project_path": "task2_open_box.json",
+      "source_phase_label": "preplace",
+      "migration": "world_absolute_to_task2_open_box_object_relative_v1",
+      "source_object_name": "task2_open_box",
+      "source_scene_instance_id": "task2_reference",
+      "binding_frame_kind": "interaction_object_rigid_frame_v1"
+    },
+    {
+      "binding_id": "binding_task2_open_box_right_hand_preplace_v1_left_candidate",
+      "display_name": "open_box / right_hand / task2 preplace migration / mirrored left candidate",
+      "object_category": "open_box",
+      "keypoint": "left_hand",
+      "relative_position": [
+        0.7365960991337608,
+        0.18264223575684618,
+        1.0882745800845222
+      ],
+      "relative_quaternion_wxyz": [
+        0.17842932624806238,
+        0.6722546250631797,
+        0.1770142760625283,
+        0.6963495104370256
       ],
       "orientation_enabled": true,
       "source_task_profile": "interaction_binding_authoring",

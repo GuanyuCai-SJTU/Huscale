@@ -1,0 +1,68 @@
+{
+  "schema": "huscale_atomic_skills_v1",
+  "skills": [
+    {
+      "id": "grasp_bottle_right",
+      "label": "右手抓瓶",
+      "task": "task2",
+      "template": "bottle_side_grasp_right",
+      "file": "bottle.yaml",
+      "object": "pantene_bottle",
+      "object_argument": "object"
+    },
+    {
+      "id": "place_box_right",
+      "label": "右手放入箱中",
+      "task": "task2",
+      "template": "container_place_in_right",
+      "file": "container.yaml",
+      "object": "b_task2_open_box",
+      "object_argument": "target"
+    },
+    {
+      "id": "pedal_disposal_right",
+      "label": "右手持瓶踩踏投放",
+      "task": "task3",
+      "template": "trash_bin_place_in_right",
+      "file": "trash_bin.yaml",
+      "object": "trash_bin_1",
+      "object_argument": "target"
+    },
+    {
+      "id": "bedside_stow_right",
+      "label": "右手持瓶收纳到床头柜",
+      "task": "task4",
+      "template": "real_deploy_drawer_upper_place_close_right",
+      "file": "bedside_stow.yaml",
+      "object": "real_deploy_drawer_upper_drawer",
+      "object_argument": "target"
+    },
+    {
+      "id": "grasp_bottle_left",
+      "label": "左手抓瓶",
+      "task": "task5",
+      "template": "cola_side_grasp_left",
+      "file": "cola_left.yaml",
+      "object": "pantene_bottle",
+      "object_argument": "object"
+    },
+    {
+      "id": "drawer_stow_left",
+      "label": "左手持瓶收纳到抽屉",
+      "task": "task5",
+      "template": "drawer_place_in_left",
+      "file": "drawer_place.yaml",
+      "object": "drawer_1",
+      "object_argument": "target"
+    },
+    {
+      "id": "place_box_left",
+      "label": "左手放入箱中",
+      "task": "task6",
+      "template": "container_place_in_left_candidate",
+      "file": "container_left_candidate.yaml",
+      "object": "c_task2_open_box",
+      "object_argument": "target"
+    }
+  ]
+}

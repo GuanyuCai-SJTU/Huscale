@@ -317,7 +317,7 @@ def _ground_interaction_success(interaction) -> dict[str, Any]:
     return grounded
 
 
-def _terminal_physical_success_contract(compiled: CompiledTask) -> dict[str, Any]:
+def build_physical_success_contract(compiled: CompiledTask) -> dict[str, Any]:
     """Check all persistent outcomes, not merely the last bottle in a chain."""
     grounded = _ground_interaction_success(compiled.interactions[-1])
     persistent = []
@@ -414,6 +414,8 @@ def build_existing_task_export(
                 navigation["upper_body_reference"] = copy.deepcopy(
                     segment.navigation.upper_body_reference
                 )
+            if segment.navigation.path_facing_only:
+                navigation["path_facing_only"] = True
             if index == 0:
                 spawn = compiled.scene.instance.robot_spawn
                 navigation["start_root_position"] = list(spawn.xyz)
@@ -521,7 +523,7 @@ def build_existing_task_export(
             "direct_joint_offset_used": False,
             "physical_state_write_used": False,
         },
-        "physical_success_contract": _terminal_physical_success_contract(compiled),
+        "physical_success_contract": build_physical_success_contract(compiled),
         "generator_provenance": {
             "generator_schema": compiler_version,
             "scene_template": compiled.scene.instance.template_id,
@@ -569,6 +571,7 @@ def build_backend_project_snapshot(
         "profile_id": compiled.task.task_id,
         "source": "g1_task_compiler_v1",
     }
+    project["physical_success_contract"] = build_physical_success_contract(compiled)
     project["object_frames"] = compiled.scene.object_frames()
     project["robot"]["initial_root_position"] = list(
         compiled.scene.instance.robot_spawn.xyz
@@ -588,6 +591,7 @@ def build_backend_project_snapshot(
             target = segment.navigation.target_root_pose
             navigation = {
                 "planner": "sonic_target_velocity_v2_offline",
+                "target_object_name": segment.navigation.target_object,
                 "goal_root_position": list(target.xyz),
                 "goal_facing_yaw_rad": target.yaw_rad,
                 "required_via_points_xy_m": [
@@ -630,6 +634,8 @@ def build_backend_project_snapshot(
                 navigation["upper_body_reference"] = copy.deepcopy(
                     segment.navigation.upper_body_reference
                 )
+            if segment.navigation.path_facing_only:
+                navigation["path_facing_only"] = True
             if not project_segments:
                 spawn = compiled.scene.instance.robot_spawn
                 navigation["start_root_position"] = list(spawn.xyz)

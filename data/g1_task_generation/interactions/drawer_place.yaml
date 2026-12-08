@@ -1,0 +1,258 @@
+schema: g1_interaction_template_v1
+id: drawer_place_in_left
+object_category: bottle
+semantic: place_in
+status: ready
+parameters:
+  hand: left
+argument_categories:
+  object:
+  - bottle
+  target:
+  - drawer
+preconditions:
+- predicate: holding
+  hand: left
+  object: $object
+- predicate: closed
+  object: $target
+effects:
+- predicate: inside
+  object: $object
+  container: $target
+- predicate: hand_free
+  hand: left
+- predicate: closed
+  object: $target
+success:
+  type: full_object_containment
+  object_argument: object
+  container_argument: target
+valid_object_geometry: {}
+required_authoring: []
+navigation:
+  required: true
+  object_argument: target
+  root_object_relative:
+    xyz:
+    - -0.006115648845236299
+    - -0.45135621049874813
+    - 0.0
+    yaw_mode: face_object
+    yaw_offset_deg: 0.1977530970004061
+  terminal_xy_tolerance_m: 0.05
+  terminal_yaw_tolerance_deg: 10.0
+  planning_obstacle_exclusions: []
+manipulation:
+  phases:
+  - type: spatial
+    name: approach_drawer
+    duration_s: 1.5
+    hands:
+      left: hold
+      right: hold
+    targets: {}
+    default_pose_recovery_mode: phase_start_xy_yaw_grounded_shared_dof_v1
+  - type: spatial
+    name: new_phase
+    duration_s: 2.0
+    hands:
+      left: hold
+      right: hold
+    targets:
+      pelvis:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_84cc05b0be33318108ec
+          category: drawer
+          keypoint: pelvis
+      left_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_d9950b8f6971274f938d
+          category: drawer
+          keypoint: left_hand
+      right_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_012caa9e491306faddac
+          category: drawer
+          keypoint: right_hand
+      head:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_3d7aae9bf0d276a4b1f2
+          category: drawer
+          keypoint: head
+    runtime_compensation: true
+    runtime_compensation_keypoints:
+    - right_hand
+    replan_attempts: 1
+  - type: spatial
+    name: open_drawer
+    duration_s: 3.0
+    hands:
+      left: hold
+      right: hold
+    targets:
+      left_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_ff59ef794e71891dd716
+          category: drawer
+          keypoint: left_hand
+      right_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_41b1e43f6e0588d0b5fc
+          category: drawer
+          keypoint: right_hand
+      head:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_936a31dc9ddc017dde69
+          category: drawer
+          keypoint: head
+      left_foot:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_f4dacfa844f1f3eb6643
+          category: drawer
+          keypoint: left_foot
+    runtime_compensation: true
+    runtime_compensation_keypoints:
+    - right_hand
+    replan_attempts: 1
+  - type: spatial
+    name: place_object
+    duration_s: 2.0
+    hands:
+      left: hold
+      right: hold
+    targets:
+      pelvis:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_5d4de1fb88189e2fe8b6
+          category: drawer
+          keypoint: pelvis
+      left_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_11ee072cc962b418ca11
+          category: drawer
+          keypoint: left_hand
+      right_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_9b211631bc9e3bf134f2
+          category: drawer
+          keypoint: right_hand
+      head:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_5e35570d6fad90ea8b97
+          category: drawer
+          keypoint: head
+    runtime_compensation: true
+    runtime_compensation_keypoints:
+    - left_hand
+    replan_attempts: 1
+  - type: open_hand
+    name: release_object
+    duration_s: 1.0
+    hands:
+      left: open
+      right: open
+    targets: {}
+  - type: spatial
+    name: withdraw_left_hand
+    duration_s: 2.0
+    hands:
+      left: hold
+      right: hold
+    targets:
+      pelvis:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_b76bf41bf37c7d303e76
+          category: drawer
+          keypoint: pelvis
+      left_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_be566bb5ae83ed7959f2
+          category: drawer
+          keypoint: left_hand
+      right_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_7ca94c6c9adaad846ee7
+          category: drawer
+          keypoint: right_hand
+      head:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_fe96d3da34deb4a9c5fc
+          category: drawer
+          keypoint: head
+    runtime_compensation: true
+    runtime_compensation_keypoints:
+    - left_hand
+    replan_attempts: 1
+  - type: spatial
+    name: close_drawer
+    duration_s: 3.0
+    hands:
+      left: hold
+      right: hold
+    targets:
+      left_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_aaf2ce016db50f5c1e0a
+          category: drawer
+          keypoint: left_hand
+      right_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_621a3f5d86e264ad6887
+          category: drawer
+          keypoint: right_hand
+      head:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_3e0d11dec552a200a964
+          category: drawer
+          keypoint: head
+    runtime_compensation: true
+    runtime_compensation_keypoints:
+    - right_hand
+    replan_attempts: 1
+  - type: spatial
+    name: recover
+    duration_s: 3.0
+    hands:
+      left: hold
+      right: hold
+    targets: {}
+    default_pose_recovery_mode: phase_start_xy_yaw_grounded_shared_dof_v1

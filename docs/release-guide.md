@@ -72,36 +72,20 @@ For rendering, run `python -m scripts.check_runtime --for replay --cpu-render` o
 ## Calibrate in Viser
 
 ```bash
-# Edit the bundled Task 2 whole-body IK project in English.
-python calibrate.py --task task2 --lang en
-
-# Or open the object-relative binding editor, with Task 2 grasp and placement examples.
-python calibrate.py --mode binding --task task2 --port 10089 --lang en
+python calibrate.py --workdir runs/project --skill grasp_bottle_right --lang en
 ```
 
-Open `http://127.0.0.1:10088` for the task planner or `http://127.0.0.1:10089` for the binding workbench. Use **Language / 语言** to switch without clearing the draft. User-defined names are not translated. If Viser runs on a remote Linux host, forward the ports you use with `ssh -N -L 10088:127.0.0.1:10088 -L 10089:127.0.0.1:10089 user@host`, then open the same local addresses. Both editors copy their inputs under `runs/calibration`. Use `--workdir runs/my_calibration` to keep drafts separate.
+Open `http://127.0.0.1:10088`. **Switch workspace** selects one of the seven atomic skills. **Language / 语言** switches the interface without clearing the draft. User-defined names are not translated. For a remote host, forward the port with `ssh -N -L 10088:127.0.0.1:10088 user@host`.
 
 [![Released English Viser binding editor showing the 3D scene and the segment controls](media/viser-binding-en.webp)](media/viser-binding-en.webp)
 
-*The binding workbench shows the robot and object on the left and the workspace, language selector, and segment timeline on the right. Click to enlarge.*
+*The binding workbench shows the robot and object on the left and the skill timeline on the right. Click to enlarge.*
 
-See the [Viser controls reference](viser-controls.md) for button-by-button descriptions of both editors.
+1. Select a spatial IK phase, drag a keypoint and use **Preview current phase**. Adjust opening and closing in their own hand phases.
+2. Use **Save binding draft** for work in progress. **Run physics preview** checks the current draft's contacts in isolation. **Publish binding / interaction** updates the reusable local template and binding library.
+3. Follow the [task recipe guide](task-composition.md) to compose the skills, add navigation legs, review the timeline, and run full-task physics. Use the same `--workdir` for calibration and composition.
 
-**Example A — edit a complete Task 2 rollout**
-
-1. In **Current task segment**, choose the first SONIC navigation segment. Drag the root gizmo to set destination XY and heading.
-2. Switch to the grasp IK segment and pick its pregrasp phase. Drag **Right hand** in the scene, then click **Solve and preview current phase IK**. The body pose of a hand-only open/close phase inherits the preceding pose.
-3. Click **Preview all phases** to inspect the reference. Click **Save task and export for physical rollout** to save the editable project and get the JSON path to pass to `collect.py --target`.
-
-Use **Edit shared Auto Route / IK default pose (29 joints)** on the first SONIC segment to adjust the default standing posture. **Save shared Auto Route / IK default pose** saves the named MuJoCo joint values for this work directory. No legacy motion converter is needed.
-
-**Example B — edit an object-relative bottle grasp**
-
-1. Open **Bottle grasp** in the binding editor. Choose a spatial phase and drag a keypoint. Its pose is saved relative to the bottle. To adjust closure timing, use a separate **Close hand** phase.
-2. Click **Preview current phase**, then **Save binding draft**. Use **Publish binding / interaction** only when you want to write the edited geometry and phase definition to the local template.
-3. Click **Run physics preview** and use the replay slider to inspect contacts. You can switch to **Box placement** in the same editor. This isolated preview is not a full-task success test. Use Example A and `collect.py` for full-task acceptance.
-
-To go beyond the six preset tasks, follow the [custom-skill walkthrough](custom-skills.md). It shows how to publish a reusable template and compose a task from ordered template calls.
+See the [skill calibration guide](custom-skills.md) for file paths and creating skills. The [Viser controls reference](viser-controls.md) also covers the separate whole-task timeline inspector (`--mode ik`).
 
 ### If startup or preview fails
 
@@ -111,7 +95,7 @@ To go beyond the six preset tasks, follow the [custom-skill walkthrough](custom-
 | A package import fails | Run `python -m scripts.check_runtime --for editor` in the same Python environment. The shipped Viser UI was tested on 1.0.30 and 1.1.1. |
 | The SONIC planner is missing | Open and edit drafts normally. Install the planner or pass `--planner /path/to/planner_sonic.onnx` before collecting or running physics preview. |
 | EGL is unavailable | Use `--preview-gl osmesa` or `--preview-gl egl-software` for CPU rendering, or `--preview-gl glfw` with a desktop display. Physics preview can still record the replay when no MP4 backend works. Use **Load latest replay** to inspect it. |
-| An IK solve or physical preview runs too long | The child process times out without closing the editor. The defaults are 120 s for IK and 300 s for physics, adjustable with `--ik-timeout` and `--preview-timeout`. Check the error shown in the panel and the logs under `runs/calibration/previews`. |
+| An IK solve or physical preview runs too long | The child process times out without closing the editor. The defaults are 120 s for IK and 300 s for physics, adjustable with `--ik-timeout` and `--preview-timeout`. Check the error shown in the panel and the logs under `runs/project/previews`. |
 
 On Linux, `python tests/smoke_viser.py` checks both panels, language switching, draft save and reload, missing-planner recovery and isolated IK. The test does not need the SONIC download.
 
@@ -131,7 +115,7 @@ python collect.py --task all --workers 2 --require-all --output runs/six_tasks
 # One pedal-disposal rollout with synchronized 320×320 head-camera RGB (auto backend).
 python collect.py --task task3 --ego-rgb --require-all --output runs/task3-rgb
 
-# Run the target JSON shown by Viser's Save and Export button.
+# Run the target JSON exported by compose.py.
 python collect.py --target "/path/to/exported_task.json" --output runs/custom
 ```
 

@@ -24,8 +24,8 @@
 
 ## 开源进度
 
-- [x] [双语 Viser 标定与六个任务示例](docs/release-guide.zh-CN.md#在-viser-中标定)
-- [x] [自定义原子技能与任务组合](docs/custom-skills.zh-CN.md)
+- [x] [七个原子技能的双语 Viser 标定](docs/release-guide.zh-CN.md#在-viser-中标定)
+- [x] [六个可修改任务配方与自定义 SONIC/IK 组合](docs/task-composition.zh-CN.md)
 - [x] [全身 Tracker 推理权重（`model_14490.onnx`）](models/tracker/model_14490.onnx)
 - [x] [MuJoCo 物理数据采集](docs/release-guide.zh-CN.md#物理采集示例)
 - [x] [CUDA 批量 IK 与多卡并行采集](docs/release-guide.zh-CN.md#cuda-ik)
@@ -41,7 +41,8 @@
 
 - **[发布版使用手册](docs/release-guide.zh-CN.md)** · 推荐环境、界面配图和六任务操作示例。
 - **[Viser 按钮与控件速查](docs/viser-controls.zh-CN.md)** · 任务编排器和绑定工作台中各按钮的用途。
-- **[自定义原子技能与任务组合](docs/custom-skills.zh-CN.md)** · 标定一个可复用抓取，把它与放置组合，再采集一个自定义任务。
+- **[标定与自定义原子技能](docs/custom-skills.zh-CN.md)** · 打开七技能工作区，或新建可复用的技能。
+- **[任务组合与导航衔接](docs/task-composition.zh-CN.md)** · 修改配方、审查分段，再进行物理验收。
 - **[硬件兼容与报错排查](docs/troubleshooting.zh-CN.md)** · CPU、GPU EGL 和 Mesa 自检及错误码。
 
 ## 引用

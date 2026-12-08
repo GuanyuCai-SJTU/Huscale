@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 from typing import Any, Mapping
 
 from .interaction_compiler import (
@@ -11,10 +12,11 @@ from .interaction_compiler import (
     CompiledPhase,
     TerminalReference,
     compile_interaction,
+    goal_heading_via_points,
 )
 from .interaction_registry import InteractionRegistry
 from .scene_graph import SceneGraph
-from .schemas import Pose, SemanticTask
+from .schemas import InteractionSemantic, Pose, SemanticTask
 from .symbolic_state import SymbolicState
 
 
@@ -93,6 +95,35 @@ def compile_semantic_task(
         pending_handoff_duration_s = 1.0
 
     for call in task.steps:
+        if call.semantic is InteractionSemantic.NAVIGATE:
+            flush_ik()
+            if call.navigation_goal is None:
+                raise ValueError("A navigate step requires a world XY and arrival yaw")
+            x, y, yaw_deg = call.navigation_goal
+            target = Pose.from_dict({"xyz": [x, y, terminal.root_pose.xyz[2]],
+                                     "yaw_rad": math.radians(yaw_deg)}, "navigate")
+            options = call.navigation or {}
+            carried = tuple(sorted((hand, name) for hand, name in state.holding.items() if name is not None))
+            sonic_count += 1
+            segments.append(CompiledSegment(
+                segment_id=f"sonic_{sonic_count:03d}",
+                segment_type="sonic",
+                name=f"Custom SONIC transit {sonic_count}",
+                navigation=CompiledNavigation(
+                    target_root_pose=target,
+                    target_object="",
+                    path_facing_only=True,
+                    required_via_points_xy_m=goal_heading_via_points(target, options.get("via_goal_heading_xy_m", ())),
+                    nominal_speed_m_s=options.get("speed_m_s", 0.40),
+                    carried_objects=carried,
+                    preserve_carried_upper_body=bool(carried),
+                    departure_retreat_m=options.get("departure_retreat_m", 0.0),
+                    terminal_hold_s=options.get("terminal_hold_s", 0.0),
+                ),
+                handoff_duration_s=call.handoff_duration_s if call.handoff_duration_s is not None else 1.0,
+            ))
+            terminal = TerminalReference(target, terminal.hands)
+            continue
         interaction_start = terminal
         compiled = compile_interaction(
             call,
@@ -146,10 +177,11 @@ def compile_semantic_task(
                 pending_handoff_duration_s = motion_segment.handoff_duration_s
             pending_phases.extend(motion_segment.phases)
             pending_interactions.append(compiled.template_id)
-            if motion_segment.phases:
-                cursor = TerminalReference(
-                    cursor.root_pose, motion_segment.phases[-1].hands
-                )
+            for phase in motion_segment.phases:
+                cursor = TerminalReference(cursor.root_pose, {
+                    side: mode if mode != "hold" else cursor.hands[side]
+                    for side, mode in phase.hands.items()
+                })
             # One authored IK timeline position remains one backend IK segment.
             # This preserves explicit SONIC/IK ordering and gives every boundary
             # its own declared smooth handoff instead of coalescing adjacent
@@ -158,6 +190,8 @@ def compile_semantic_task(
         terminal = compiled.terminal_reference
 
     flush_ik()
+    if not interactions:
+        raise ValueError("A task must contain at least one calibrated skill to define physical acceptance")
     if not segments or segments[0].segment_type != "sonic":
         raise AssertionError("Compiler invariant violated: first segment is not SONIC")
     return CompiledTask(

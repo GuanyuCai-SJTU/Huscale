@@ -1,0 +1,299 @@
+schema: g1_interaction_template_v1
+id: trash_bin_place_in_right
+object_category: bottle
+semantic: place_in
+status: ready
+parameters:
+  hand: right
+argument_categories:
+  object:
+  - bottle
+  target:
+  - trash_bin
+preconditions:
+- predicate: holding
+  hand: right
+  object: $object
+effects:
+- predicate: inside
+  object: $object
+  container: $target
+- predicate: hand_free
+  hand: right
+success:
+  type: full_object_containment
+  object_argument: object
+  container_argument: target
+valid_object_geometry: {}
+required_authoring: []
+navigation:
+  required: true
+  object_argument: target
+  root_object_relative:
+    xyz:
+    - -0.40529265368778034
+    - 0.130797323159209
+    - 0.0
+    yaw_mode: face_object
+    yaw_offset_deg: 18.764127281354774
+  terminal_xy_tolerance_m: 0.05
+  terminal_yaw_tolerance_deg: 10.0
+  planning_obstacle_exclusions: []
+  allow_goal_inside_target_obstacle: true
+manipulation:
+  phases:
+  - type: spatial
+    name: new_phase
+    duration_s: 3.0
+    hands:
+      left: hold
+      right: hold
+    targets:
+      pelvis:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_9db8fc78c348409d2d12
+          category: trash_bin
+          keypoint: pelvis
+      left_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_8012c5da49a542f428b0
+          category: trash_bin
+          keypoint: left_hand
+      right_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_a7a5bbc8c1c4772abbad
+          category: trash_bin
+          keypoint: right_hand
+      head:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_f973c18d612ca106cd85
+          category: trash_bin
+          keypoint: head
+      left_foot:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_d17460ef77a04e44c179
+          category: trash_bin
+          keypoint: left_foot
+      right_foot:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_d5642b479344c1a69bf5
+          category: trash_bin
+          keypoint: right_foot
+    joint_posture_prior:
+      representation: phase_start_relative_full_dof_delta
+      joint_names:
+      - left_hip_pitch_joint
+      - left_hip_roll_joint
+      - left_hip_yaw_joint
+      - left_knee_joint
+      - left_ankle_pitch_joint
+      - left_ankle_roll_joint
+      - right_hip_pitch_joint
+      - right_hip_roll_joint
+      - right_hip_yaw_joint
+      - right_knee_joint
+      - right_ankle_pitch_joint
+      - right_ankle_roll_joint
+      - waist_yaw_joint
+      - waist_roll_joint
+      - waist_pitch_joint
+      - left_shoulder_pitch_joint
+      - left_shoulder_roll_joint
+      - left_shoulder_yaw_joint
+      - left_elbow_joint
+      - left_wrist_roll_joint
+      - left_wrist_pitch_joint
+      - left_wrist_yaw_joint
+      - right_shoulder_pitch_joint
+      - right_shoulder_roll_joint
+      - right_shoulder_yaw_joint
+      - right_elbow_joint
+      - right_wrist_roll_joint
+      - right_wrist_pitch_joint
+      - right_wrist_yaw_joint
+      delta_rad:
+      - -0.06750957065597706
+      - 0.027803899109689098
+      - -0.012018844457902052
+      - 0.035046012457363634
+      - 0.20243942033754442
+      - -0.006027909928818384
+      - -0.06597647159241452
+      - 0.02633778602732051
+      - -0.008605129597018549
+      - 0.02413171894330396
+      - 0.09127173150141321
+      - -0.004447013709295458
+      - 0.006405804137827049
+      - 0.02681955399518332
+      - 0.06322339314380719
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      soft_constraint_only: true
+      regularization_source: shared_whole_body_ik_joint_regularization
+  - type: spatial
+    name: new_phase_2
+    duration_s: 1.0
+    hands:
+      left: hold
+      right: hold
+    targets:
+      left_foot:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_33f1af96562d58896962
+          category: trash_bin
+          keypoint: left_foot
+      right_foot:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_f0ea03c9bc8a77d5d608
+          category: trash_bin
+          keypoint: right_foot
+  - type: spatial
+    name: place
+    duration_s: 0.5
+    hands:
+      left: hold
+      right: hold
+    targets:
+      pelvis:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_0628953476b938c0da5a
+          category: trash_bin
+          keypoint: pelvis
+      right_hand:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_4dcf7a5eadd0ef8d9fda
+          category: trash_bin
+          keypoint: right_hand
+      head:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_0a1b20c0470735787b0d
+          category: trash_bin
+          keypoint: head
+      left_foot:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_6f624213301243172305
+          category: trash_bin
+          keypoint: left_foot
+      right_foot:
+        source: object_relative_binding
+        object_argument: target
+        binding_template:
+          binding_id: binding_d5b2c926bfa65e94a1ea
+          category: trash_bin
+          keypoint: right_foot
+    joint_posture_prior:
+      representation: phase_start_relative_full_dof_delta
+      joint_names:
+      - left_hip_pitch_joint
+      - left_hip_roll_joint
+      - left_hip_yaw_joint
+      - left_knee_joint
+      - left_ankle_pitch_joint
+      - left_ankle_roll_joint
+      - right_hip_pitch_joint
+      - right_hip_roll_joint
+      - right_hip_yaw_joint
+      - right_knee_joint
+      - right_ankle_pitch_joint
+      - right_ankle_roll_joint
+      - waist_yaw_joint
+      - waist_roll_joint
+      - waist_pitch_joint
+      - left_shoulder_pitch_joint
+      - left_shoulder_roll_joint
+      - left_shoulder_yaw_joint
+      - left_elbow_joint
+      - left_wrist_roll_joint
+      - left_wrist_pitch_joint
+      - left_wrist_yaw_joint
+      - right_shoulder_pitch_joint
+      - right_shoulder_roll_joint
+      - right_shoulder_yaw_joint
+      - right_elbow_joint
+      - right_wrist_roll_joint
+      - right_wrist_pitch_joint
+      - right_wrist_yaw_joint
+      delta_rad:
+      - -0.03995507597033403
+      - -0.3478441511396649
+      - 0.12919958250330324
+      - 0.18100529322959233
+      - -0.01223856092594186
+      - 0.09380911903303828
+      - 0.1385040172886879
+      - -0.2624748436497468
+      - 0.09118001577302487
+      - -0.24332698122914082
+      - -0.10711904755162008
+      - -0.08314725495909876
+      - 0.08506325772789189
+      - -0.05475864554285007
+      - 0.028171354302264293
+      - -1.2536087619363645e-17
+      - 2.220446049250313e-16
+      - 2.3817364982819785e-17
+      - -4.093252858780497e-17
+      - 1.1102230246251565e-16
+      - -3.6587814655377694e-17
+      - -3.2164561111124428e-19
+      - -1.287532394240327
+      - 0.5846132960731586
+      - 0.10495218255061264
+      - 1.3575622406937988
+      - -0.31449964170626254
+      - 0.05191833064039132
+      - 0.38782201659094484
+      soft_constraint_only: true
+      regularization_source: shared_whole_body_ik_joint_regularization
+  - type: open_hand
+    name: retract
+    duration_s: 2.0
+    hands:
+      left: open
+      right: open
+    targets: {}
+  - type: spatial
+    name: new_phase_4
+    duration_s: 1.5
+    hands:
+      left: hold
+      right: hold
+    targets: {}
+    default_pose_recovery_mode: phase_start_xy_yaw_grounded_shared_dof_v1

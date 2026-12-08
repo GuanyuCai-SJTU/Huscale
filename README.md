@@ -24,8 +24,8 @@ The paper then uses the generated data to train **KeypointVLA**. The same six-ke
 
 ## Open-source roadmap
 
-- [x] [Bilingual Viser calibration and six example tasks](docs/release-guide.md#calibrate-in-viser)
-- [x] [Custom atomic skills and task composition](docs/custom-skills.md)
+- [x] [Bilingual Viser calibration for seven atomic skills](docs/release-guide.md#calibrate-in-viser)
+- [x] [Six editable task recipes and custom SONIC/IK composition](docs/task-composition.md)
 - [x] [Whole-body tracker inference weights (`model_14490.onnx`)](models/tracker/model_14490.onnx)
 - [x] [MuJoCo physics-based data collection](docs/release-guide.md#collect-episodes)
 - [x] [Parallel collection with CUDA-batched IK](docs/release-guide.md#parallel-collection-with-cuda-ik)
@@ -41,7 +41,8 @@ The paper then uses the generated data to train **KeypointVLA**. The same six-ke
 
 - **[Release guide](docs/release-guide.md)** · Recommended environment, illustrated walkthroughs, and commands for the six examples.
 - **[Viser controls reference](docs/viser-controls.md)** · What each button does in the task planner and binding workbench.
-- **[Author and compose your own skills](docs/custom-skills.md)** · Build a reusable grasp, combine it with placement, and roll out a custom task.
+- **[Calibrate and author atomic skills](docs/custom-skills.md)** · Open the seven-skill workspace or create a new reusable skill.
+- **[Compose tasks and connect navigation](docs/task-composition.md)** · Edit a recipe, review its segments, and run physical acceptance.
 - **[Troubleshooting](docs/troubleshooting.md)** · Hardware checks and error codes for CPU, EGL, and Mesa.
 
 ## Citation

@@ -61,8 +61,8 @@ BUILTIN_TASK_PROFILES = {
     ),
     "task2": _profile(
         "task2",
-        "任务 2｜同桌抓瓶并放入开口箱",
-        "抓起同桌瓶子，越过箱沿后掌心向下释放到开口箱内。",
+        "任务 2｜抓瓶并放入另一张桌上的开口箱",
+        "抓起瓶子，走到前方的桌子，越过箱沿后释放到开口箱内。",
         "semantic_task2_same_table_open_box",
         "scene/scene/task2/g1/scene_43dof.xml",
         "scene/scene/task2/task2_bottle_open_box.json",
@@ -77,8 +77,8 @@ BUILTIN_TASK_PROFILES = {
     ),
     "task4": _profile(
         "task4",
-        "任务 4｜转把手、开门并穿过门框",
-        "真实压动横杆把手并开门，接续 SONIC 穿门后恢复稳定。",
+        "任务 4｜抓瓶并收纳到床头柜",
+        "右手持瓶到床头柜，打开上层抽屉、放入瓶子并关闭。",
         "semantic_task4_standing_passive_door",
         "scene/scene/task18/g1/scene_43dof.xml",
         "scene/scene/task18/task18_standing_door.json",
