@@ -4,9 +4,9 @@
 
 使用 Viser 编辑六点跟踪参考，搭配已验证的 **14490 全身 Tracker** 在 MuJoCo 中进行物理采集，随后在本地回放和导出 RGB。
 
-| [01 · Viser 标定](#在-viser-中标定) | [02 · 物理采集](#采集回放与导出) | [03 · 本地渲染](#采集回放与导出) |
+| [01 · Viser 标定](#在-viser-中标定) | [02 · 物理采集](#物理采集示例) | [03 · 本地渲染](#本地回放示例) |
 | :---: | :---: | :---: |
-| ![HuScale 标定示例](media/workflow-calibration.webp) | ![客厅回放中的走近、抓取与抬起](media/room-collection-preview.webp) | ![办公室茶水间回放的第三人称和同步头部视角](media/room-replay-break-room.webp) |
+| <img src="media/workflow-calibration.webp" width="248" alt="HuScale 标定示例"> | <a href="#物理采集示例"><img src="media/room-collection-thumb.webp" width="248" alt="机器人在客厅抬起瓶子"></a> | <a href="#本地回放示例"><img src="media/room-render-thumb.webp" width="248" alt="办公室茶水间回放"></a> |
 | CPU · 编辑不需要规划器 | CPU 或 CUDA 批量 IK · 无需图形后端 | NVIDIA EGL 或 Mesa 软件渲染 |
 
 ## 推荐环境
@@ -116,6 +116,14 @@ python calibrate.py --mode binding --task task2 --port 10089 --lang zh
 在 Linux 上可运行 `python tests/smoke_viser.py`，检查两个面板、中英文切换、草稿保存和重载、缺少规划器时的提示以及隔离 IK 求解。此测试不需要 SONIC 权重。
 
 ## 采集、回放与导出
+
+### 物理采集示例
+
+[![同一条录制轨迹的三个时刻：走近、抓取与抬起](media/room-collection-preview.webp)](media/room-collection-preview.webp)
+
+*从左到右分别是走近、抓取和抬起。点击可放大。*
+
+### 本地回放示例
 
 使用同一条已通过物理验收的任务 1 抓瓶与抬起轨迹，在两套带家具的房间中重新渲染。每张图左侧是第三人称，右侧是同一时刻的头部相机 RGB。点击图像可放大。
 

@@ -6,7 +6,7 @@ Use the Viser calibration interface to edit six-keypoint manipulation references
 
 | [01 · Calibrate in Viser](#calibrate-in-viser) | [02 · Collect physics](#collect-episodes) | [03 · Render locally](#render-and-export-in-local-mujoco) |
 | :---: | :---: | :---: |
-| ![HuScale skill calibration example](media/workflow-calibration.webp) | ![Approach, grasp, and lift in the apartment room replay](media/room-collection-preview.webp) | ![Third-person replay and synchronized head camera in the office break room](media/room-replay-break-room.webp) |
+| <img src="media/workflow-calibration.webp" width="248" alt="HuScale skill calibration"> | <a href="#collect-episodes"><img src="media/room-collection-thumb.webp" width="248" alt="Robot lifting the bottle in the apartment"></a> | <a href="#render-and-export-in-local-mujoco"><img src="media/room-render-thumb.webp" width="248" alt="Replay in the office break room"></a> |
 | CPU · No planner needed to edit | CPU or CUDA-batched IK · No graphics required | NVIDIA EGL or Mesa software rendering |
 
 ## Recommended environment
@@ -116,6 +116,10 @@ To go beyond the six preset tasks, follow the [custom-skill walkthrough](custom-
 On Linux, `python tests/smoke_viser.py` checks both panels, language switching, draft save and reload, missing-planner recovery and isolated IK. The test does not need the SONIC download.
 
 ## Collect episodes
+
+[![Three snapshots of the same recorded task: approach, grasp, and lift](media/room-collection-preview.webp)](media/room-collection-preview.webp)
+
+*From left to right, the robot approaches, grasps, and lifts the bottle. Click to enlarge the strip.*
 
 ```bash
 # One new physical rollout per task, with the bundled layout/seed pairs.

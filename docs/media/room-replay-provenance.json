@@ -8,6 +8,10 @@
   "source_capture_sha256": "a08eafd85c6054d55bfafb2c68ac64168b102983e9c6e5f40f6e072386db5b2b",
   "source_frame_index_for_dual_view": 880,
   "source_frame_indices_for_collection_strip": [55, 555, 880],
+  "overview_third_person_thumbnail_frames": {
+    "room-collection-thumb.webp": 750,
+    "room-render-thumb.webp": 880
+  },
   "render_physics_steps": 0,
   "scope": "The room geometry and lighting were added for offline rendering only. Both synchronized views replay the original recorded physical states.",
   "assets": [
