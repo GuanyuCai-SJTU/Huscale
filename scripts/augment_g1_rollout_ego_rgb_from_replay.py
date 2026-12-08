@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Render synchronized ego RGB from the exact recorded MuJoCo replay.
 
-This separates CPU-heavy physical rollout from EGL rendering.  One process must
-own one physical EGL device; run multiple shards only on distinct GPUs.
+This separates physical rollout from rendering. Select an OpenGL backend per shard.
 """
 
 from __future__ import annotations
@@ -16,9 +15,7 @@ import tempfile
 import time
 from typing import Any
 
-import mujoco
-import numpy as np
-from scripts.lossless_training_npz import save_training_npz
+from scripts import check_runtime as runtime
 
 
 def _export_rgb_video(attempt: Path, images: np.ndarray, metadata: dict[str, Any]) -> None:
@@ -72,6 +69,7 @@ def _rollout_pair(attempt: Path) -> tuple[Path, Path]:
 
 
 def _frame_valid(frame: np.ndarray) -> tuple[bool, str]:
+    import numpy as np
     if frame.ndim != 3 or frame.shape[-1] != 3 or frame.dtype != np.uint8:
         return False, f"shape/dtype={frame.shape}/{frame.dtype}"
     pixels = frame.astype(np.float32, copy=False)
@@ -93,6 +91,7 @@ def _already_augmented(metadata: dict[str, Any], rollout_path: Path, *, width=No
     if (width is not None or height is not None) and metadata.get("rgb_storage_codec") != "npz_zip_lzma_lossless":
         return False
     try:
+        import numpy as np
         with np.load(rollout_path, allow_pickle=False) as archive:
             images = archive["image_ego_view"]
             return (
@@ -108,6 +107,9 @@ def _already_augmented(metadata: dict[str, Any], rollout_path: Path, *, width=No
 
 
 def render_attempt(attempt: Path, *, width: int, height: int, retries: int) -> dict[str, Any]:
+    import mujoco
+    import numpy as np
+    from scripts.lossless_training_npz import save_training_npz
     attempt = attempt.resolve()
     metadata_path, rollout_path = _rollout_pair(attempt)
     metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
@@ -324,20 +326,41 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--shard-count", type=int, default=1)
     parser.add_argument("--refresh-manifest", action="store_true")
+    parser.add_argument("--gl", choices=runtime.BACKENDS, help="OpenGL backend; default auto")
+    parser.add_argument("--cpu-render", action="store_true", help="Require software renderer")
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
     manifest = args.manifest.expanduser().resolve()
+    if not manifest.is_file():
+        return runtime.report_error(runtime.Issue('HS_INPUT', f'Batch manifest not found: {manifest}.',
+                                                   'Use physics/batch_manifest.json from a collection run.'))
     if args.refresh_manifest:
+        runtime.apply_render_env(runtime.configure_env(os.environ.copy(), 'disable'))
         print(json.dumps(refresh_manifest(manifest), ensure_ascii=False))
         return 0
     if args.width <= 0 or args.height <= 0 or args.retries < 0:
         raise ValueError("width/height must be positive and retries non-negative")
     if args.shard_count <= 0 or not 0 <= args.shard_index < args.shard_count:
         raise ValueError("Require 0 <= shard-index < shard-count")
-    attempts = _manifest_attempts(manifest)
+    try:
+        attempts = _manifest_attempts(manifest)
+        if not attempts:
+            raise runtime.RuntimeCheckError(runtime.Issue('HS_INPUT', 'No rollout directories found in this manifest.',
+                                                          'Collect episodes first, or use a manifest whose paths exist in this checkout.'))
+        runtime.require_base('rgb')
+        report, env = runtime.select_renderer(runtime.requested_backend(args.gl), cpu_only=args.cpu_render)
+        if env.get('G1_RGB_EXPORT_MP4') == '1':
+            runtime.check_ffmpeg(env)
+        runtime.apply_render_env(env)
+        runtime.report_render(report)
+    except runtime.RuntimeCheckError as error:
+        return runtime.report_error(error)
+    except (ValueError, OSError) as error:
+        return runtime.report_error(runtime.Issue('HS_INPUT', f'Invalid batch manifest: {manifest}.',
+                                                   'Use a complete, readable batch manifest from a collection run.', str(error)))
     selected = attempts[args.shard_index :: args.shard_count]
     failures = 0
     for attempt in selected:
@@ -346,7 +369,8 @@ def main() -> int:
                 attempt, width=args.width, height=args.height, retries=args.retries
             )
         except Exception as exc:  # noqa: BLE001
-            result = {"attempt": str(attempt), "status": "failed", "error": repr(exc)}
+            result = {"attempt": str(attempt), "status": "failed", "code": "HS_REPLAY", "error": str(exc),
+                      "hint": "Keep the original replay, model and rollout files together. See " + runtime.DOC}
             failures += 1
         print(json.dumps(result, ensure_ascii=False), flush=True)
     return 1 if failures else 0

@@ -15,7 +15,7 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
-python calibrate.py --doctor
+python -m scripts.check_runtime --for editor
 ```
 
 Download NVIDIA's [GEAR-SONIC kinematic planner](https://huggingface.co/nvidia/GEAR-SONIC/blob/7980b819ef25e35590be2e60b9354544399a072b/planner_sonic.onnx). It generates the walking reference. It is not the low-level controller that executes the rollout. The 774 MB planner is not stored in this repository. You can instead point `--planner` at an existing copy.
@@ -28,6 +28,8 @@ curl --fail --location \
 echo '39b553e197f62f077975ba38512bc04781a3fc37c2af7c6756e04629f760edea  models/sonic/planner_sonic.onnx' | sha256sum -c -
 python collect.py --check-tracker
 ```
+
+Use `python -m scripts.check_runtime --for all` for separate editor, tracker, collection, RGB and preview results. The [hardware and troubleshooting guide](docs/troubleshooting.md) covers CPU-only hosts, GPU EGL, desktop graphics, Linux libraries, and each diagnostic code.
 
 ## Calibrate in Viser
 
@@ -60,9 +62,9 @@ Use **Edit shared Auto Route / IK default pose (29 joints)** on the first SONIC 
 | What you see | What to do |
 | --- | --- |
 | The port is busy | Keep the existing editor, or choose another port with `--port 10090`. |
-| A package import fails | Run `python calibrate.py --doctor` in the same Python environment. The shipped Viser UI was tested on 1.0.30 and 1.1.1. |
+| A package import fails | Run `python -m scripts.check_runtime --for editor` in the same Python environment. The shipped Viser UI was tested on 1.0.30 and 1.1.1. |
 | The SONIC planner is missing | Open and edit drafts normally. Install the planner or pass `--planner /path/to/planner_sonic.onnx` before collecting or running physics preview. |
-| EGL is unavailable | Use `--preview-gl osmesa` with libOSMesa installed, or `--preview-gl glfw` with a desktop display. The browser viewer and IK do not depend on offscreen rendering. If video export fails after a replay was recorded, use **Load latest replay**. |
+| EGL is unavailable | Use `--preview-gl osmesa` or `--preview-gl egl-software` for CPU rendering, or `--preview-gl glfw` with a desktop display. Physics preview can still record the replay when no MP4 backend works. Use **Load latest replay** to inspect it. |
 | An IK solve or physical preview runs too long | The child process times out without closing the editor. The defaults are 120 s for IK and 300 s for physics, adjustable with `--ik-timeout` and `--preview-timeout`. Check the error shown in the panel and the logs under `runs/calibration/previews`. |
 
 On Linux, `python tests/smoke_viser.py` checks both panels, language switching, draft save and reload, missing-planner recovery and isolated IK. The test does not need the SONIC download.
@@ -73,7 +75,7 @@ On Linux, `python tests/smoke_viser.py` checks both panels, language switching, 
 # One new physical rollout per task, with the bundled layout/seed pairs.
 python collect.py --task all --workers 2 --require-all --output runs/smoke
 
-# One pedal-disposal rollout with synchronized 320×320 head-camera RGB.
+# One pedal-disposal rollout with synchronized 320×320 head-camera RGB (auto backend).
 python collect.py --task task3 --ego-rgb --require-all --output runs/task3-rgb
 
 # Run a different calibrated layout from a HuScale task export.
@@ -98,15 +100,17 @@ Each attempt is under `OUTPUT/physics/<task>/attempt_*`. `actual_replay.npz` sto
 Keep the `.mjb` model and `.npz` capture together in the attempt directory. Render an MP4 without rerunning the policy or changing the trajectory.
 
 ```bash
-MUJOCO_GL=egl python -m scripts.render_g1_replay \
+python -m scripts.render_g1_replay \
   path/to/attempt/actual_replay.npz --output runs/replay.mp4 --width 1280 --height 720
 
 # Add synchronized 320×320 camera RGB to the rollout NPZ files from a batch.
-MUJOCO_GL=egl python -m scripts.augment_g1_rollout_ego_rgb_from_replay \
+python -m scripts.augment_g1_rollout_ego_rgb_from_replay \
   --manifest runs/smoke/physics/batch_manifest.json --width 320 --height 320
 ```
 
 Offline RGB export updates each selected rollout NPZ and its metadata in place. Keep a copy if you need the original files. The starting point is a trajectory with a valid replay and recorded rollout data. No Isaac Sim or upper-level policy is needed.
+
+Add `--cpu-render` to force a tested software renderer, or `--gl egl` to require EGL. Collection without `--ego-rgb` always disables OpenGL. Test the backend first with `python -m scripts.check_runtime --for replay --cpu-render`.
 
 ## Tracker and compensation
 

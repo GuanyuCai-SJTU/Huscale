@@ -2,16 +2,15 @@
 """Open the original Viser calibration panels on local example inputs."""
 
 import argparse
-from importlib import metadata
 import json
 import os
 from pathlib import Path
-import platform
 import shutil
 import subprocess
 import sys
 
 from collect import ROOT, SONIC, TASKS, materialize, sha256
+from scripts import check_runtime as runtime
 
 
 def main():
@@ -24,41 +23,20 @@ def main():
     parser.add_argument('--lang', choices=('en', 'zh'), default='en')
     parser.add_argument('--ik-timeout', type=int, default=120, help='IK worker timeout in seconds')
     parser.add_argument('--preview-timeout', type=int, default=300, help='Physics preview timeout in seconds')
-    parser.add_argument('--preview-gl', choices=('egl', 'osmesa', 'glfw'),
-                        help='MuJoCo OpenGL backend for previews (default: environment or EGL)')
+    parser.add_argument('--preview-gl', choices=runtime.BACKENDS, help='Preview OpenGL backend; default auto')
     parser.add_argument('--doctor', action='store_true', help='Print runtime and optional preview dependencies')
     args = parser.parse_args()
     planner = args.planner.expanduser().resolve()
-    packages = {}
-    for name in ('mujoco', 'numpy', 'scipy', 'viser', 'PyYAML', 'torch', 'onnxruntime', 'imageio-ffmpeg'):
-        try:
-            packages[name] = metadata.version(name)
-        except metadata.PackageNotFoundError:
-            packages[name] = None
     if args.doctor:
-        import importlib
-        import_errors = {}
-        for name in ('mujoco', 'scipy', 'viser', 'yaml', 'torch', 'onnxruntime'):
-            try:
-                importlib.import_module(name)
-            except Exception as error:
-                import_errors[name] = str(error)
-        print(json.dumps(dict(python=sys.version.split()[0], executable=sys.executable,
-                              platform=platform.platform(), packages=packages, import_errors=import_errors,
-                              bash=shutil.which('bash'), planner=str(planner), planner_present=planner.is_file(),
-                              preview_gl=args.preview_gl or os.environ.get('MUJOCO_GL', 'egl')),
-                         indent=2, ensure_ascii=False))
-        return int(bool(import_errors))
+        options = ['--for', 'all', '--planner', str(planner), '--output-dir', str(args.workdir), '--json']
+        return runtime.main(options + (['--gl', args.preview_gl] if args.preview_gl else []))
     if not 1 <= args.port <= 65535 or min(args.preview_timeout, args.ik_timeout) <= 0:
         parser.error('Choose a port between 1 and 65535 and a positive preview timeout')
-    missing = [name for name in ('mujoco', 'numpy', 'scipy', 'viser', 'PyYAML', 'torch') if not packages[name]]
-    if missing:
-        parser.error('Missing packages: ' + ', '.join(missing) + '. See README and run python calibrate.py --doctor.')
-    from scripts.viser_ui import check_port
     try:
-        check_port('127.0.0.1', args.port)
-    except RuntimeError as error:
-        parser.error(str(error))
+        runtime.check_port('127.0.0.1', args.port)
+        runtime.require_base('editor', output=args.workdir)
+    except runtime.RuntimeCheckError as error:
+        return runtime.report_error(error)
     if args.mode == 'binding' and args.task != 'task2':
         parser.error('The bundled object-binding example uses task2; use IK mode for the other tasks')
     work = args.workdir.expanduser().resolve()
@@ -122,12 +100,10 @@ def main():
                HUSCALE_PREVIEW_TIMEOUT_S=str(args.preview_timeout),
                HUSCALE_IK_TIMEOUT_S=str(args.ik_timeout),
                HUSCALE_PREVIEW_OUTPUT=str(work / 'previews'))
-    if args.preview_gl:
-        env['MUJOCO_GL'] = args.preview_gl
-        if args.preview_gl in ('egl', 'osmesa'):
-            env['PYOPENGL_PLATFORM'] = args.preview_gl
-        else:
-            env.pop('PYOPENGL_PLATFORM', None)
+    env['HUSCALE_PREVIEW_GL'] = args.preview_gl or env.get('HUSCALE_RENDER_BACKEND') or env.get('MUJOCO_GL') or 'auto'
+    if env['HUSCALE_PREVIEW_GL'] in ('disable', 'disabled', 'off') and args.preview_gl is None:
+        env['HUSCALE_PREVIEW_GL'] = 'auto'
+    runtime.configure_env(env, 'disable')
     if args.mode == 'ik':
         env['HUSCALE_IK_TASKS_DIR'] = str(work / 'ik')
         env['HUSCALE_IK_SHARED_DIR'] = str(shared)

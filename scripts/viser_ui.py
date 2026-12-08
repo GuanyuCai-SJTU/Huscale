@@ -11,9 +11,10 @@ import os
 from pathlib import Path
 import re
 import signal
-import socket
 import subprocess
 import traceback
+
+from scripts.check_runtime import check_port
 
 
 _LOCALE_FILE = Path(__file__).with_name('viser_zh_en.tsv')
@@ -177,15 +178,6 @@ class LocalizedGui:
             self.controls.append(handle)
             return handle
         return add
-
-
-def check_port(host, port):
-    """Do not silently move to a different port when a previous instance is open."""
-    try:
-        with socket.socket() as sock:
-            sock.bind((host, port))
-    except OSError as error:
-        raise RuntimeError(f'{host}:{port} is unavailable. Pick another --port or stop the previous editor.') from error
 
 
 def bounded_output(process, timeout):

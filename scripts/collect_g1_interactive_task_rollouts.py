@@ -965,8 +965,9 @@ def _worker_env(
         # A physics-only rollout does not need a GL backend.  Forcing EGL here
         # makes an otherwise CPU-only MuJoCo run fail on hosts without an EGL
         # device in the worker environment.
-        env.pop("MUJOCO_GL", None)
+        env["MUJOCO_GL"] = "disable"
         env.pop("PYOPENGL_PLATFORM", None)
+        env.pop("MUJOCO_EGL_DEVICE_ID", None)
     return env
 
 

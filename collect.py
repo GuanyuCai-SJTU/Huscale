@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -12,17 +11,14 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
+from scripts import check_runtime as runtime
 
 ROOT = Path(__file__).resolve().parent
 TRACKER = ROOT / "models" / "tracker" / "model_14490.onnx"
-SONIC = ROOT / "models" / "sonic" / "planner_sonic.onnx"
-SONIC_SHA256 = "39b553e197f62f077975ba38512bc04781a3fc37c2af7c6756e04629f760edea"
+SONIC = runtime.PLANNER
+SONIC_SHA256 = runtime.PLANNER_SHA
+sha256 = runtime.sha256
 TASKS = json.loads((ROOT / "tasks" / "index.json").read_text(encoding="utf-8"))
-
-
-def sha256(path: Path) -> str:
-    with path.open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
 
 
 def materialize(task: str, target: Path) -> Path:
@@ -64,10 +60,10 @@ def materialize(task: str, target: Path) -> Path:
     return target / "generated_task.json"
 
 
-def runtime_env(planner: Path, scratch: Path, ego_rgb: bool) -> dict[str, str]:
+def runtime_env(planner: Path, scratch: Path, render_env: dict[str, str]) -> dict[str, str]:
     # Do not inherit older experiment overrides from a training/authoring shell.
     blocked = ("G1_", "GROOT_", "CGY_", "STAG_", "MOTION_", "URCI_")
-    env = {k: v for k, v in os.environ.items() if not k.startswith(blocked) and k != "PYTHONPATH"}
+    env = {k: v for k, v in render_env.items() if not k.startswith(blocked) and k != "PYTHONPATH"}
     env.update(
         PATH=str(Path(sys.executable).absolute().parent) + os.pathsep + env.get("PATH", ""),
         PYTHONPATH=str(ROOT), PYTHONNOUSERSITE="1", PYTHONUTF8="1",
@@ -91,10 +87,6 @@ def runtime_env(planner: Path, scratch: Path, ego_rgb: bool) -> dict[str, str]:
         G1_SCENE_BUILD_SHORT_TMP_ROOT=str(scratch),
         G1_PREPARE_SLOT_DIR=str(scratch / "slots"),
     )
-    if ego_rgb:
-        env.setdefault("MUJOCO_GL", "egl")
-        if env["MUJOCO_GL"] in ("egl", "osmesa"):
-            env.setdefault("PYOPENGL_PLATFORM", env["MUJOCO_GL"])
     return env
 
 
@@ -109,30 +101,51 @@ def main() -> int:
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--attempts", type=int, default=1, help="Physical attempts per task export")
     parser.add_argument("--seed", type=int, help="Override bundled rollout seeds")
-    parser.add_argument("--ego-rgb", action="store_true", help="Also capture synchronized 320x320 head-camera RGB (requires EGL)")
+    parser.add_argument("--ego-rgb", action="store_true", help="Also capture synchronized 320x320 head-camera RGB")
+    parser.add_argument("--gl", choices=runtime.BACKENDS, help="OpenGL backend for --ego-rgb; default auto")
+    parser.add_argument("--cpu-render", action="store_true", help="Require CPU software graphics when capturing RGB")
     parser.add_argument("--timeout", type=int, default=900, help="Wall-clock seconds per attempt")
     parser.add_argument("--require-all", action="store_true", help="Fail unless every attempt passes physical acceptance")
     args = parser.parse_args()
 
     if args.check_tracker:
-        from scripts.validate_g1_lowlevel_receding_v2_deployment import validate_v2_deployment
-
-        print(json.dumps(validate_v2_deployment(TRACKER), indent=2))
+        try:
+            runtime.require_base('tracker')
+            from scripts.validate_g1_lowlevel_receding_v2_deployment import validate_v2_deployment
+            print(json.dumps(validate_v2_deployment(TRACKER), indent=2))
+        except runtime.RuntimeCheckError as error:
+            return runtime.report_error(error)
+        except Exception as error:
+            return runtime.report_error(runtime.Issue('HS_TRACKER', 'Tracker ONNX or its ABI could not be validated.',
+                                                       'Restore all three files under models/tracker from the same commit.', str(error)))
         return 0
     if args.output is None:
         parser.error("--output is required for collection")
     if min(args.workers, args.attempts, args.timeout) < 1:
         parser.error("--workers, --attempts and --timeout must be positive")
     planner = args.planner.expanduser().resolve()
-    if not planner.is_file() or sha256(planner) != SONIC_SHA256:
-        parser.error("missing or incompatible SONIC planner; see the setup commands in README.md")
-
     out = args.output.expanduser().resolve()
     if out.exists():
-        parser.error(f"choose a new output directory: {out}")
-    out.mkdir(parents=True)
-    scratch = out / "tmp"
-    scratch.mkdir()
+        return runtime.report_error(runtime.Issue('HS_OUTPUT', f'Output already exists: {out}.', 'Choose a new --output directory.'))
+    try:
+        runtime.require_base('collect', planner=planner, output=out)
+        if args.ego_rgb:
+            selection_report, runtime_graphics_env = runtime.select_renderer(runtime.requested_backend(args.gl), cpu_only=args.cpu_render)
+            runtime.report_render(selection_report)
+        else:
+            runtime_graphics_env = runtime.configure_env(os.environ.copy(), 'disable')
+            print('[HuScale] CPU physics and CPU ONNX; OpenGL disabled.', file=sys.stderr)
+        if args.target and not all(target.expanduser().is_file() for target in args.target):
+            raise runtime.RuntimeCheckError(runtime.Issue('HS_INPUT', 'A --target file does not exist.', 'Use an existing calibration export JSON.'))
+    except runtime.RuntimeCheckError as error:
+        return runtime.report_error(error)
+    try:
+        out.mkdir(parents=True)
+        scratch = out / "tmp"
+        scratch.mkdir()
+    except OSError as error:
+        return runtime.report_error(runtime.Issue('HS_OUTPUT', f'Cannot create {out}.',
+                                                   'Check the directory, filesystem quota and permissions.', str(error)))
     if args.target:
         targets = [p.expanduser().resolve(strict=True) for p in args.target]
         seeds = {}
@@ -140,7 +153,7 @@ def main() -> int:
         tasks = list(TASKS) if args.task == "all" else [args.task]
         targets = [materialize(task, out / "inputs" / task) for task in tasks]
         seeds = {str(path): TASKS[task]["seed"] for task, path in zip(tasks, targets)}
-    env = runtime_env(planner, scratch, args.ego_rgb)
+    env = runtime_env(planner, scratch, runtime_graphics_env)
     cmd = [sys.executable, "-u", "-m", "scripts.collect_g1_interactive_task_rollouts_v2",
            *map(str, targets), "--checkpoint", str(TRACKER), "--planner", str(planner),
            "--gpus", "none", "--sonic-provider", "cpu", "--python", sys.executable,
@@ -158,7 +171,11 @@ def main() -> int:
         seed_file = out / "seeds.json"
         seed_file.write_text(json.dumps(seeds, indent=2) + "\n", encoding="utf-8")
         cmd += ["--source-seed-map", str(seed_file)]
-    return subprocess.run(cmd, cwd=ROOT, env=env).returncode
+    completed = subprocess.run(cmd, cwd=ROOT, env=env)
+    if completed.returncode:
+        runtime.report_error(runtime.Issue('HS_COLLECT_RUN', f'Collection exited with code {completed.returncode}.',
+                                           'Check batch_manifest.json and each attempt log. A physical acceptance failure is not a system error.', str(out)))
+    return completed.returncode
 
 
 if __name__ == "__main__":

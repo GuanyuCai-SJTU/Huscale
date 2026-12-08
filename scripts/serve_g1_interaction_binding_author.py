@@ -1995,11 +1995,11 @@ class InteractionBindingAuthorServer:
             self._set_status("碰撞物理预览已经在运行。", error=True)
             return
         if os.name != "posix" or shutil.which("bash") is None:
-            self._set_status("物理预览需要 Linux 和 Bash。可保存草稿后在 Linux 上运行。", error=True)
+            self._set_status("[HS_PLATFORM] 物理预览需要 Linux 和 Bash。可保存草稿后在 Linux 上运行。", error=True)
             return
         planner = Path(os.environ.get("G1_SONIC_PLANNER_PATH", REPO_ROOT / "models/sonic/planner_sonic.onnx"))
         if not planner.is_file():
-            self._set_status(f"缺少 SONIC 导航模型：`{planner}`", error=True)
+            self._set_status(f"[HS_PLANNER_MISSING] 缺少 SONIC 导航模型：`{planner}`", error=True)
             return
         try:
             self._commit_current_bound_gizmo_poses()
@@ -2100,9 +2100,10 @@ class InteractionBindingAuthorServer:
                     acceleration = payload.get("acceleration", {})
                     policy = payload.get("lowlevel_policy", {})
                     timing = payload.get("timing", {})
-                    selected_gpu = acceleration.get("selected_gpu", "未指定")
+                    graphics = acceleration.get('render_provider') or {}
+                    issues = acceleration.get('runtime_warnings') or []
                     total_s = timing.get("total_s")
-                    acceleration_text = f"GPU：{selected_gpu}（EGL）"
+                    acceleration_text = f"MuJoCo CPU | GL: {graphics.get('renderer', 'off')}"
                     if isinstance(total_s, (int, float)):
                         acceleration_text += f"；总耗时：{float(total_s):.1f} s"
                     policy_text = (
@@ -2115,6 +2116,9 @@ class InteractionBindingAuthorServer:
                     self._load_physics_replay(replay)
                     video_status = (f"视频：\n\n{_breakable_markdown(video)}" if Path(video).is_file()
                                     else "回放已保存，视频未导出。请检查日志中的 OpenGL 错误。")
+                    if issues:
+                        video_status += '\n\n' + '\n'.join(f"- `{item['code']}` {item['message']} {item['hint']}"
+                                                               for item in issues)
                     self.physics_preview_feedback.content = (
                         "**物理预览完成（不计 task success）**\n\n"
                         f"{acceleration_text}\n\n"
