@@ -1,12 +1,12 @@
 # HuScale release guide
 
-[Project overview](../README.md) · [简体中文](release-guide.zh-CN.md) · [Custom skills](custom-skills.md) · [Troubleshooting](troubleshooting.md)
+[Project overview](../README.md) · [简体中文](release-guide.zh-CN.md) · [Viser controls](viser-controls.md) · [Custom skills](custom-skills.md) · [Troubleshooting](troubleshooting.md)
 
 Use the Viser calibration interface to edit six-keypoint manipulation references, collect physical rollouts in MuJoCo with the verified **14490 whole-body tracker**, and render or export them locally.
 
 | [01 · Calibrate in Viser](#calibrate-in-viser) | [02 · Collect physics](#collect-episodes) | [03 · Render locally](#render-and-export-in-local-mujoco) |
 | :---: | :---: | :---: |
-| ![HuScale skill calibration example](media/workflow-calibration.webp) | ![HuScale simulation collection example](media/workflow-simulation.webp) | ![Third-person replay and synchronized head-camera view](media/mujoco-rollout-and-rgb.webp) |
+| ![HuScale skill calibration example](media/workflow-calibration.webp) | ![Approach, grasp, and lift in the apartment room replay](media/room-collection-preview.webp) | ![Third-person replay and synchronized head camera in the office break room](media/room-replay-break-room.webp) |
 | CPU · No planner needed to edit | CPU or CUDA-batched IK · No graphics required | NVIDIA EGL or Mesa software rendering |
 
 ## Recommended environment
@@ -85,6 +85,8 @@ Open `http://127.0.0.1:10088` or `http://127.0.0.1:10089`, respectively. Use **L
 
 *The binding workbench shows the robot and object on the left and the workspace, language selector, and segment timeline on the right. Click to enlarge.*
 
+See the [Viser controls reference](viser-controls.md) for button-by-button descriptions of both editors.
+
 **Example A — edit a complete Task 2 rollout**
 
 1. In **Current task segment**, choose the first SONIC navigation segment. Drag the root gizmo to set destination XY and heading.
@@ -157,7 +159,13 @@ CUDA mode checks the actual Warp kernel on each selected GPU and fails with `HS_
 
 ## Render and export in local MuJoCo
 
-![Actual Task 1 rollout on the left, synchronized head-camera rendering on the right](media/mujoco-rollout-and-rgb.webp)
+The same verified Task 1 grasp-and-lift rollout is re-rendered in two furnished rooms. Each image shows third-person playback on the left and synchronized head-camera RGB on the right. Click either image to enlarge.
+
+[![Task 1 in a furnished apartment, with third-person and head-camera views](media/room-replay-apartment.webp)](media/room-replay-apartment.webp)
+
+[![The same Task 1 rollout in an office break room, with the same head-camera view](media/room-replay-break-room.webp)](media/room-replay-break-room.webp)
+
+The furniture and room geometry are visual additions to this offline MuJoCo replay. The original robot, bottle, table, and executed trajectory are unchanged. The example commands below replay the recorded collection scene. Both room assets are CC0. [Furnished Apartment Room](https://tevy.dev/models/apartment-room) · [Office Break Room](https://tevy.dev/models/break-room) · [Render provenance](media/room-replay-provenance.json)
 
 *A frame from an actual `model_14490.onnx` Task 1 simulation replay. Both views are generated from the same recorded state.*
 

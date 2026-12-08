@@ -40,6 +40,7 @@
 ## 使用文档
 
 - **[发布版使用手册](docs/release-guide.zh-CN.md)** · 推荐环境、界面配图和六任务操作示例。
+- **[Viser 按钮与控件速查](docs/viser-controls.zh-CN.md)** · 任务编排器和绑定工作台中各按钮的用途。
 - **[自定义原子技能与任务组合](docs/custom-skills.zh-CN.md)** · 标定一个可复用抓取，把它与放置组合，再采集一个自定义任务。
 - **[硬件兼容与报错排查](docs/troubleshooting.zh-CN.md)** · CPU、GPU EGL 和 Mesa 自检及错误码。
 

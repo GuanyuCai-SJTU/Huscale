@@ -1,12 +1,12 @@
 # HuScale 发布版使用手册
 
-[项目简介](../README.zh-CN.md) · [English](release-guide.md) · [自定义原子技能](custom-skills.zh-CN.md) · [报错排查](troubleshooting.zh-CN.md)
+[项目简介](../README.zh-CN.md) · [English](release-guide.md) · [Viser 按钮速查](viser-controls.zh-CN.md) · [自定义原子技能](custom-skills.zh-CN.md) · [报错排查](troubleshooting.zh-CN.md)
 
 使用 Viser 编辑六点跟踪参考，搭配已验证的 **14490 全身 Tracker** 在 MuJoCo 中进行物理采集，随后在本地回放和导出 RGB。
 
 | [01 · Viser 标定](#在-viser-中标定) | [02 · 物理采集](#采集回放与导出) | [03 · 本地渲染](#采集回放与导出) |
 | :---: | :---: | :---: |
-| ![HuScale 标定示例](media/workflow-calibration.webp) | ![HuScale 仿真采集示例](media/workflow-simulation.webp) | ![第三人称画面与同步头部视角](media/mujoco-rollout-and-rgb.webp) |
+| ![HuScale 标定示例](media/workflow-calibration.webp) | ![客厅回放中的走近、抓取与抬起](media/room-collection-preview.webp) | ![办公室茶水间回放的第三人称和同步头部视角](media/room-replay-break-room.webp) |
 | CPU · 编辑不需要规划器 | CPU 或 CUDA 批量 IK · 无需图形后端 | NVIDIA EGL 或 Mesa 软件渲染 |
 
 ## 推荐环境
@@ -85,6 +85,8 @@ python calibrate.py --mode binding --task task2 --port 10089 --lang zh
 
 *绑定工作台左侧是机器人和场景，右侧选择工作区和动作段。图中展示的是可在本仓库复现的瓶子抓取示例，点击可放大。*
 
+两个面板的具体操作和各按钮的作用见 [Viser 按钮与控件速查](viser-controls.zh-CN.md)。
+
 ### 示例 A · 标定任务 2 的完整流程
 
 1. 在「当前任务段」选择首段 SONIC 导航。用场景中的根坐标轴调整终点 XY 和朝向。
@@ -115,9 +117,13 @@ python calibrate.py --mode binding --task task2 --port 10089 --lang zh
 
 ## 采集、回放与导出
 
-![左侧为实际任务 1 物理回放，右侧为同步头部相机画面](media/mujoco-rollout-and-rgb.webp)
+使用同一条已通过物理验收的任务 1 抓瓶与抬起轨迹，在两套带家具的房间中重新渲染。每张图左侧是第三人称，右侧是同一时刻的头部相机 RGB。点击图像可放大。
 
-*实际使用 `model_14490.onnx` 执行的任务 1。第三人称回放和头部 RGB 可在采集完成后从同一份状态离线渲染。*
+[![公寓客厅内的任务 1 回放和同步头部视角](media/room-replay-apartment.webp)](media/room-replay-apartment.webp)
+
+[![同一条任务 1 轨迹在办公室茶水间中的回放和同步头部视角](media/room-replay-break-room.webp)](media/room-replay-break-room.webp)
+
+家具和房间只用于 MuJoCo 离线可视化，原有机器人、瓶子、桌子和执行轨迹保持不变。下面的命令回放实际采集时的场景。两套房间素材均为 CC0。[公寓客厅](https://tevy.dev/models/apartment-room) · [办公室茶水间](https://tevy.dev/models/break-room) · [渲染来源记录](media/room-replay-provenance.json)
 
 ```bash
 # 六个示例任务各采一条，要求全部通过物理验收。

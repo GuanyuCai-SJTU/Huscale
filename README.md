@@ -40,6 +40,7 @@ The paper then uses the generated data to train **KeypointVLA**. The same six-ke
 ## Documentation
 
 - **[Release guide](docs/release-guide.md)** · Recommended environment, illustrated walkthroughs, and commands for the six examples.
+- **[Viser controls reference](docs/viser-controls.md)** · What each button does in the task planner and binding workbench.
 - **[Author and compose your own skills](docs/custom-skills.md)** · Build a reusable grasp, combine it with placement, and roll out a custom task.
 - **[Troubleshooting](docs/troubleshooting.md)** · Hardware checks and error codes for CPU, EGL, and Mesa.
 
